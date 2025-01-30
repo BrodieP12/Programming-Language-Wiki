@@ -1,0 +1,3 @@
+<c:choose>
+    <c:when text=$"{pageContext.request.serverName eq 'localhost'}">
+</c:choose>

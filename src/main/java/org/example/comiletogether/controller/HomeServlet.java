@@ -1,4 +1,4 @@
-package org.example.cardgamewebsite.controller;
+package org.example.comiletogether.controller;
 
 
 import jakarta.servlet.ServletException;

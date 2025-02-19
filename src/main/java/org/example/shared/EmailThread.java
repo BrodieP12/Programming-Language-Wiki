@@ -1,4 +1,4 @@
-package org.example.cardgamewebsite.shared;
+package org.example.shared;
 
 public class EmailThread extends Thread{
     private String toEmailAddress;

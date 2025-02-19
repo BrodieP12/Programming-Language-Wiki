@@ -1,5 +1,4 @@
-package org.example.cardgamewebsite.shared;
-
+package org.example.shared;
 
 import java.util.Optional;
 

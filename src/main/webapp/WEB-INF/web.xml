@@ -27,7 +27,7 @@
     </context-param>
     <context-param>
         <param-name>appURLCloud</param-name>
-        <param-value>https://brodiepasker.azurewebsites.net</param-value>
+        <param-value>https://brodiepasker2java3-gna7dhbpesc8bhgc.centralus-01.azurewebsites.net</param-value>
     </context-param>
     <context-param>
         <param-name>debugging</param-name>
@@ -42,8 +42,9 @@
         <exception-type>java.lang.Throwable</exception-type>
         <location>/errorHandler</location>
     </error-page>
+
     <session-config>
-        <session-timeout>60</session-timeout>
+        <session-timeout>1</session-timeout>
     </session-config>
 
 

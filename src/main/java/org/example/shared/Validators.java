@@ -1,4 +1,4 @@
-package org.example.cardgamewebsite.shared;
+package org.example.shared;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -50,3 +50,4 @@ public class Validators {
         return matcher.matches();
     }
 }
+

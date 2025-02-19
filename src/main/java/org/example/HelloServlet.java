@@ -1,4 +1,4 @@
-package org.example.cardgamewebsite;
+package org.example;
 
 import java.io.*;
 

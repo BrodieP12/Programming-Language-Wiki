@@ -1,13 +1,12 @@
-package org.example.cardgamewebsite.controller;
+package org.example.comiletogether.controller;
 
+import org.example.comiletogether.model.*;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import org.example.cardgamewebsite.data_access.UserDAO;
-import org.example.cardgamewebsite.model.User;
 
 import java.io.IOException;
 
@@ -29,7 +28,6 @@ public class Signup extends HttpServlet {
         req.setAttribute("password1", password1);
         req.setAttribute("password2", password2);
         req.setAttribute("terms", terms != null && terms[0].equals("agree") ? "agree" : "");
-        req.setAttribute("pageTitle", "Sign up for an account");
 
         User user = new User();
         boolean errorFound = false;
@@ -38,6 +36,10 @@ public class Signup extends HttpServlet {
         } catch (IllegalArgumentException e) {
             errorFound = true;
             req.setAttribute("emailError", e.getMessage());
+        }
+        if(UserDAO.get(email) != null) {
+            errorFound = true;
+            req.setAttribute("emailError", "A user with that email already exists. Please login or reset your password.");
         }
         try {
             user.setPassword(password1.toCharArray());
@@ -57,6 +59,7 @@ public class Signup extends HttpServlet {
             errorFound = true;
             req.setAttribute("termsError", "You must agree to our terms of use");
         }
+
         if(!errorFound) {
             user.setPrivileges("user");
             user.setStatus("active");
@@ -73,10 +76,13 @@ public class Signup extends HttpServlet {
                 session = req.getSession(); // create a brand new session
                 session.setAttribute("activeUser", user);
                 session.setAttribute("flashMessageSuccess", "User successfully added");
-                resp.sendRedirect(req.getContextPath()); // Redirect user to homepage
+                resp.sendRedirect(req.getContextPath()); // Redirects the user to the homepage
                 return;
             }
         }
+
+
+        req.setAttribute("pageTitle", "Sign up for an account");
         req.getRequestDispatcher("/WEB-INF/signup.jsp").forward(req, resp);
     }
 }

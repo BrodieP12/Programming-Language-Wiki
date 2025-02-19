@@ -1,23 +1,18 @@
-package org.example.cardgamewebsite.model;
+package org.example.comiletogether.model;
 
-import org.example.cardgamewebsite.shared.Validators;
+import org.example.shared.Validators;
 
-import javax.xml.validation.Validator;
 import java.time.Instant;
 
 public class User implements Comparable<User> {
     private int userId;
-    private String userName;
-    private byte[] profileImg;
     private String firstName;
     private String lastName;
     private String email;
     private String phone;
     private char[] password;
     private String language;
-    private int status_id;
     private String status;
-    private int privileges_id;
     private String privileges;
     private Instant createdAt;
     private String timezone;
@@ -26,25 +21,19 @@ public class User implements Comparable<User> {
     }
 
     public User(int userId,
-                String userName,
-                byte[] profileImg,
                 String firstName,
                 String lastName,
                 String email,
                 String phone,
                 char[] password,
                 String language,
-                int status_id,
                 String status,
-                int privileges_id,
                 String privileges,
                 Instant createdAt,
                 String timezone) {
         this.timezone = timezone;
         this.createdAt = createdAt;
-        this.privileges_id = privileges_id;
         this.privileges = privileges;
-        this.status_id = status_id;
         this.status = status;
         this.language = language;
         this.password = password;
@@ -52,8 +41,6 @@ public class User implements Comparable<User> {
         this.email = email;
         this.lastName = lastName;
         this.firstName = firstName;
-        this.profileImg = profileImg;
-        this.userName = userName;
         this.userId = userId;
     }
 
@@ -63,18 +50,6 @@ public class User implements Comparable<User> {
 
     public void setUserId(int userId) {
         this.userId = userId;
-    }
-    public String getUserName() {
-        return userName;
-    }
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-    public byte[] getProfileImg() {
-        return profileImg;
-    }
-    public void setProfileImg(byte[] profileImg) {
-        this.profileImg = profileImg;
     }
 
     public String getFirstName() {
@@ -133,12 +108,6 @@ public class User implements Comparable<User> {
     public void setLanguage(String language) {
         this.language = language;
     }
-    public int getStatus_id() {
-        return status_id;
-    }
-    public void setStatus_id(int status_id) {
-        this.status_id = status_id;
-    }
 
     public String getStatus() {
         return status;
@@ -146,14 +115,6 @@ public class User implements Comparable<User> {
 
     public void setStatus(String status) {
         this.status = status;
-    }
-
-    public int getPrivileges_id() {
-        return privileges_id;
-    }
-
-    public void setPrivileges_id(int privileges_id) {
-        this.privileges_id = privileges_id;
     }
 
     public String getPrivileges() {
@@ -199,3 +160,17 @@ public class User implements Comparable<User> {
         return 0;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+

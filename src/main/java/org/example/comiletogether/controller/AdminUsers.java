@@ -1,12 +1,12 @@
-package org.example.cardgamewebsite.controller;
+package org.example.comiletogether.controller;
 
+import org.example.comiletogether.model.User;
+import org.example.comiletogether.model.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.example.cardgamewebsite.data_access.UserDAO;
-import org.example.cardgamewebsite.model.User;
 
 import java.io.IOException;
 import java.util.List;

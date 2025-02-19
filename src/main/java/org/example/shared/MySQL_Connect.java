@@ -1,32 +1,27 @@
-package org.example.cardgamewebsite.shared;
+package org.example.shared;
 
 import io.github.cdimascio.dotenv.Dotenv;
 import io.github.cdimascio.dotenv.DotenvException;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class AzureSQL_Connect {
-
+public class MySQL_Connect {
     public static Connection getConnection() throws SQLException {
-
         try {
-
-            Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-
+            Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
-
-            throw new SQLException("SQL driver not found");
-
+            throw new SQLException("MySQL driver not found");
         }
-        Dotenv dotenv = null;
 
+        Dotenv dotenv = null;
         try {
             dotenv = Dotenv.load();
         } catch(DotenvException e) {
             throw new SQLException("Could not find .env file");
         }
-        String connectionString = dotenv.get("AZURE_SQL_CONNECTIONSTRING");
+        String connectionString = dotenv.get("AZURE_MYSQL_CONNECTIONSTRING");
         if(connectionString == null) {
             throw new SQLException("Connection string not found");
         }

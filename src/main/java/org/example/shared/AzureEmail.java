@@ -1,4 +1,4 @@
-package org.example.cardgamewebsite.shared;
+package org.example.shared;
 
 import com.azure.communication.email.EmailClient;
 import com.azure.communication.email.EmailClientBuilder;

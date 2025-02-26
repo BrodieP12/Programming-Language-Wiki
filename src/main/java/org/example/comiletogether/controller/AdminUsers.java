@@ -1,5 +1,6 @@
 package org.example.comiletogether.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.example.comiletogether.model.User;
 import org.example.comiletogether.model.UserDAO;
 import jakarta.servlet.ServletException;
@@ -15,6 +16,16 @@ import java.util.List;
 public class AdminUsers extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession();
+        User userFromSession = (User)session.getAttribute("activeUser");
+
+        if(userFromSession == null || !userFromSession.getStatus().equals("active") || !userFromSession.getPrivileges().contains("admin")) {
+            //session.setAttribute("flashMessageWarning", "You do not have permission to access this page");
+            //resp.sendRedirect("login");
+            resp.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return;
+        }
+
         List<User> users = UserDAO.getAll();
         req.setAttribute("users", users);
         req.setAttribute("pageTitle", "All Users");

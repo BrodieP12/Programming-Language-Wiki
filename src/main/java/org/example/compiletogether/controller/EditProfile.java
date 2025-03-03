@@ -21,7 +21,7 @@ public class EditProfile extends HttpServlet {
             session.setAttribute("flashMessageWarning", "You must be logged in to edit your profile.");
             resp.sendRedirect(resp.encodeRedirectURL("/login"));
         } else if(user != null && !user.getStatus().equals("active")) {
-            session.setAttribute("flashMessageDanger", "You must be logged in to edit your profile.");
+            session.setAttribute("flashMessageDanger", "You must be logged in to view your profile");
             resp.sendRedirect(resp.encodeRedirectURL("/"));
             return;
         }

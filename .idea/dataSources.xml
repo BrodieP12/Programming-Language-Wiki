@@ -1,26 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="java-database@pasker-server.database.windows.net" uuid="92fce62d-6b81-464d-8510-4b75f351976f">
-      <driver-ref>azure.ms</driver-ref>
-      <synchronize>true</synchronize>
-      <jdbc-driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</jdbc-driver>
-      <jdbc-url>jdbc:sqlserver://pasker-server.database.windows.net:1433;database=java-database;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;</jdbc-url>
-      <jdbc-additional-properties>
-        <property name="com.intellij.clouds.kubernetes.db.host.port" />
-        <property name="com.intellij.clouds.kubernetes.db.enabled" value="false" />
-        <property name="com.intellij.clouds.kubernetes.db.container.port" />
-      </jdbc-additional-properties>
-      <working-dir>$ProjectFileDir$</working-dir>
-    </data-source>
-    <data-source source="LOCAL" name="brodiepaskerdatabase@brodiepaskerserver.mysql.database.azure.com" uuid="533f2cc0-9f84-41d5-96d8-03564bc9817c">
+    <data-source source="LOCAL" name="brodiepasker2-database@brodiepasker2-server.mysql.database.azure.com" uuid="533f2cc0-9f84-41d5-96d8-03564bc9817c">
       <driver-ref>mysql.8</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>com.mysql.cj.jdbc.Driver</jdbc-driver>
-      <jdbc-url>jdbc:mysql://brodiepaskerserver.mysql.database.azure.com:3306/brodiepaskerdatabase?serverTimezone=UTC&amp;sslmode=required</jdbc-url>
+      <jdbc-url>jdbc:mysql://brodiepasker2-server.mysql.database.azure.com:3306/brodiepasker2-database</jdbc-url>
       <jdbc-additional-properties>
         <property name="com.intellij.clouds.kubernetes.db.host.port" />
         <property name="com.intellij.clouds.kubernetes.db.enabled" value="false" />
+        <property name="com.intellij.clouds.kubernetes.db.resource.type" value="Deployment" />
         <property name="com.intellij.clouds.kubernetes.db.container.port" />
       </jdbc-additional-properties>
       <working-dir>$ProjectFileDir$</working-dir>

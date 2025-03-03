@@ -8,8 +8,6 @@ W
 'src/main/webapp/WEB-INF/bottom-nav.jspf,8\c\8c5ea031500ec05bc7d17cf5cfe86e3c9ced60e3
 S
 #src/main/webapp/WEB-INF/bottom.jspf,6\3\63ffd3e810c3ad2f1467b9ced07c288918ba58b5
-`
-0src/main/java/org/example/shared/Validators.java,3\0\3029268c73b86c9c3c5481095997169b9b3f7fab
 [
 +src/main/java/org/example/HelloServlet.java,3\6\36454e0f7ead8db04cff1f87c25519021b785dbf
 o
@@ -665,13 +663,7 @@ l
 l
 <src/main/webapp/ace-src/ace-builds-master/types/ace-lib.d.ts,8\7\87badb7615b3a32d872f4b91b8723efe0e6d9e14
 
-Q.idea/sonarlint/securityhotspotstore/2/b/2b7dbdc8dddb5d7a580e1091945ca5aede24b50e,5\5\556327ded342bae8e174f717ed024d52aae57354
-
-Q.idea/sonarlint/securityhotspotstore/4/2/42d8bc6c29674ebcf7e62204827d1aa339eae89c,2\4\2422e9f59c900eb5c4fa36ca780072db6b11ea66
-
 Q.idea/sonarlint/securityhotspotstore/a/5/a5cc2925ca8258af241be7e5b0381edf30266302,3\0\30205a209c6ce77c4cfc19a09e6f57c588b7fb88
-w
-G.idea/sonarlint/issuestore/2/b/2b7dbdc8dddb5d7a580e1091945ca5aede24b50e,7\2\7258100f0667261af4b6b0ad6906e3ee24eecdac
 l
 <src/main/webapp/ace-src/ace-builds-master/src/mode-kotlin.js,5\4\542d477c2a9ff30cb5ebb619d176fc1a6a564900
 j
@@ -738,8 +730,6 @@ p
 @src/main/webapp/ace-src/ace-builds-master/src/mode-objectivec.js,9\3\931681cfaaf564d3a69916ce631bf833c1640ffc
 l
 <src/main/webapp/ace-src/ace-builds-master/src/mode-xquery.js,1\b\1bb1e77c02235fcb94151211faef34658686a44d
-w
-G.idea/sonarlint/issuestore/4/2/42d8bc6c29674ebcf7e62204827d1aa339eae89c,c\0\c03baf48d9748d518736b7c37c546a235079e5ad
 n
 >src/main/webapp/ace-src/ace-builds-master/src/ext-searchbox.js,8\5\85e04bca57ad8d15382795cabf56f94cb78eb2c4
 k
@@ -830,8 +820,6 @@ l
 <src/main/webapp/ace-src/ace-builds-master/src/mode-prisma.js,8\0\804a1a466053010613f4c268da71dad30a5e10d7
 m
 =src/main/webapp/ace-src/ace-builds-master/src/mode-luapage.js,e\c\ec14aafa9f6d2b99c8ce9c9663a4a6f5fafc230e
-
-Q.idea/sonarlint/securityhotspotstore/3/0/3029268c73b86c9c3c5481095997169b9b3f7fab,5\8\5887bc74fa08b8115d9a1ff457daf245bb552966
 j
 :src/main/webapp/ace-src/ace-builds-master/src/mode-diff.js,8\5\85c7ed995043119ae57910646c0ef25ad8e011f5
 j
@@ -844,8 +832,6 @@ k
 ;src/main/webapp/ace-src/ace-builds-master/src/mode-json5.js,b\0\b0b5a7c82d53bf00e0cccbab9d91a10ce670540f
 j
 :src/main/webapp/ace-src/ace-builds-master/src/mode-jssm.js,b\b\bbdf8bd661d2663217365d60cb0f0cb69f6db795
-
-Q.idea/sonarlint/securityhotspotstore/0/5/0568c20c074a848a6916728533b3abcfd1a069b0,4\d\4d637cf9251c1ca7563097b5dd0890a88cc853e7
 k
 ;src/main/webapp/ace-src/ace-builds-master/src/mode-pgsql.js,0\d\0d70b7d726e908a5d540c0d06c6f9a6ca43c9daf
 j

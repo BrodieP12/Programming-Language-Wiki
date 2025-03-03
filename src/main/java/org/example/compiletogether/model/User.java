@@ -1,4 +1,4 @@
-package org.example.comiletogether.model;
+package org.example.compiletogether.model;
 
 import org.example.shared.Validators;
 

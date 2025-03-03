@@ -1,4 +1,4 @@
-package org.example.comiletogether.controller;
+package org.example.compiletogether.controller;
 
 
 import jakarta.servlet.ServletException;

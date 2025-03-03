@@ -1,6 +1,6 @@
-package org.example.comiletogether.controller;
+package org.example.compiletogether.controller;
 
-import org.example.comiletogether.model.*;
+import org.example.compiletogether.model.*;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

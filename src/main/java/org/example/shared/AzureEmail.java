@@ -6,11 +6,14 @@ import com.azure.communication.email.models.EmailMessage;
 import com.azure.communication.email.models.EmailSendResult;
 import com.azure.core.util.polling.PollResponse;
 import com.azure.core.util.polling.SyncPoller;
+import io.github.cdimascio.dotenv.Dotenv;
 import org.jsoup.Jsoup;
 
 public class AzureEmail {
+
+
     public static EmailClient getEmailClient() {
-        String connectionString = Config.getEnv("AZURE_EMAIL_CONNECTION");
+        String connectionString = Dotenv.load().get("AZURE_EMAIL_CONNECTION");
 
         EmailClient emailClient = new EmailClientBuilder()
                 .connectionString(connectionString)
@@ -21,7 +24,7 @@ public class AzureEmail {
         EmailClient emailClient = getEmailClient();
         String body = Jsoup.parse(bodyHTML).text();
         EmailMessage message = new EmailMessage()
-                .setSenderAddress(Config.getEnv("AZURE_EMAIL_FROM"))
+                .setSenderAddress(Dotenv.load().get("AZURE_EMAIL_FROM"))
                 .setToRecipients(toEmailAddress)
                 .setSubject(subject)
                 .setBodyPlainText(body)

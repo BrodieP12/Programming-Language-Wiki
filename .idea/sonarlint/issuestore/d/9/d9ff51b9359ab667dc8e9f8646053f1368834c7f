@@ -1,12 +1,0 @@
-
-…
-java:S1488"cImmediately return this expression instead of assigning it to the temporary variable "emailClient".(ûÉÁÉûÿÿÿÿ8ò÷ö¼Í2
-a
-java:S2259$"DA "NullPointerException" could be thrown; "poller" is nullable here.(ÇÂğÉ8àóå„Ñ2
-\
-java:S1118":Add a private constructor to hide the implicit public one.(Ñ”õ‘øÿÿÿÿ8€øö¼Í2
-Y
-java:S1854$"<Remove this useless assignment to local variable "response".(ÇÂğÉ8øö¼Í2
-J
-java:S1481$"-Remove this unused "response" local variable.(ÇÂğÉ8šøö¼Í2
-X	java:S125%"<This block of commented-out lines of code should be removed.(ßìçŸ8šøö¼Í2

@@ -1,8 +1,5 @@
-package org.example.comiletogether.controller;
+package org.example.compiletogether.controller;
 
-import org.example.shared.Config;
-import org.example.shared.EmailThread;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

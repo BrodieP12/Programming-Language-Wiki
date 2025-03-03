@@ -1,8 +1,8 @@
-package org.example.comiletogether.controller;
+package org.example.compiletogether.controller;
 
 import jakarta.servlet.http.HttpSession;
-import org.example.comiletogether.model.User;
-import org.example.comiletogether.model.UserDAO;
+import org.example.compiletogether.model.User;
+import org.example.compiletogether.model.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

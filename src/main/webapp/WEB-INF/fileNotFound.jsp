@@ -111,6 +111,7 @@
 <main>
     <div class="container pt-5">
         <div class="row">
+            <!-- TODO Add dynamic generation from a client side json file -->
             <ul class="project-root">
                 <li class="folder-root">
                     <details open>

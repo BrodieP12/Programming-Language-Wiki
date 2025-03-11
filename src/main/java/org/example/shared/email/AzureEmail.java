@@ -1,4 +1,4 @@
-package org.example.shared;
+package org.example.shared.email;
 
 import com.azure.communication.email.EmailClient;
 import com.azure.communication.email.EmailClientBuilder;
@@ -6,7 +6,7 @@ import com.azure.communication.email.models.EmailMessage;
 import com.azure.communication.email.models.EmailSendResult;
 import com.azure.core.util.polling.PollResponse;
 import com.azure.core.util.polling.SyncPoller;
-import io.github.cdimascio.dotenv.Dotenv;
+import org.example.shared.Config;
 import org.jsoup.Jsoup;
 
 public class AzureEmail {

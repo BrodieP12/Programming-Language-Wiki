@@ -2,9 +2,12 @@ package org.example.shared;
 
 import org.jsoup.Jsoup;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 public class Helpers {
     public static String round(double number, int numDecPlaces) {

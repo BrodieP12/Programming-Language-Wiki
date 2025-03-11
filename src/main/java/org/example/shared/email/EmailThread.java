@@ -1,4 +1,4 @@
-package org.example.shared;
+package org.example.shared.email;
 
 public class EmailThread extends Thread {
     private String toEmailAddress;

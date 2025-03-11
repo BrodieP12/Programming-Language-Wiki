@@ -1,11 +1,11 @@
 package org.example.compiletogether.controller;
 
+import org.example.compiletogether.data_access.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.example.compiletogether.model.UserDAO;
 
 import java.io.IOException;
 
@@ -20,7 +20,7 @@ public class ResetPassword extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String email = req.getParameter("inputEmail");
+        String email = req.getParameter("email");
         req.setAttribute("email", email);
         String message = UserDAO.passwordReset(email, req);
         req.setAttribute("passwordResetMsg", message);

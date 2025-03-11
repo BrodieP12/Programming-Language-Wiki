@@ -1,5 +1,6 @@
 package org.example.compiletogether.controller;
 
+import org.example.compiletogether.data_access.UserDAO;
 import org.example.compiletogether.model.*;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

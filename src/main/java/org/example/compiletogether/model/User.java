@@ -17,6 +17,16 @@ public class User implements Comparable<User> {
     private Instant createdAt;
     private String timezone;
 
+    public ProgrammingLanguage[] getFavorite_languages() {
+        return favorite_languages;
+    }
+
+    public void setFavorite_languages(ProgrammingLanguage[] favorite_languages) {
+        this.favorite_languages = favorite_languages;
+    }
+
+    private ProgrammingLanguage[] favorite_languages;
+
     public User() {
     }
 
@@ -84,6 +94,9 @@ public class User implements Comparable<User> {
     }
 
     public void setPhone(String phone) {
+        if (phone != null && !phone.equals("") && !Validators.isValidPhone(phone)) {
+            throw new IllegalArgumentException("Invalid phone number");
+        }
         this.phone = phone;
     }
 
@@ -106,6 +119,9 @@ public class User implements Comparable<User> {
     }
 
     public void setLanguage(String language) {
+        if (!Validators.isValidLanguage(language)) {
+            throw new IllegalArgumentException("Invalid language");
+        }
         this.language = language;
     }
 

@@ -1,7 +1,7 @@
 package org.example.compiletogether.controller;
 
 import org.example.compiletogether.model.User;
-import org.example.compiletogether.model.UserDAO;
+import org.example.compiletogether.data_access.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -18,6 +18,7 @@ public class Login extends HttpServlet {
         String redirect = req.getParameter("redirect");
         if(redirect != null && !redirect.equals("")) {
             req.setAttribute("redirect", redirect);
+            req.setAttribute("loginFail", "You must be logged in to edit your profile");
         }
         req.setAttribute("pageTitle", "Login");
         req.getRequestDispatcher("WEB-INF/login.jsp").forward(req, resp);
@@ -25,9 +26,11 @@ public class Login extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String redirect = req.getParameter("redirect");
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         String[] rememberMe = req.getParameterValues("rememberMe");
+        req.setAttribute("redirect", redirect);
         req.setAttribute("email", email);
         req.setAttribute("password", password);
         req.setAttribute("rememberMe", (rememberMe != null && rememberMe[0].equals("true")) ? "true" : "");
@@ -53,6 +56,14 @@ public class Login extends HttpServlet {
             if (!passwordMatches) {
                 req.setAttribute("loginFail",  "The password you entered is incorrect."); // For security, it might be better to just say "No user found".
             } else {
+                if(!user.getStatus().equals("active")) {
+                    // The user's account is not active
+                    req.setAttribute("loginFail",  "Your account is locked or inactive. Please reset your password.");
+                    req.setAttribute("pageTitle", "Login");
+                    req.getRequestDispatcher("WEB-INF/login.jsp").forward(req, resp);
+                    return;
+                }
+
                 // Successful login
                 user.setPassword(null); // Remove the password before setting the User object as a session attribute
 
@@ -66,7 +77,11 @@ public class Login extends HttpServlet {
                 session.setAttribute("activeUser", user);
                 session.setAttribute("flashMessageSuccess", String.format("Welcome back%s!", (user.getFirstName() != null && !user.getFirstName().equals("") ? " " + user.getFirstName() : "")));
 
-                resp.sendRedirect(req.getContextPath()); // Redirects to the home page
+                if(redirect != null && !redirect.equals("")) {
+                    resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/" + redirect));
+                } else {
+                    resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/")); // Redirects to the home page
+                }
                 return;
             }
         }

@@ -1,21 +1,30 @@
-const checkOnlineStatus = async () => {
+export async function isUserActuallyOnline() {
     try {
-        const online = await fetch("www.google.com");
-        return online.status >= 200 && online.status < 300; // either true or false
-    } catch (err) {
-        return false; // definitely offline
+        const response = await fetch("https://jsonplaceholder.typicode.com/todos/1", {
+            method: "GET",
+            cache: "no-store", // Prevents browser from caching the response
+        });
+
+        return response.ok; // Returns true if response status is 200-299
+    } catch (error) {
+        return false; // If fetch fails, user is offline
     }
-};
+}
 
-setInterval(async () => {
-    const result = await checkOnlineStatus();
-    const statusDisplay = document.getElementById("status");
-    statusDisplay.textContent = result ? "Online" : "Offline";
-}, 3000); // probably too often, try 30000 for every 30 seconds
+// Function to continuously check status every few seconds
+export function monitorConnectionStatus(callback, interval = 5000) {
+    async function checkStatus() {
+        const isOnline = await isUserActuallyOnline();
+        callback(isOnline); // Pass the result to the callback function
+    }
 
-window.addEventListener("load", async (event) => {
-    const statusDisplay = document.getElementById("status");
-    statusDisplay.textContent = (await checkOnlineStatus())
-        ? "Online"
-        : "Offline";
-});
+    // Check initially
+    checkStatus();
+
+    // Run periodically
+    setInterval(checkStatus, interval);
+
+    // Add event listeners for immediate updates
+    window.addEventListener("online", checkStatus);
+    window.addEventListener("offline", checkStatus);
+}

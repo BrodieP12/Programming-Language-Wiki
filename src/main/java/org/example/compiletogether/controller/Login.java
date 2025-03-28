@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import org.example.shared.Config;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
@@ -18,9 +19,11 @@ public class Login extends HttpServlet {
         String redirect = req.getParameter("redirect");
         if(redirect != null && !redirect.equals("")) {
             req.setAttribute("redirect", redirect);
+
             req.setAttribute("loginFail", "You must be logged in to edit your profile");
         }
         req.setAttribute("pageTitle", "Login");
+        req.setAttribute("cloudflare_recaptcha_token", Config.getEnv("CLOUDFLARE_RECAPTCHA_SITE_KEY"));
         req.getRequestDispatcher("WEB-INF/login.jsp").forward(req, resp);
     }
 
@@ -30,6 +33,7 @@ public class Login extends HttpServlet {
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         String[] rememberMe = req.getParameterValues("rememberMe");
+        String turnsileResponse = req.getParameter("cf-turnstile");
         req.setAttribute("redirect", redirect);
         req.setAttribute("email", email);
         req.setAttribute("password", password);
@@ -41,6 +45,12 @@ public class Login extends HttpServlet {
         } catch (RuntimeException e) {
             req.setAttribute("loginFail", "An error occurred."); // Use e.getMessage() to see the SQLException
         }
+
+        if(turnsileResponse == null && turnsileResponse.isEmpty()) {
+            req.setAttribute("loginFail", "Captcha authentication required");
+            return;
+        }
+
 
         if (user == null) {
             // No user found that matches the email

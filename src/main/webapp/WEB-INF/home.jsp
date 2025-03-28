@@ -55,7 +55,7 @@
              ]'
              data-period="2000"></pre>
     </div>
-    <label class="hidden">${}</label>
+
     <script src="${appURL}/ace-src/ace-builds-master/src/ace.js"></script>
     <script>
       class FileData {

@@ -1,0 +1,16 @@
+// mode: crystal
+class User
+  property first_name : String
+  property last_name : String
+  property created_at : Time
+  property favorite_programming_languages : Array(String)
+
+  def initialize
+    @first_name = ""
+    @last_name = ""
+    @created_at = Time.now
+    @favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]
+  end
+end
+
+user = User.new

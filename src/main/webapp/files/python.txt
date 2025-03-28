@@ -1,0 +1,11 @@
+// mode: python
+from datetime import datetime
+
+class User:
+    def __init__(self):
+        self.first_name = ""
+        self.last_name = ""
+        self.created_at = datetime.now()
+        self.favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]
+
+user = User()

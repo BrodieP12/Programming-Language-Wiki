@@ -1,51 +1,173 @@
-<main>
-  <div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel">
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+<style>
+  #editor {
+    position: relative;
+    height: 300px;
+    left: 0;
+    right: 0;
+  }
+</style>
+<main data-bs-theme="dark">
+  <div class="container" >
+    <div class="row justify-content-md-center" >
+        <pre id="editor" class="typewrite"
+             data-type='[
+             "${appURL}/files/bash.txt",
+             "${appURL}/files/basic.txt",
+             "${appURL}/files/c.txt",
+             "${appURL}/files/clojure.txt",
+             "${appURL}/files/cobol.txt",
+             "${appURL}/files/coffeescript.txt",
+             "${appURL}/files/cpp.txt",
+             "${appURL}/files/crystal.txt",
+             "${appURL}/files/csharp.txt",
+             "${appURL}/files/d.txt",
+             "${appURL}/files/dart.txt",
+             "${appURL}/files/elixir.txt",
+             "${appURL}/files/erlang.txt",
+             "${appURL}/files/forth.txt",
+             "${appURL}/files/fortran.txt",
+             "${appURL}/files/fsharp.txt",
+             "${appURL}/files/go.txt",
+             "${appURL}/files/groovy.txt",
+             "${appURL}/files/haskell.txt",
+             "${appURL}/files/java.txt",
+             "${appURL}/files/clojure.txt",
+             "${appURL}/files/javascript.txt",
+             "${appURL}/files/julia.txt",
+             "${appURL}/files/kotlin.txt",
+             "${appURL}/files/lisp.txt",
+             "${appURL}/files/lua.txt",
+             "${appURL}/files/matl.txt",
+             "${appURL}/files/nim.txt",
+             "${appURL}/files/occaml.txt",
+             "${appURL}/files/pascal.txt",
+             "${appURL}/files/perl.txt",
+             "${appURL}/files/php.txt",
+             "${appURL}/files/powershell.txt",
+             "${appURL}/files/prolog.txt",
+             "${appURL}/files/python.txt",
+             "${appURL}/files/raku.txt",
+             "${appURL}/files/ruby.txt",
+             "${appURL}/files/rust.txt",
+             "${appURL}/files/scala.txt",
+             "${appURL}/files/swift.txt",
+             "${appURL}/files/typescript.txt"
+             ]'
+             data-period="2000"></pre>
     </div>
-    <div class="carousel-inner">
-      <div class="carousel-item active">
-        <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-color)"/></svg>
-        <div class="container">
-          <div class="carousel-caption text-start">
-            <h1>Example headline.</h1>
-            <p class="opacity-75">Some representative placeholder content for the first slide of the carousel.</p>
-            <p><a class="btn btn-lg btn-primary" href="#">Sign up today</a></p>
-          </div>
-        </div>
-      </div>
-      <div class="carousel-item">
-        <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-color)"/></svg>
-        <div class="container">
-          <div class="carousel-caption">
-            <h1>Another example headline.</h1>
-            <p>Some representative placeholder content for the second slide of the carousel.</p>
-            <p><a class="btn btn-lg btn-primary" href="#">Learn more</a></p>
-          </div>
-        </div>
-      </div>
-      <div class="carousel-item">
-        <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-color)"/></svg>
-        <div class="container">
-          <div class="carousel-caption text-end">
-            <h1>One more for good measure.</h1>
-            <p>Some representative placeholder content for the third slide of this carousel.</p>
-            <p><a class="btn btn-lg btn-primary" href="#">Browse gallery</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Next</span>
-    </button>
+    <label class="hidden">${}</label>
+    <script src="${appURL}/ace-src/ace-builds-master/src/ace.js"></script>
+    <script>
+      class FileData {
+        constructor(content, mode) {
+          this.content = content;
+          this.mode = mode;
+        }
+      }
+      class TypeWriter {
+        constructor(editorElement, filePaths, period) {
+          this.editor = ace.edit(editorElement);
+          this.editor.setTheme("ace/theme/monokai");
+          this.fileQueue = filePaths;
+          this.period = parseInt(period, 10) || 2000;
+          this.currentContent = '';
+          this.currentIndex = 0;
+          this.isDeleting = false;
+          this.fileContentData = [];
+
+          // Initialize the typewriter
+          this.init();
+        }
+
+        async init() {
+          try {
+            // Load all files first
+            this.fileContentData = await this.loadAllFiles();
+            // Start the typing effect
+            this.tick();
+          } catch (e) {
+            console.error("Error initializing TypeWriter:", e);
+          }
+        }
+
+        async loadAllFiles() {
+          const files = [];
+          for (const path of this.fileQueue) {
+            try {
+              const fileData = await this.loadFileContent(path);
+              files.push(new FileData(fileData.content, fileData.mode));
+            } catch (e) {
+              console.error(`Error loading file ${path}:`, e);
+              files.push(new FileData('', 'ace/mode/text')); // Default empty file
+            }
+          }
+          return files;
+        }
+
+        async loadFileContent(path) {
+          try {
+            const response = await fetch(path);
+            const text = await response.text();
+            const [firstLine, ...contentLines] = text.split('\n');
+            const modeMatch = firstLine.match(/mode:\s*(\w+)/i);
+
+            return {
+              content: contentLines.join('\n').trim(),
+              mode: modeMatch ? `ace/mode/` + modeMatch[1].toLowerCase() : 'ace/mode/text'
+            };
+          } catch (e) {
+            console.error(`Error processing file ${path}:`, e);
+            return { content: '', mode: 'ace/mode/text' };
+          }
+        }
+
+        tick() {
+          // Get current file data
+          const currentFile = this.fileContentData[this.currentIndex % this.fileContentData.length];
+
+          // Set editor mode if changed
+          if (this.editor.session.getMode() !== currentFile.mode) {
+            this.editor.session.setMode(currentFile.mode);
+          }
+
+          // Update content
+          let delta = Math.floor(Math.random() * 150) + 25 ;
+          if (this.isDeleting) {
+            this.currentContent = currentFile.content.substring(0, this.currentContent.length - 1);
+            delta = 25; // Faster deletion
+          } else {
+            this.currentContent = currentFile.content.substring(0, this.currentContent.length + 1);
+          }
+
+          this.editor.setValue(this.currentContent);
+
+          // State management
+          if (!this.isDeleting && this.currentContent === currentFile.content) {
+            delta = this.period; // Pause at full content
+            this.isDeleting = true;
+          } else if (this.isDeleting && this.currentContent === '') {
+            this.currentIndex++; // Move to next file
+            this.isDeleting = false;
+            delta = 500; // Pause before typing next file
+          }
+
+          setTimeout(() => this.tick(), delta);
+        }
+      }
+
+      // Initialize all typewriters on page load
+      window.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.typewrite').forEach(el => {
+          new TypeWriter(
+                  el,
+                  JSON.parse(el.dataset.type),
+                  el.dataset.period
+          );
+        });
+      });
+    </script>
   </div>
+
 
 
   <!-- Marketing messaging and featurettes
@@ -120,4 +242,5 @@
     <!-- /END THE FEATURETTES -->
 
   </div><!-- /.container -->
+
 </main>

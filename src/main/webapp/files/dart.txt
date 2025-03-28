@@ -1,0 +1,13 @@
+// mode: dart
+class User {
+  String firstName;
+  String lastName;
+  DateTime createdAt;
+  List<String> favoriteProgrammingLanguages;
+
+  User({this.firstName = '', this.lastName = '', DateTime? createdAt, List<String>? favoriteProgrammingLanguages})
+      : createdAt = createdAt ?? DateTime.now(),
+        favoriteProgrammingLanguages = favoriteProgrammingLanguages ?? ['python', 'javascript', 'HTML', 'CSS', 'Bash'];
+}
+
+var user = User();

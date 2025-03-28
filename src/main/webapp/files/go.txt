@@ -1,0 +1,22 @@
+// mode: golang
+package main
+
+import (
+    "time"
+)
+
+type User struct {
+    FirstName                  string
+    LastName                   string
+    CreatedAt                time.Time
+    FavoriteProgrammingLanguages []string
+}
+
+func main() {
+    user := User{
+        FirstName: "",
+        LastName: "",
+        CreatedAt: time.Now(),
+        FavoriteProgrammingLanguages: []string{"python", "javascript", "HTML", "CSS", "Bash"},
+    }
+}

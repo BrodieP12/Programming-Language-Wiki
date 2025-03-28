@@ -1,0 +1,13 @@
+// mode: fortran
+program user_obj
+  implicit none
+  type :: User
+      character(len=30) :: first_name = ""
+      character(len=30) :: last_name = ""
+      character(len=25) :: created_at = ""
+      character(len=20), dimension(5) :: favorite_programming_languages = (/"python", "javascript", "HTML", "CSS", "Bash"/)
+  end type User
+
+  type(User) :: user
+  ! Typically, created_at would be set with a date/time function.
+end program user_obj

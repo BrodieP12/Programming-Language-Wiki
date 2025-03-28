@@ -1,0 +1,6 @@
+
+Fdocker:S6596")Use a specific version tag for the image.(ÔîÀÚüÿÿÿÿ
+[docker:S6586">Replace deprecated instructions with an up-to-date equivalent.(ÊÕáâùÿÿÿÿ
+Tdocker:S6595"<Update cache and install packages in single RUN instruction.(Á¦¤µ
+Ddocker:S6587"'Remove cache after installing packages.(Š÷ĞŒÿÿÿÿÿ
+Ddocker:S6587"'Remove cache after installing packages.(ÇÔëøÿÿÿÿ

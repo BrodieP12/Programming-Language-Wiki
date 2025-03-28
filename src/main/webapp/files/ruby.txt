@@ -1,0 +1,13 @@
+// mode: ruby
+class User
+  attr_accessor :first_name, :last_name, :created_at, :favorite_programming_languages
+
+  def initialize
+    @first_name = ""
+    @last_name = ""
+    @created_at = Time.now
+    @favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]
+  end
+end
+
+user = User.new

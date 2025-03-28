@@ -1,0 +1,7 @@
+// mode: powershell
+$user = [PSCustomObject]@{
+  first_name = ""
+  last_name = ""
+  created_at = Get-Date
+  favorite_programming_languages = @("python", "javascript", "HTML", "CSS", "Bash")
+}

@@ -1,0 +1,9 @@
+// mode: raku
+class User {
+    has Str $.first_name = "";
+    has Str $.last_name = "";
+    has DateTime $.created_at = DateTime.now;
+    has @.favorite_programming_languages = ("python", "javascript", "HTML", "CSS", "Bash");
+}
+
+my $user = User.new;

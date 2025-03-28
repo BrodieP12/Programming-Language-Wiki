@@ -1,0 +1,18 @@
+// mode: rust
+use chrono::{DateTime, Utc};
+
+struct User {
+    first_name: String,
+    last_name: String,
+    created_at: DateTime<Utc>,
+    favorite_programming_languages: Vec<String>,
+}
+
+fn main() {
+    let user = User {
+        first_name: "".to_string(),
+        last_name: "".to_string(),
+        created_at: Utc::now(),
+        favorite_programming_languages: vec!["python".into(), "javascript".into(), "HTML".into(), "CSS".into(), "Bash".into()],
+    };
+}

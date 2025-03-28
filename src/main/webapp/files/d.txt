@@ -1,0 +1,14 @@
+// mode: d
+import std.datetime;
+import std.array;
+
+struct User {
+    string first_name = "";
+    string last_name = "";
+    SysTime created_at = Clock.currTime();
+    string[] favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"];
+}
+
+void main() {
+    User user;
+}

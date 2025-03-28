@@ -1,0 +1,7 @@
+// mode: perl
+my $user = {
+    first_name => "",
+    last_name => "",
+    created_at => scalar localtime,
+    favorite_programming_languages => ["python", "javascript", "HTML", "CSS", "Bash"]
+};

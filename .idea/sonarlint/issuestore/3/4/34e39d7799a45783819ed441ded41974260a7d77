@@ -1,0 +1,104 @@
+
+Ejavascript:S3504")Unexpected var, use let or const instead.(‘«º™
+Ejavascript:S3504")Unexpected var, use let or const instead.(Ğ¸×“
+Jjavascript:S3504")Unexpected var, use let or const instead.(»‡Àùÿÿÿÿ
+Jjavascript:S3504")Unexpected var, use let or const instead.(÷Ç¥Àøÿÿÿÿ
+Fjavascript:S3504´")Unexpected var, use let or const instead.(Ô‰×Ş
+Kjavascript:S3504µ")Unexpected var, use let or const instead.(õ´«øÿÿÿÿ
+Kjavascript:S3504¶")Unexpected var, use let or const instead.(ÁŒåşúÿÿÿÿ
+Fjavascript:S3504·")Unexpected var, use let or const instead.(ÃëÕä
+Ejavascript:S3504¸")Unexpected var, use let or const instead.(éĞÏD
+rjavascript:S3776º"URefactor this function to reduce its Cognitive Complexity from 206 to the 15 allowed.(ˆè²Ô
+Kjavascript:S3504Ğ")Unexpected var, use let or const instead.(Ó»šıÿÿÿÿ
+Fjavascript:S3504Ñ")Unexpected var, use let or const instead.(½ûíé
+Kjavascript:S3504Ò")Unexpected var, use let or const instead.(ïŸÆ¡ÿÿÿÿÿ
+Kjavascript:S3504Ô")Unexpected var, use let or const instead.(Í¢æûúÿÿÿÿ
+Kjavascript:S3504Õ")Unexpected var, use let or const instead.(¿ãä„ùÿÿÿÿ
+}javascript:S6582Õ"[Prefer using an optional chain expression instead, as it's more concise and easier to read.(¿ãä„ùÿÿÿÿ
+Kjavascript:S3504×")Unexpected var, use let or const instead.(ø®ô×ıÿÿÿÿ
+Kjavascript:S3504Ş")Unexpected var, use let or const instead.(Ó»šıÿÿÿÿ
+Fjavascript:S3504ß")Unexpected var, use let or const instead.(½ûíé
+Kjavascript:S3504à")Unexpected var, use let or const instead.(ïŸÆ¡ÿÿÿÿÿ
+Kjavascript:S3504â")Unexpected var, use let or const instead.(ñÉâÁùÿÿÿÿ
+Kjavascript:S3504ã")Unexpected var, use let or const instead.(¿ãä„ùÿÿÿÿ
+}javascript:S6582ã"[Prefer using an optional chain expression instead, as it's more concise and easier to read.(¿ãä„ùÿÿÿÿ
+Kjavascript:S3504å")Unexpected var, use let or const instead.(ø®ô×ıÿÿÿÿ
+Kjavascript:S3504ğ")Unexpected var, use let or const instead.(—ìçıÿÿÿÿ
+Kjavascript:S3504ñ")Unexpected var, use let or const instead.(æÀÎøÿÿÿÿ
+Fjavascript:S3504ü")Unexpected var, use let or const instead.(Ê¦
+Kjavascript:S3504ÿ")Unexpected var, use let or const instead.(‡å÷Äøÿÿÿÿ
+Fjavascript:S3504€")Unexpected var, use let or const instead.(•­¹ù
+Fjavascript:S3504")Unexpected var, use let or const instead.(×üå‡
+Kjavascript:S3504‚")Unexpected var, use let or const instead.(¿Ì¾”şÿÿÿÿ
+Fjavascript:S3504…")Unexpected var, use let or const instead.(‹¡Ç
+Kjavascript:S3504‘")Unexpected var, use let or const instead.(Ó»šıÿÿÿÿ
+|javascript:S2392‘"ZConsider moving declaration of 'line' as it is referenced outside current binding context.(Ó»šıÿÿÿÿ
+Kjavascript:S3504’")Unexpected var, use let or const instead.(åêÙùÿÿÿÿ
+‹javascript:S2392’"iConsider moving declaration of 'singleLineCondition' as it is referenced outside current binding context.(åêÙùÿÿÿÿ
+Kjavascript:S3504•")Unexpected var, use let or const instead.(ğåÁùÿÿÿÿ
+‚javascript:S2392•"`Consider moving declaration of 'checkToken' as it is referenced outside current binding context.(ğåÁùÿÿÿÿ
+Kjavascript:S3504–")Unexpected var, use let or const instead.(Òˆœ´ûÿÿÿÿ
+Kjavascript:S3504›")Unexpected var, use let or const instead.(éïÁ‰øÿÿÿÿ
+Bjavascript:S2814›" 'tokenRange' is already defined.(éïÁ‰øÿÿÿÿ
+‚javascript:S2392›"`Consider moving declaration of 'tokenRange' as it is referenced outside current binding context.(éïÁ‰øÿÿÿÿ
+Kjavascript:S3504«")Unexpected var, use let or const instead.(ÙèÓ¹üÿÿÿÿ
+€javascript:S2392«"^Consider moving declaration of 'tokenPos' as it is referenced outside current binding context.(ÙèÓ¹üÿÿÿÿ
+Fjavascript:S3504µ")Unexpected var, use let or const instead.(ØÿÇù
+javascript:S2392µ"bConsider moving declaration of 'nextTokenPos' as it is referenced outside current binding context.(ØÿÇù
+Kjavascript:S3504¶")Unexpected var, use let or const instead.(Ğïÿÿÿÿÿ
+javascript:S2392¶"_Consider moving declaration of 'endColumn' as it is referenced outside current binding context.(Ğïÿÿÿÿÿ
+Kjavascript:S3504¿")Unexpected var, use let or const instead.(«æü±øÿÿÿÿ
+Ejavascript:S3504À")Unexpected var, use let or const instead.(ñì¸
+Kjavascript:S3504Á")Unexpected var, use let or const instead.(úÅ‰ùÿÿÿÿ
+Fjavascript:S3504Å")Unexpected var, use let or const instead.(ß°ú®
+~javascript:S2392Å"aConsider moving declaration of 'outputRange' as it is referenced outside current binding context.(ß°ú®
+ˆjavascript:S4165Å"kReview this redundant assignment: "outputRange" already holds the assigned value along all execution paths.(ß°ú®
+Fjavascript:S3504Æ")Unexpected var, use let or const instead.(¿²—
+Kjavascript:S3504Ê")Unexpected var, use let or const instead.(¿—¦­øÿÿÿÿ
+Fjavascript:S3504Ö")Unexpected var, use let or const instead.(‡õÏÕ
+7javascript:S2814Ö"'line' is already defined.(‡õÏÕ
+Kjavascript:S3504×")Unexpected var, use let or const instead.(åêÙùÿÿÿÿ
+Kjavascript:S2814×")'singleLineCondition' is already defined.(åêÙùÿÿÿÿ
+Fjavascript:S3504Ü")Unexpected var, use let or const instead.(èÈâ•
+=javascript:S2814Ü" 'checkToken' is already defined.(èÈâ•
+Kjavascript:S3504ò")Unexpected var, use let or const instead.(ÙèÓ¹üÿÿÿÿ
+@javascript:S2814ò"'tokenPos' is already defined.(ÙèÓ¹üÿÿÿÿ
+ajavascript:S6660€"?'If' statement should not be the only statement in 'else' block(»êÌÜúÿÿÿÿ
+Fjavascript:S3504ƒ")Unexpected var, use let or const instead.(ØÿÇù
+?javascript:S2814ƒ""'nextTokenPos' is already defined.(ØÿÇù
+Kjavascript:S3504„")Unexpected var, use let or const instead.(Ğïÿÿÿÿÿ
+Ajavascript:S2814„"'endColumn' is already defined.(Ğïÿÿÿÿÿ
+Sjavascript:S1854’"1Remove this useless assignment to variable "val".(¥Ÿ¼Ûüÿÿÿÿ
+Kjavascript:S3504É")Unexpected var, use let or const instead.(¢àóïÿÿÿÿÿ
+;javascript:S2814É"'row' is already defined.(¢àóïÿÿÿÿÿ
+Fjavascript:S3504Ë")Unexpected var, use let or const instead.(¦‰¤
+<javascript:S2814Ë"'endColumn' is already defined.(¦‰¤
+Fjavascript:S3504Ù")Unexpected var, use let or const instead.(‘«º™
+Kjavascript:S3504Ú")Unexpected var, use let or const instead.(¹ñÅ˜ÿÿÿÿÿ
+Kjavascript:S3504Û")Unexpected var, use let or const instead.(óÉÔêüÿÿÿÿ
+Kjavascript:S3504Ü")Unexpected var, use let or const instead.(³†‹™şÿÿÿÿ
+Kjavascript:S3504İ")Unexpected var, use let or const instead.(Ùë¸òúÿÿÿÿ
+Kjavascript:S3504Ş")Unexpected var, use let or const instead.(şÈ¬ãùÿÿÿÿ
+qjavascript:S3776å"TRefactor this function to reduce its Cognitive Complexity from 60 to the 15 allowed.(ˆè²Ô
+Ejavascript:S3504ç")Unexpected var, use let or const instead.(üĞÆ
+Ejavascript:S3504ğ")Unexpected var, use let or const instead.(†¬;
+njavascript:S4138ñ"LExpected a `for-of` loop instead of a `for` loop with this simple iteration.(áÍã×ùÿÿÿÿ
+Kjavascript:S3504ñ")Unexpected var, use let or const instead.(áÍã×ùÿÿÿÿ
+Kjavascript:S3504ò")Unexpected var, use let or const instead.(ÒÑ¦èúÿÿÿÿ
+Fjavascript:S3504ô")Unexpected var, use let or const instead.(•­¹ù
+Fjavascript:S3504")Unexpected var, use let or const instead.(èÈâ•
+Kjavascript:S3504‚")Unexpected var, use let or const instead.(åêÙùÿÿÿÿ
+Kjavascript:S3504˜")Unexpected var, use let or const instead.(ŒË°¨şÿÿÿÿ
+Ejavascript:S3504™")Unexpected var, use let or const instead.(†¬;
+Kjavascript:S3504š")Unexpected var, use let or const instead.(…ÀÓ×úÿÿÿÿ
+Fjavascript:S3504›")Unexpected var, use let or const instead.(¿óËé
+Fjavascript:S3504¬")Unexpected var, use let or const instead.(ª¡€¨
+}javascript:S6582­"[Prefer using an optional chain expression instead, as it's more concise and easier to read.(óÔå™ÿÿÿÿÿ
+Kjavascript:S3504¯")Unexpected var, use let or const instead.(‘†ù³øÿÿÿÿ
+Fjavascript:S3504´")Unexpected var, use let or const instead.(—éŒØ
+Fjavascript:S3504º")Unexpected var, use let or const instead.(ÏÆ·ä
+Fjavascript:S3504¼")Unexpected var, use let or const instead.(Ë˜‡
+Kjavascript:S3504Â")Unexpected var, use let or const instead.(Ó»šıÿÿÿÿ
+Fjavascript:S3504Ã")Unexpected var, use let or const instead.(ù€¹Í
+Kjavascript:S3504Æ")Unexpected var, use let or const instead.(‹‡„¾úÿÿÿÿ
+Kjavascript:S3504É")Unexpected var, use let or const instead.(–êü˜ûÿÿÿÿ

@@ -1,0 +1,6 @@
+// mode: batchfile
+declare -A user
+user[first_name]=""
+user[last_name]=""
+user[created_at]="$(date)"
+user[favorite_programming_languages]="python javascript HTML CSS Bash"

@@ -1,0 +1,9 @@
+// mode: swift
+struct User {
+    var first_name: String = ""
+    var last_name: String = ""
+    var created_at: Date = Date()
+    var favorite_programming_languages: [String] = ["python", "javascript", "HTML", "CSS", "Bash"]
+}
+
+let user = User()

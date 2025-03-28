@@ -1,0 +1,19 @@
+// mode: c_cpp
+#include <string>
+#include <vector>
+#include <ctime>
+
+struct User {
+    std::string first_name;
+    std::string last_name;
+    std::time_t created_at;
+    std::vector<std::string> favorite_programming_languages;
+
+    User() : first_name(""), last_name(""), created_at(std::time(nullptr)),
+             favorite_programming_languages({"python", "javascript", "HTML", "CSS", "Bash"}) {}
+};
+
+int main() {
+    User user;
+    return 0;
+}

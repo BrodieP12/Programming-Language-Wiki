@@ -2,6 +2,7 @@ package org.example.compiletogether.data_access;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.compiletogether.model.User;
+import org.example.compiletogether.model.project.ProgrammingLanguage;
 import org.example.shared.email.EmailThread;
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -19,7 +20,7 @@ import static org.example.shared.MySQL_Connect.getConnection;
 
 public class UserDAO {
     public static void main(String[] args) {
-        System.out.println(get("brodiepasker20@gmail.com"));
+        System.out.println(getFavoriteLanguages(1));
     }
 
     public static List<User> getAll() {
@@ -65,12 +66,34 @@ public class UserDAO {
                 String privileges = rs.getString("privileges");
                 Instant createdAt = rs.getTimestamp("created_at").toInstant();
                 String timezone = rs.getString("timezone");
+
                 user = new User(userId, firstName, lastName, email, phone, password, language, status, privileges, createdAt, timezone);
+                user.setFavorite_languages(getFavoriteLanguages(userId));
             }
         } catch(SQLException e) {
             throw new RuntimeException(e);
         }
         return user;
+    }
+
+    public static List<ProgrammingLanguage> getFavoriteLanguages(int userID) {
+        List<ProgrammingLanguage> programmingLanguages = new ArrayList<>();
+        try (Connection connection = getConnection()) {
+            CallableStatement cstmt = connection.prepareCall("{call sp_get_favorite_programming_language(?)}");
+            cstmt.setInt(1, userID);
+            ResultSet rs = cstmt.executeQuery();
+            while(rs.next()) {
+                int languageId = rs.getInt("language_id");
+                String language_name = rs.getString("language_name");
+                String version = rs.getString("version");
+
+                ProgrammingLanguage programmingLanguage = new ProgrammingLanguage(languageId, language_name, version);
+                programmingLanguages.add(programmingLanguage);
+            }
+        }catch(SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return programmingLanguages;
     }
 
     public static boolean add(User user) {

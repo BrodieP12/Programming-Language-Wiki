@@ -1,0 +1,4 @@
+// mode: javascript
+function greet() {
+    console.log("Hello {{firstName=Guest}}!");
+}

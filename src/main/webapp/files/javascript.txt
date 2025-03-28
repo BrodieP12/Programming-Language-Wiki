@@ -1,0 +1,7 @@
+// mode: javascript
+const user = {
+  first_name: "",
+  last_name: "",
+  created_at: new Date(),
+  favorite_programming_languages: ['python', 'javascript', 'HTML', 'CSS', 'Bash']
+};

@@ -1,0 +1,14 @@
+  // mode: cobol
+    IDENTIFICATION DIVISION.
+       PROGRAM-ID. USER-OBJECT.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 USER.
+           05 FIRST-NAME                  PIC X(30) VALUE SPACES.
+           05 LAST-NAME                   PIC X(30) VALUE SPACES.
+           05 CREATED-AT                  PIC X(25) VALUE FUNCTION CURRENT-DATE.
+           05 FAVORITE-PROGRAMMING-LANGUAGES.
+              10 LANGUAGES OCCURS 5 TIMES PIC X(20)
+                  VALUE "python" "javascript" "HTML" "CSS" "Bash".
+       PROCEDURE DIVISION.
+           STOP RUN.

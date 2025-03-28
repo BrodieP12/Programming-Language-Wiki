@@ -1,0 +1,15 @@
+// mode: haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Data.Time (getCurrentTime, UTCTime)
+
+data User = User {
+  first_name :: String,
+  last_name :: String,
+  created_at :: UTCTime,
+  favorite_programming_languages :: [String]
+} deriving Show
+
+main = do
+  currentTime <- getCurrentTime
+  let user = User "" "" currentTime ["python", "javascript", "HTML", "CSS", "Bash"]
+  print user

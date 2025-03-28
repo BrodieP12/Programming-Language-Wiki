@@ -196,7 +196,7 @@
                     const editor = ace.edit("editor");
                     editor.session.setMode("ace/mode/html");
                     editor.setTheme("ace/theme/monokai");
-                    editor.session.setMode("ace/mode/javascript")
+                    editor.session.setMode("ace/mode/javascript");
                 </script>
             </div>
         </div>

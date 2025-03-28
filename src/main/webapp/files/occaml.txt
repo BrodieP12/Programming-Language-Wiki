@@ -1,0 +1,9 @@
+// mode: ocaml
+type user = {
+  first_name : string;
+  last_name : string;
+  created_at : float; (* timestamp *)
+  favorite_programming_languages : string list;
+}
+
+let user = { first_name = ""; last_name = ""; created_at = Unix.time (); favorite_programming_languages = ["python"; "javascript"; "HTML"; "CSS"; "Bash"] }

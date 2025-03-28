@@ -1,0 +1,15 @@
+// mode: c_cpp
+#include <stdio.h>
+#include <time.h>
+
+struct User {
+    char first_name[50];
+    char last_name[50];
+    time_t created_at;
+    char *favorite_programming_languages[5];
+};
+
+int main() {
+    struct User user = {"", "", time(NULL), {"python", "javascript", "HTML", "CSS", "Bash"}};
+    return 0;
+}

@@ -1,0 +1,26 @@
+
+[	java:S112&"FDefine and throw a dedicated exception instead of using a generic one.(£¸ÍÍ
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»÷œÁûÿÿÿÿ
+f	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÀ
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ˆŠšÛúÿÿÿÿ
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.( ¬„‰úÿÿÿÿ
+f	java:S117 "QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(£¿õÄ
+f	java:S117!"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ïåğ›
+k	java:S117""QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¢Şò‚üÿÿÿÿ
+f	java:S117X"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ËíŒ‡
+k	java:S117b"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğ“ˆ…ûÿÿÿÿ
+f	java:S117c"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ë¼€ê
+f	java:S117d"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğû€Ç
+f	java:S117e"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ËÄ©Ï
+f	java:S117f"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(±¬á¼
+f	java:S117g"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(›§´°
+e
+java:S2095-"OUse try-with-resources or close this "CallableStatement" in a "finally" clause.(¬É²ñ
+j
+java:S2095"OUse try-with-resources or close this "CallableStatement" in a "finally" clause.(íò¦Ïşÿÿÿÿ
+j
+java:S2095?"OUse try-with-resources or close this "CallableStatement" in a "finally" clause.(á‹é–ùÿÿÿÿ
+j
+java:S2095]"OUse try-with-resources or close this "CallableStatement" in a "finally" clause.(’¢ó¯şÿÿÿÿ
+V	java:S1258"<This block of commented-out lines of code should be removed.(½ğ’ôùÿÿÿÿ
+V	java:S125Q"<This block of commented-out lines of code should be removed.(½ğ’ôùÿÿÿÿ

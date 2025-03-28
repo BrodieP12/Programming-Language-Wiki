@@ -1,0 +1,11 @@
+// mode: julia
+using Dates
+struct User
+    first_name::String
+    last_name::String
+    created_at::DateTime
+    favorite_programming_languages::Vector{String}
+end
+
+User() = User("", "", now(), ["python", "javascript", "HTML", "CSS", "Bash"])
+user = User()

@@ -1,0 +1,9 @@
+// mode: basic
+Public Class User
+    Public Property FirstName As String = ""
+    Public Property LastName As String = ""
+    Public Property CreatedAt As DateTime = DateTime.Now
+    Public Property FavoriteProgrammingLanguages As List(Of String) = New List(Of String) From {"python", "javascript", "HTML", "CSS", "Bash"}
+End Class
+
+Dim user As New User()

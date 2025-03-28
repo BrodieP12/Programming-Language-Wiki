@@ -8,15 +8,12 @@ import io.github.cdimascio.dotenv.Dotenv;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
-import org.example.compiletogether.model.ProgrammingLanguage;
-import org.example.compiletogether.model.User;
+import org.example.compiletogether.model.project.ProgrammingLanguage;
 
 import java.io.IOException;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.Arrays;
-import java.util.List;
 
 import static org.example.shared.MySQL_Connect.getConnection;
 
@@ -25,9 +22,8 @@ public class ProgrammingLanguageDAO {
     private static OkHttpClient client = new OkHttpClient();
 
     public static void main(String[] args) {
-        retrieveLanguagesAddToDB();
-    }
 
+    }
 
     public static ProgrammingLanguage[] retrieveAvailableProgrammingLanguagesFromAPI() {
         String apiURL = dotenv.get("CODE_EXECUTION_API_URL"); // Put in environment variables because there is no security for the api
@@ -65,7 +61,6 @@ public class ProgrammingLanguageDAO {
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
-
         }
     }
 

@@ -1,0 +1,6 @@
+// mode: forth
+: user ( -- )
+  ." first_name: " cr
+  ." last_name: " cr
+  ." created_at: " cr
+  ." favorite_programming_languages: python, javascript, HTML, CSS, Bash" cr ;

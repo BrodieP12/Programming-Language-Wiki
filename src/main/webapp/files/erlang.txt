@@ -1,0 +1,3 @@
+// mode: erlang
+-record(user, {first_name = "", last_name = "", created_at = calendar:local_time(), favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]}).
+User = #user{}.

@@ -1,0 +1,6 @@
+// mode: elixir
+defmodule User do
+  defstruct first_name: "", last_name: "", created_at: nil, favorite_programming_languages: ["python", "javascript", "HTML", "CSS", "Bash"]
+end
+
+user = %User{created_at: NaiveDateTime.utc_now()}

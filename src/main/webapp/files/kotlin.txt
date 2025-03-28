@@ -1,0 +1,9 @@
+// mode: kotlin
+data class User(
+    val first_name: String = "",
+    val last_name: String = "",
+    val created_at: Date = Date(),
+    val favorite_programming_languages: List<String> = listOf("python", "javascript", "HTML", "CSS", "Bash")
+)
+
+val user = User()

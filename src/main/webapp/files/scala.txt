@@ -1,0 +1,9 @@
+// mode: scala
+case class User(
+  first_name: String = "",
+  last_name: String = "",
+  created_at: java.util.Date = new java.util.Date(),
+  favorite_programming_languages: List[String] = List("python", "javascript", "HTML", "CSS", "Bash")
+)
+
+val user = User()

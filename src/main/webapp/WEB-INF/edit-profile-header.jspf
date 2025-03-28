@@ -3,7 +3,7 @@
         <div class="row">
             <!-- Profile banner START -->
             <div class="col-12">
-                <div class="card bg-light card-body">
+                <div class="card card-body">
                     <!-- Profile info -->
                     <div class="col d-flex justify-content-between align-items-center">
                         <div>

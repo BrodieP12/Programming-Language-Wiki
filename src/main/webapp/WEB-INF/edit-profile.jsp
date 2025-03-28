@@ -12,7 +12,7 @@
                     <!-- Edit profile START -->
                     <div class="card bg-transparent border rounded-3">
                         <!-- Card header -->
-                        <div class="card-header bg-light border-bottom">
+                        <div class="card-header border-bottom">
                             <h3 class="card-header-title mb-0">Edit Profile</h3>
                         </div>
                         <!-- Card body START -->

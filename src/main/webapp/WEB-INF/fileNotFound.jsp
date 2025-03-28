@@ -150,7 +150,7 @@
                 <h1>404</h1>
                 <h2>Page Not Found</h2>
                 <h3>Program while you wait</h3>
-                <nav class="navbar navbar-light bg-light">
+                <nav class="navbar">
                     <form class="form-inline">
                         <button class="btn btn-outline-success add-file" type="button">Add</button>
                         <button class="btn btn-outline-secondary" type="button">Rename</button>

@@ -20,8 +20,8 @@
                                 <div class="mb-4">
                                     <label for="password1" class="form-label">Password *</label>
                                     <div class="input-group input-group-lg">
-                                        <span class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i class="fas fa-lock"></i></span>
-                                        <input type="password" class="form-control <c:if test="${not empty password1Error }">is-invalid</c:if> border-0 bg-light rounded-end ps-1" placeholder="*********" id="password1" name="password1" value="${password1}">
+                                        <span class="input-group-text rounded-start border-0 text-secondary px-3"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control <c:if test="${not empty password1Error }">is-invalid</c:if> border-0 rounded-end ps-1" placeholder="*********" id="password1" name="password1" value="${password1}">
                                         <c:if test="${not empty password1Error }"><div class="invalid-feedback">${password1Error}</div></c:if>
                                     </div>
                                 </div>
@@ -29,8 +29,8 @@
                                 <div class="mb-4">
                                     <label for="password2" class="form-label">Confirm Password *</label>
                                     <div class="input-group input-group-lg">
-                                        <span class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i class="fas fa-lock"></i></span>
-                                        <input type="password" class="form-control <c:if test="${not empty password2Error }">is-invalid</c:if>  border-0 bg-light rounded-end ps-1" placeholder="*********" id="password2" name="password2" value="${password2}">
+                                        <span class="input-group-textrounded-start border-0 text-secondary px-3"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control <c:if test="${not empty password2Error }">is-invalid</c:if>  border-0 ounded-end ps-1" placeholder="*********" id="password2" name="password2" value="${password2}">
                                         <c:if test="${not empty password2Error }"><div class="invalid-feedback">${password2Error}</div></c:if>
                                     </div>
                                 </div>

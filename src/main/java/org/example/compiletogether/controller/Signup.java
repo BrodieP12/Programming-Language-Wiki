@@ -71,13 +71,15 @@ public class Signup extends HttpServlet {
                 req.setAttribute("userAddFail", "User could not be added");
             }
             if(userAdded) {
+                user = UserDAO.get(email);
                 user.setPassword(null);
+
                 HttpSession session = req.getSession(); // get an existing session if one exists
                 session.invalidate(); // remove any existing sessions
                 session = req.getSession(); // create a brand new session
                 session.setAttribute("activeUser", user);
                 session.setAttribute("flashMessageSuccess", "User successfully added");
-                resp.sendRedirect(req.getContextPath()); // Redirects the user to the homepage
+                resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/")); // Redirects the user to the homepage
                 return;
             }
         }

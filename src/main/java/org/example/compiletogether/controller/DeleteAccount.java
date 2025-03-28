@@ -31,32 +31,25 @@ public class DeleteAccount extends HttpServlet {
         req.getRequestDispatcher("WEB-INF/delete-account.jsp").forward(req, resp);
     }
 
+
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String email = req.getParameter("email");
-        req.setAttribute("email", email);
-
         HttpSession session = req.getSession();
-        User user = (User)session.getAttribute("activeUser");
-
+        User activeUser = (User)session.getAttribute("activeUser");
         boolean errorFound = false;
-        User userFromDatabase = UserDAO.get(email);
-        if(userFromDatabase == null) {
+        if(!email.equals(activeUser.getEmail())) {
             errorFound = true;
-            session.setAttribute("flashMessageWarning", "You entered the wrong email.");
+            req.setAttribute("emailError", "The value you entered is not the same as <b>'" + activeUser.getEmail() + "'</b>.");
         }
-
         if(!errorFound) {
-            boolean deleted = UserDAO.delete(user);
-            if(deleted) {
-                session.invalidate();
-                session = req.getSession();
-                session.setAttribute("flashMessageWarning", "Your account has been deleted.");
-                resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/"));
-                return;
-            }
+            UserDAO.delete(activeUser);
+            session.invalidate();
+            session = req.getSession();
+            session.setAttribute("flashMessageWarning", "Your account has been deleted.");
+            resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/")); // Redirects to the home page
+            return;
         }
-
         req.setAttribute("pageTitle", "Delete Account");
         req.getRequestDispatcher("WEB-INF/delete-account.jsp").forward(req, resp);
     }

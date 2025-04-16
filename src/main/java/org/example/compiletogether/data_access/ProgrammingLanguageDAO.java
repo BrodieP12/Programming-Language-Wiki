@@ -69,7 +69,7 @@ public class ProgrammingLanguageDAO {
 //                .get()
 //                .build();
 //
-//        ProgrammingLanguage[] programmingLanguages = null;
+        ProgrammingLanguage[] programmingLanguages = null;
 //
 //        try {
 //            Response response = client.newCall(request).execute();
@@ -86,7 +86,7 @@ public class ProgrammingLanguageDAO {
 //        } catch (IOException e) {
 //            throw new RuntimeException(e);
 //        }
-//        return programmingLanguages;
+         return programmingLanguages;
     }
 
     public static void retrieveLanguagesAddToDB() {

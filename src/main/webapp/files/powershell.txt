@@ -1,7 +1,7 @@
 // mode: powershell
 $user = [PSCustomObject]@{
-  first_name = ""
-  last_name = ""
-  created_at = Get-Date
-  favorite_programming_languages = @("python", "javascript", "HTML", "CSS", "Bash")
+  first_name = ":{{firstName[Guest]:}}"
+  last_name = ":{{lastName[Account]:}}"
+  created_at = Get-Date -Year :{{createdYear[1900]:}} -Month :{{createdMonth[1]:}} -Day :{{createdDay[1]:}}
+  favorite_programming_languages = @(double-quote-comma)
 }

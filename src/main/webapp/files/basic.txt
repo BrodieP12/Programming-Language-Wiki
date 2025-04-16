@@ -1,9 +1,9 @@
 // mode: basic
 Public Class User
-    Public Property FirstName As String = ""
-    Public Property LastName As String = ""
-    Public Property CreatedAt As DateTime = DateTime.Now
-    Public Property FavoriteProgrammingLanguages As List(Of String) = New List(Of String) From {"python", "javascript", "HTML", "CSS", "Bash"}
+    Public Property FirstName As String = ":{{firstName[Guest]:}}"
+    Public Property LastName As String = ":{{lastName[Account]:}}"
+    Public Property CreatedAt As DateTime = _DATEVALUE(":{{createdYear[1900]:}}-:{{createdMonth[1]:}}-:{{createdDay[1]:}}")
+    Public Property FavoriteProgrammingLanguages As List(Of String) = New List(Of String) From {double-quote-comma}
 End Class
 
 Dim user As New User()

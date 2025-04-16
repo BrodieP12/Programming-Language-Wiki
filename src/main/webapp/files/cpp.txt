@@ -9,8 +9,18 @@ struct User {
     std::time_t created_at;
     std::vector<std::string> favorite_programming_languages;
 
-    User() : first_name(""), last_name(""), created_at(std::time(nullptr)),
-             favorite_programming_languages({"python", "javascript", "HTML", "CSS", "Bash"}) {}
+    User() : first_name(":{{firstName[Guest]:}}"),
+             last_name(":{{lastName[Account]:}}"),
+             favorite_programming_languages({double-quote-comma}) {}
+             std::tm timeinfo = {};
+                     timeinfo.tm_year = :{{createdYear[1900]:}} - 1900;
+                     timeinfo.tm_mon  = :{{createdMonth[1]:}};
+                     timeinfo.tm_mday = :{{createdDay[1]:}};
+                     timeinfo.tm_hour = :{{createdHour[0]:}};
+                     timeinfo.tm_min  = :{{createdMin[0]:}};
+                     timeinfo.tm_sec  = :{{createdSec[0]:}};
+
+                     created_at = std::mktime(&timeinfo);
 };
 
 int main() {

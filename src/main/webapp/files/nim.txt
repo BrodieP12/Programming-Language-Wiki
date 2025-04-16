@@ -7,4 +7,4 @@ type
     created_at: Time
     favorite_programming_languages: seq[string]
 
-let user = User(first_name: "", last_name: "", created_at: now(), favorite_programming_languages: @["python", "javascript", "HTML", "CSS", "Bash"])
+let user = User(first_name: ":{{firstName[Guest]:}}", last_name: ":{{lastName[Account]:}}", created_at: initDateTime(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}}), favorite_programming_languages: @[double-quote-comma])

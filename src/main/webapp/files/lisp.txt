@@ -5,8 +5,8 @@
   created_at
   favorite_programming_languages)
 
-(let ((user (make-user :first_name ""
-                       :last_name ""
-                       :created_at (get-universal-time)
-                       :favorite_programming_languages '("python" "javascript" "HTML" "CSS" "Bash"))))
+(let ((user (make-user :first_name ":{{firstName[Guest]:}}"
+                       :last_name ":{{lastName[Account]:}}"
+                       :created_at (setq today-date (encode-universal-time :{{createdSec[0]:}} :{{createdMin[0]:}} :{{createdHour[0]:}} :{{createdDay[1]:}} :{{createdMonth[1]:}} :{{createdYear[1900]:}}))
+                       :favorite_programming_languages (space-sep))))
   user)

@@ -1,4 +1,4 @@
-package org.example.compiletogether.model.project;
+package org.example.compiletogether.model.ProgrammingLanguageData;
 
 public class ProgrammingLanguageAlias {
     private int alias_id;

@@ -1,19 +1,19 @@
 // mode: pascal
+uses SysUtils;
+
 type
   TUser = record
     first_name: string[30];
     last_name: string[30];
     created_at: TDateTime;
-    favorite_programming_languages: array[1..5] of string[20];
+    favorite_programming_languages: array[1..:{{lengthOfFavLangs[3]:}] of string[20];
   end;
 
 var
   user: TUser;
 begin
-  user.created_at := Now;
-  user.favorite_programming_languages[1] := 'python';
-  user.favorite_programming_languages[2] := 'javascript';
-  user.favorite_programming_languages[3] := 'HTML';
-  user.favorite_programming_languages[4] := 'CSS';
-  user.favorite_programming_languages[5] := 'Bash';
+  user.first_name := ':{{firstName[Guest]:}}'
+  user.last_name := ':{{lastName[Account]:}}'
+  user.created_at := EncodeDate(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}});
+  assignment-based-statement
 end.

@@ -1,5 +1,5 @@
 // mode: rust
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
 
 struct User {
     first_name: String,
@@ -9,10 +9,17 @@ struct User {
 }
 
 fn main() {
+    let naive_date = NaiveDate::from_ymd_opt(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}})
+            .unwrap()
+            .and_hms_opt(:{{createdHour[0]:}}, :{{createdMin[0]:}}, :{{createdSec[0]:}})
+            .unwrap();
+
+    let created_at = DateTime::<Utc>::from_utc(naive_date, Utc);
+
     let user = User {
-        first_name: "".to_string(),
-        last_name: "".to_string(),
+        first_name: ":{{firstName[Guest]:}}".to_string(),
+        last_name: ":{{lastName[Account]:}}".to_string(),
         created_at: Utc::now(),
-        favorite_programming_languages: vec!["python".into(), "javascript".into(), "HTML".into(), "CSS".into(), "Bash".into()],
+        favorite_programming_languages: vec![double-quote-into],
     };
 }

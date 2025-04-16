@@ -1,9 +1,9 @@
 // mode: csharp
 public class User {
-    public string FirstName { get; set; } = "";
-    public string LastName { get; set; } = "";
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
-    public List<string> FavoriteProgrammingLanguages { get; set; } = new List<string> { "python", "javascript", "HTML", "CSS", "Bash" };
+    public string FirstName { get; set; } = ":{{firstName[Guest]:}}";
+    public string LastName { get; set; } = ":{{lastName[Account]:}}";
+    public DateTime CreatedAt { get; set; } = new DateTime(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}});
+    public List<string> FavoriteProgrammingLanguages { get; set; } = new List<string> { double-quote-comma };
 }
 
 var user = new User();

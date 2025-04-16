@@ -1,9 +1,10 @@
 // mode: swift
+import Foundation
 struct User {
-    var first_name: String = ""
-    var last_name: String = ""
-    var created_at: Date = Date()
-    var favorite_programming_languages: [String] = ["python", "javascript", "HTML", "CSS", "Bash"]
+    var first_name: String = ":{{firstName[Guest]:}}"
+    var last_name: String = ":{{lastName[Account]:}}"
+    var created_at: Date = Calendar.current.date(from: DateComponents(year: :{{createdYear[1900]:}}, month: :{{createdMonth[1]:}}, day: :{{createdDay[1]:}}))
+    var favorite_programming_languages: [String] = [double-quote-comma]
 }
 
 let user = User()

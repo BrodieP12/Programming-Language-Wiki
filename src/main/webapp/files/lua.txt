@@ -1,7 +1,7 @@
 // mode: lua
 user = {
-  first_name = "",
-  last_name = "",
-  created_at = os.date(),
-  favorite_programming_languages = {"python", "javascript", "HTML", "CSS", "Bash"}
+  first_name = ":{{firstName[Guest]:}}",
+  last_name = ":{{lastName[Account]:}}",
+  created_at = os.time{year=:{{createdYear[1900]:}}, month=:{{createdMonth[1]:}}, day=:{{createdDay[1]:}}},
+  favorite_programming_languages = {double-quote-comma}
 }

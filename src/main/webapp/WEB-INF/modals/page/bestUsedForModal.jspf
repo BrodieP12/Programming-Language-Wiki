@@ -1,0 +1,20 @@
+<div class="modal fade" id="bestUsedForModal" tabindex="-1" aria-labelledby="bestUsedForModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="bestUsedForModalLabel">Add Best Use Cases</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="bestUsedForFields" class="mb-3"></div>
+                <button type="button" class="btn btn-outline-secondary" onclick="addBestUsedForField()">+ Add Use Case</button>
+            </div>
+            <div class="modal-footer">
+                <input type="hidden" name="bestUsedForJson" id="bestUsedForJson">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="saveBestUsedFor()">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="${appURL}/scripts/modals/bestUsedForModal.js"></script>

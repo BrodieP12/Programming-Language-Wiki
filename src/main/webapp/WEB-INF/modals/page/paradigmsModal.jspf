@@ -1,0 +1,61 @@
+<!-- paradigmsModal.jspf -->
+<div class="modal fade" id="paradigmsModal" tabindex="-1" aria-labelledby="paradigmsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paradigmsModalLabel">
+                    <i class="bi bi-diagram-3"></i> Programming Paradigms
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Select from server -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="paradigmSelect" class="form-label">Choose from existing paradigms</label>
+                        <select id="paradigmSelect" class="form-select"></select>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" type="button" onclick="addParadigmFromSelect()">
+                            <i class="bi bi-plus-circle"></i> Add Selected
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual entry -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="paradigmInput" class="form-label">Custom paradigm</label>
+                        <input type="text" id="paradigmInput" class="form-control" placeholder="e.g. Functional" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="paradigmDescriptionInput" class="form-label">Description</label>
+                        <input type="text" id="paradigmDescriptionInput" class="form-control" placeholder="e.g. Emphasizes immutability and functions" />
+                    </div>
+                    <div class="col-12 mt-2 d-flex justify-content-end">
+                        <button class="btn btn-secondary" onclick="addParadigmFromInput()">
+                            <i class="bi bi-plus-circle-dotted"></i> Add Custom
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Preview -->
+                <div class="mb-3">
+                    <label class="form-label">Selected Paradigms</label>
+                    <ul class="list-group" id="paradigmPreviewList"></ul>
+                </div>
+
+                <input type="hidden" id="paradigmsJson" name="paradigmsJson" />
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="${appURL}/scripts/modals/paradigmsModal.js"></script>

@@ -6,9 +6,12 @@
        01 USER.
            05 FIRST-NAME                  PIC X(30) VALUE SPACES.
            05 LAST-NAME                   PIC X(30) VALUE SPACES.
-           05 CREATED-AT                  PIC X(25) VALUE FUNCTION CURRENT-DATE.
+           05  CREATED-AT                  PIC X(10) VALUE SPACES.
            05 FAVORITE-PROGRAMMING-LANGUAGES.
-              10 LANGUAGES OCCURS 5 TIMES PIC X(20)
-                  VALUE "python" "javascript" "HTML" "CSS" "Bash".
+              10 LANGUAGES OCCURS :{{lengthOfFavLangs[3]:}} TIMES PIC X(20)
+                  VALUE space-sep.
        PROCEDURE DIVISION.
+           MOVE ":{{firstName[Guest]:}}"
+           MOVE ":{{lastName[Account]:}}"
+           MOVE ":{{createdYear[1900]:}}-:{{createdMonth[1]:}}-:{{createdDay[1]:}}" TO CREATED-AT.
            STOP RUN.

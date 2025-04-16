@@ -1,9 +1,9 @@
 // mode: groovy
 class User {
-    String first_name = ""
-    String last_name = ""
-    Date created_at = new Date()
-    List<String> favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]
+    String first_name = ":{{firstName[Guest]:}}"
+    String last_name = ":{{lastName[Account]:}}"
+    Date created_at = new Date().parse("yyyy-MM-dd", ":{{createdYear[1900]:}}-:{{createdMonth[1]:}}-:{{createdDay[1]:}}")
+    List<String> favorite_programming_languages = [double-quote-comma]
 }
 
 def user = new User()

@@ -1,9 +1,9 @@
 // mode: kotlin
 data class User(
-    val first_name: String = "",
-    val last_name: String = "",
-    val created_at: Date = Date(),
-    val favorite_programming_languages: List<String> = listOf("python", "javascript", "HTML", "CSS", "Bash")
+    val first_name: String = ":{{firstName[Guest]:}}",
+    val last_name: String = ":{{lastName[Account]:}}",
+    val created_at: Date = java.time.LocalDate.of(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}})
+    val favorite_programming_languages: List<String> = listOf(double-quote-comma)
 )
 
 val user = User()

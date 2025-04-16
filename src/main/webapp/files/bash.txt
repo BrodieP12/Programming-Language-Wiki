@@ -1,6 +1,6 @@
 // mode: batchfile
 declare -A user
-user[first_name]=""
-user[last_name]=""
-user[created_at]="$(date)"
-user[favorite_programming_languages]="python javascript HTML CSS Bash"
+user[first_name]=":{{firstName[Guest]:}}"
+user[last_name]=":{{lastName[Account]:}}"
+user[created_at]=$(date -d ":{{createdYear[1900]:}}-:{{createdMonth[1]:}}-:{{createdDay[1]:}}" +%s)
+user[favorite_programming_languages]="space-without-quote-sep"

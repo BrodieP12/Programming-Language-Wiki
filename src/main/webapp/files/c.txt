@@ -5,11 +5,15 @@
 struct User {
     char first_name[50];
     char last_name[50];
-    time_t created_at;
-    char *favorite_programming_languages[5];
+    struct tm created_at;
+    char *favorite_programming_languages[:{{lengthOfFavLangs[3]:}}];
 };
 
 int main() {
-    struct User user = {"", "", time(NULL), {"python", "javascript", "HTML", "CSS", "Bash"}};
+    struct User user = {
+        ":{{firstName[Guest]:}}",
+        ":{{lastName[Account]:}}",
+        { .tm_year = :{{createdYear[1900]:}} - 1900, .tm_mon = :{{createdMonth[1]:}} - 1, .tm_mday = :{{createdDay[1]:}}, .tm_hour = :{{createdHour[0]:}}, .tm_min = :{{createdMinute[0]:}}, .tm_sec = :{{createdSecond[1]:}} },
+        {double-quote-comma}};
     return 0;
 }

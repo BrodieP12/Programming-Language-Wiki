@@ -3,10 +3,10 @@ import std.datetime;
 import std.array;
 
 struct User {
-    string first_name = "";
-    string last_name = "";
-    SysTime created_at = Clock.currTime();
-    string[] favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"];
+    string first_name = ":{{firstName[Guest]:}}";
+    string last_name = ":{{lastName[Account]:}}";
+    Date created_at = Date(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}});
+    string[] favorite_programming_languages = [double-quote-comma];
 }
 
 void main() {

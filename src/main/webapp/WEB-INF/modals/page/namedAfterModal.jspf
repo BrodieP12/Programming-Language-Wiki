@@ -1,0 +1,59 @@
+<!-- namedAfterModal.jspf -->
+<div class="modal fade" id="namedAfterModal" tabindex="-1" aria-labelledby="namedAfterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="namedAfterModalLabel">
+                    <i class="bi bi-person-bounding-box"></i> Named After
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Dropdown for existing names -->
+                <div class="row mb-3">
+                    <div class="col-md-8">
+                        <label for="namedAfterSelect" class="form-label">Choose a known name</label>
+                        <select id="namedAfterSelect" class="form-select">
+                            <!-- JS will populate -->
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" type="button" onclick="addNamedAfterFromSelect()">
+                            <i class="bi bi-plus-circle"></i> Add Selected
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom name input -->
+                <div class="row mb-3">
+                    <div class="col-md-8">
+                        <label for="namedAfterInput" class="form-label">Or enter a custom name</label>
+                        <input type="text" id="namedAfterInput" class="form-control" placeholder="e.g. Ada Lovelace" />
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-secondary w-100" type="button" onclick="addNamedAfterFromInput()">
+                            <i class="bi bi-plus-circle-dotted"></i> Add Custom
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal preview -->
+                <div class="mb-3">
+                    <label class="form-label">Preview</label>
+                    <ul class="list-group" id="namedAfterPreviewList"></ul>
+                </div>
+
+                <input type="hidden" id="namedAfterJson" name="namedAfterJson" />
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="${appURL}/scripts/modals/namedAfterModal.js"></script>

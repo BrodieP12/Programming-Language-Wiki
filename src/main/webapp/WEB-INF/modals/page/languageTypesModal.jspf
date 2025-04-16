@@ -1,0 +1,64 @@
+<!-- languageTypesModal.jspf -->
+<div class="modal fade" id="languageTypesModal" tabindex="-1" aria-labelledby="languageTypesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="languageTypesModalLabel">
+                    <i class="bi bi-tags"></i> Language Types
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Select from list -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="languageTypeSelect" class="form-label">Choose from existing types</label>
+                        <select id="languageTypeSelect" class="form-select">
+                            <!-- JS will populate -->
+                        </select>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" type="button" onclick="addLanguageTypeFromSelect()">
+                            <i class="bi bi-plus-circle"></i> Add Selected
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual entry -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="languageTypeInput" class="form-label">Custom type</label>
+                        <input type="text" id="languageTypeInput" class="form-control" placeholder="e.g. Multi-paradigm" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="languageTypeDescriptionInput" class="form-label">Description</label>
+                        <input type="text" id="languageTypeDescriptionInput" class="form-control" placeholder="Describe the type..." />
+                    </div>
+                    <div class="col-12 mt-2 d-flex justify-content-end">
+                        <button class="btn btn-secondary" type="button" onclick="addLanguageTypeFromInput()">
+                            <i class="bi bi-plus-circle-dotted"></i> Add Custom
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview -->
+                <div class="mb-3">
+                    <label class="form-label">Selected Types</label>
+                    <ul class="list-group" id="languageTypePreviewList"></ul>
+                </div>
+
+                <input type="hidden" id="languageTypesJson" name="languageTypesJson" />
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script for logic -->
+<script src="${appURL}/scripts/modals/languageTypesModal.js"></script>

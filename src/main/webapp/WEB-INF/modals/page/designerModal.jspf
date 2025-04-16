@@ -1,0 +1,39 @@
+<div class="modal fade" id="designerModal" tabindex="-1" aria-labelledby="designerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="designerModalLabel">Select Designers</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label for="designerSelect" class="form-label">Choose from existing:</label>
+                <select id="designerSelect" class="form-select select2" multiple></select>
+
+                <script>
+                    $('#designerSelect').select2({
+                        tags: true,
+                        placeholder: "Select or add developers",
+                        width: '100%'
+                    });
+                </script>
+
+                <hr class="my-3"/>
+
+                <label for="newDesigner" class="form-label">Add a new Designer:</label>
+                <div class="input-group mb-3">
+                    <input type="text" id="newDesigner" class="form-control" placeholder="Designer name">
+                    <button type="button" class="btn btn-outline-success" onclick="addNewDesigner()">Add</button>
+                </div>
+
+                <h6>Selected Designers:</h6>
+                <ul id="designerPreviewList" class="list-group"></ul>
+            </div>
+            <div class="modal-footer">
+                <input type="hidden" name="designersJson" id="designersJson">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="saveDesigners()">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src=${appURL}/scripts/modals/designerModal.js></script>

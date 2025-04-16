@@ -1,11 +1,11 @@
 // mode: python
-from datetime import datetime
+from datetime import date
 
 class User:
     def __init__(self):
-        self.first_name = ""
-        self.last_name = ""
-        self.created_at = datetime.now()
-        self.favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]
+        self.first_name = ":{{firstName[Guest]:}}"
+        self.last_name = ":{{lastName[Account]:}}"
+        self.created_at = date(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}})
+        self.favorite_programming_languages = [double-quote-comma]
 
 user = User()

@@ -6,4 +6,4 @@ type user = {
   favorite_programming_languages : string list;
 }
 
-let user = { first_name = ""; last_name = ""; created_at = Unix.time (); favorite_programming_languages = ["python"; "javascript"; "HTML"; "CSS"; "Bash"] }
+let user = { first_name = ":{{firstName[Guest]:}}"; last_name = ":{{lastName[Account]:}}"; created_at = (:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}}); favorite_programming_languages = [semicolon-sep] }

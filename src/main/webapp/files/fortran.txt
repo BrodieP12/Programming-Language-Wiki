@@ -2,10 +2,10 @@
 program user_obj
   implicit none
   type :: User
-      character(len=30) :: first_name = ""
-      character(len=30) :: last_name = ""
-      character(len=25) :: created_at = ""
-      character(len=20), dimension(5) :: favorite_programming_languages = (/"python", "javascript", "HTML", "CSS", "Bash"/)
+      character(len=30) :: first_name = ":{{firstName[Guest]:}}"
+      character(len=30) :: last_name = ":{{lastName[Account]:}}"
+      character(len=25) :: created_at = ":{{createdYear[1900]:}}-:{{createdMonth[1]:}}-:{{createdDay[1]:}}"
+      character(len=20), dimension(5) :: favorite_programming_languages = (double-quote-slashed-comma)
   end type User
 
   type(User) :: user

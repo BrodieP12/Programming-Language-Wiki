@@ -14,9 +14,9 @@ type User struct {
 
 func main() {
     user := User{
-        FirstName: "",
-        LastName: "",
-        CreatedAt: time.Now(),
-        FavoriteProgrammingLanguages: []string{"python", "javascript", "HTML", "CSS", "Bash"},
+        FirstName: ":{{firstName[Guest]:}}",
+        LastName: ":{{lastName[Account]:}}",
+        CreatedAt: time.Date(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}}, :{{createdHour[0]:}}, :{{createdMin[0]:}}, :{{createdSec[0]:}}, 0, time.UTC,
+        FavoriteProgrammingLanguages: []string{double-quote-comma},
     }
 }

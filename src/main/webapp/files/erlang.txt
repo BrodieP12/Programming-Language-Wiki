@@ -1,3 +1,3 @@
 // mode: erlang
--record(user, {first_name = "", last_name = "", created_at = calendar:local_time(), favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]}).
+-record(user, {first_name = ":{{firstName[Guest]:}}", last_name = ":{{lastName[Account]:}}", created_at = {:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}}}, favorite_programming_languages = [double-quote-comma]}).
 User = #user{}.

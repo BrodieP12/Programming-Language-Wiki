@@ -1,0 +1,58 @@
+<!-- languageRelationModal.jspf -->
+<div class="modal fade" id="languageRelationModal" tabindex="-1" aria-labelledby="languageRelationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="languageRelationModalLabel">
+                    <!-- Title set dynamically -->
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" data-relation-type="" data-select-id="" data-input-id="" data-preview-list-id="" data-hidden-id="">
+
+                <div class="row mb-3">
+                    <div class="col-md-8">
+                        <label for="relationSelect" class="form-label">Choose from existing languages</label>
+                        <select id="relationSelect" class="form-select">
+                            <!-- Options loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" type="button" onclick="addLanguageRelationFromSelect()">
+                            <i class="bi bi-plus-circle"></i> Add Selected
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-8">
+                        <label for="relationInput" class="form-label">Or add a custom language name</label>
+                        <input type="text" id="relationInput" class="form-control" placeholder="Enter language name">
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-secondary w-100" type="button" onclick="addLanguageRelationFromInput()">
+                            <i class="bi bi-plus-circle-dotted"></i> Add Custom
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Current Selections</label>
+                    <ul class="list-group" id="relationPreviewList">
+                        <!-- Preview items rendered here -->
+                    </ul>
+                </div>
+
+                <input type="hidden" id="influencedJson" name="influencedJson" />
+                <input type="hidden" id="influencedByJson" name="influencedByJson" />
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src=${appURL}/scripts/modals/languageRelationModal.js></script>

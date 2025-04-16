@@ -26,6 +26,7 @@ public class Signup extends HttpServlet {
         String email = req.getParameter("email");
         String password1 = req.getParameter("password1");
         String password2 = req.getParameter("password2");
+
         String[] terms = req.getParameterValues("terms");
         req.setAttribute("email", email);
         req.setAttribute("password1", password1);
@@ -86,7 +87,7 @@ public class Signup extends HttpServlet {
             }
         }
 
-
+        req.setAttribute("google_recaptcha_token", Config.getEnv("GOOGLE_RECAPTCHA_SITE_KEY"));
         req.setAttribute("pageTitle", "Sign up for an account");
         req.getRequestDispatcher("/WEB-INF/signup.jsp").forward(req, resp);
     }

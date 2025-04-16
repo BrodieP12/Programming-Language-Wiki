@@ -5,9 +5,9 @@ class User {
   DateTime createdAt;
   List<String> favoriteProgrammingLanguages;
 
-  User({this.firstName = '', this.lastName = '', DateTime? createdAt, List<String>? favoriteProgrammingLanguages})
-      : createdAt = createdAt ?? DateTime.now(),
-        favoriteProgrammingLanguages = favoriteProgrammingLanguages ?? ['python', 'javascript', 'HTML', 'CSS', 'Bash'];
+  User({this.firstName = ':{{firstName[Guest]:}}', this.lastName = ':{{lastName[Account]:}}', DateTime createdAt, List<String>? favoriteProgrammingLanguages})
+      : createdAt = DateTime(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}}),
+        favoriteProgrammingLanguages = favoriteProgrammingLanguages ?? [single-quote-comma];
 }
 
 var user = User();

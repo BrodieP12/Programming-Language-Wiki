@@ -1,0 +1,19 @@
+<div class="modal fade" id="aliasModal" tabindex="-1" aria-labelledby="aliasModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="aliasModalLabel">Add Aliases</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="aliasFields" class="mb-3"></div>
+                <button type="button" class="btn btn-outline-secondary" onclick="addAliasField()">+ Add Alias</button>
+            </div>
+            <div class="modal-footer">
+                <input type="hidden" name="languageAliasesJson" id="languageAliasesJson">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="saveAliases()">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="${appURL}/scripts/modals/aliasModal.js"></script>

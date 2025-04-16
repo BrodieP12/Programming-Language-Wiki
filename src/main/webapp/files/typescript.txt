@@ -6,10 +6,10 @@ class User {
   favorite_programming_languages: string[];
 
   constructor() {
-    this.first_name = "";
-    this.last_name = "";
-    this.created_at = new Date();
-    this.favorite_programming_languages = ['python', 'javascript', 'HTML', 'CSS', 'Bash'];
+    this.first_name = ":{{firstName[Guest]:}}";
+    this.last_name = ":{{lastName[Account]:}}";
+    this.created_at = new Date(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}});
+    this.favorite_programming_languages = [single-quote-comma];
   }
 }
 

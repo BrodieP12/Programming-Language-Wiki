@@ -1,12 +1,13 @@
 // mode: ruby
+require 'date'
 class User
   attr_accessor :first_name, :last_name, :created_at, :favorite_programming_languages
 
   def initialize
-    @first_name = ""
-    @last_name = ""
-    @created_at = Time.now
-    @favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]
+    @first_name = ":{{firstName[Guest]:}}"
+    @last_name = ":{{lastName[Account]:}}"
+    @created_at = Date.new(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}})
+    @favorite_programming_languages = [double-quote-comma]
   end
 end
 

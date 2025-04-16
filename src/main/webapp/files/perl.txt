@@ -1,7 +1,8 @@
 // mode: perl
+use DateTime;
 my $user = {
-    first_name => "",
-    last_name => "",
-    created_at => scalar localtime,
-    favorite_programming_languages => ["python", "javascript", "HTML", "CSS", "Bash"]
+    first_name => ":{{firstName[Guest]:}}",
+    last_name => ":{{lastName[Account]:}}",
+    created_at => DateTime->new(year => :{{createdYear[1900]:}}, month => :{{createdMonth[1]:}}, day => :{{createdDay[1]:}});,
+    favorite_programming_languages => [double-quote-comma]
 };

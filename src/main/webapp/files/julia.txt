@@ -3,9 +3,9 @@ using Dates
 struct User
     first_name::String
     last_name::String
-    created_at::DateTime
+    created_at::Date
     favorite_programming_languages::Vector{String}
 end
 
-User() = User("", "", now(), ["python", "javascript", "HTML", "CSS", "Bash"])
+User() = User(":{{firstName[Guest]:}}", ":{{lastName[Account]:}}", Date(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}}), [double-quote-comma])
 user = User()

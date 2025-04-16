@@ -6,10 +6,10 @@ class User
   property favorite_programming_languages : Array(String)
 
   def initialize
-    @first_name = ""
-    @last_name = ""
-    @created_at = Time.now
-    @favorite_programming_languages = ["python", "javascript", "HTML", "CSS", "Bash"]
+    @first_name = ":{{firstName[Guest]:}}"
+    @last_name = ":{{lastName[Account]:}}"
+    @created_at = Time.local(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}})
+    @favorite_programming_languages = [double-quote-comma]
   end
 end
 

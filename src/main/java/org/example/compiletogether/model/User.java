@@ -1,6 +1,6 @@
 package org.example.compiletogether.model;
 
-import org.example.compiletogether.model.project.ProgrammingLanguage;
+import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
 import org.example.shared.Validators;
 
 import java.time.Instant;
@@ -18,14 +18,14 @@ public class User implements Comparable<User> {
     private String privileges;
     private Instant createdAt;
     private String timezone;
-    private List<ProgrammingLanguage> favorite_languages;
+    private List<ProgrammingLanguage> favoriteLanguages;
 
-    public List<ProgrammingLanguage> getFavorite_languages() {
-        return favorite_languages;
+    public List<ProgrammingLanguage> getFavoriteLanguages() {
+        return favoriteLanguages;
     }
 
-    public void setFavorite_languages(List<ProgrammingLanguage> favorite_languages) {
-        this.favorite_languages = favorite_languages;
+    public void setFavoriteLanguages(List<ProgrammingLanguage> favorite_languages) {
+        this.favoriteLanguages = favorite_languages;
     }
 
     public User() {

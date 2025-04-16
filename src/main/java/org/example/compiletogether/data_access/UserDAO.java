@@ -2,14 +2,15 @@ package org.example.compiletogether.data_access;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.compiletogether.model.User;
-import org.example.compiletogether.model.project.ProgrammingLanguage;
+import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
 import org.example.shared.email.EmailThread;
 import org.mindrot.jbcrypt.BCrypt;
 
-import java.sql.CallableStatement;
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.sql.*;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -68,7 +69,7 @@ public class UserDAO {
                 String timezone = rs.getString("timezone");
 
                 user = new User(userId, firstName, lastName, email, phone, password, language, status, privileges, createdAt, timezone);
-                user.setFavorite_languages(getFavoriteLanguages(userId));
+                user.setFavoriteLanguages(getFavoriteLanguages(userId));
             }
         } catch(SQLException e) {
             throw new RuntimeException(e);
@@ -86,11 +87,24 @@ public class UserDAO {
                 int languageId = rs.getInt("language_id");
                 String language_name = rs.getString("language_name");
                 String version = rs.getString("version");
-
-                ProgrammingLanguage programmingLanguage = new ProgrammingLanguage(languageId, language_name, version);
-                programmingLanguages.add(programmingLanguage);
+                Boolean premium = rs.getBoolean("premium");
+                Blob inputStream = rs.getBlob("icon");
+                String svg = null;
+                if (inputStream != null) {
+                    try (InputStream is = inputStream.getBinaryStream()) {
+                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                        byte[] buffer = new byte[1024];
+                        int bytesRead;
+                        while ((bytesRead = is.read(buffer)) != -1) {
+                            baos.write(buffer, 0, bytesRead);
+                        }
+                        svg = baos.toString("UTF-8"); // or another charset if needed
+                    }
+                }
+                //ProgrammingLanguage programmingLanguage = new ProgrammingLanguage(languageId, language_name, version,  );
+                //programmingLanguages.add(programmingLanguage);
             }
-        }catch(SQLException e) {
+        }catch(SQLException | IOException e) {
             throw new RuntimeException(e);
         }
         return programmingLanguages;

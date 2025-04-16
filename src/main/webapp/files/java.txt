@@ -1,10 +1,12 @@
 // mode: java
 import java.util.*;
+import java.time.LocalDate;
+
 public class User {
-    public String first_name = "";
-    public String last_name = "";
-    public Date created_at = new Date();
-    public List<String> favorite_programming_languages = Arrays.asList("python", "javascript", "HTML", "CSS", "Bash");
+    public String first_name = ":{{firstName[Guest]:}}";
+    public String last_name = ":{{lastName[Account]:}}";
+    public LocalDate today_date = LocalDate.of(:{{createdYear[1900]:}}, :{{createdMonth[1]:}}, :{{createdDay[1]:}});
+    public List<String> favorite_programming_languages = Arrays.asList(double-quote-comma);
 
     public static void main(String[] args) {
         User user = new User();

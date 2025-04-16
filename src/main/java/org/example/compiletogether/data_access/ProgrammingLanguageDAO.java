@@ -34,7 +34,7 @@ public class ProgrammingLanguageDAO {
                 System.out.println("No programming languages found in the database.");
             } else {
                 for (ProgrammingLanguage lang : languages) {
-                    System.out.println("ID: " + lang.getId());
+                    System.out.println("ID: " + lang.getLanguageId());
                     System.out.println("Name: " + lang.getLanguageName());
                     System.out.println("Version: " + lang.getVersion());
                     System.out.println("Premium: " + lang.isPremium());

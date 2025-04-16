@@ -36,7 +36,7 @@ public class DataLookup extends HttpServlet {
 
                 List<ProgrammingLanguageDTO> safeList = rawList.stream()
                         .map(p -> new ProgrammingLanguageDTO(
-                                p.getId(),
+                                p.getLanguageId(),
                                 p.getLanguageName(),
                                 p.getDisplayName(),
                                 p.getVersion(),

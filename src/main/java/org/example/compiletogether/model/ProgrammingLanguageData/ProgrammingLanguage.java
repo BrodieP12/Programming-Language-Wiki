@@ -92,11 +92,11 @@ public class ProgrammingLanguage {
         return svgInputStream;
     }
 
-    public int getId() {
+    public int getLanguageId() {
         return languageId;
     }
 
-    public void setId(int languageId) {
+    public void setLanguageId(int languageId) {
         this.languageId = languageId;
     }
 

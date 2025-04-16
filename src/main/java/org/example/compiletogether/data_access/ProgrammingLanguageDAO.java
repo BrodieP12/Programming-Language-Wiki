@@ -63,30 +63,30 @@ public class ProgrammingLanguageDAO {
     }
 
     public static ProgrammingLanguage[] retrieveAvailableProgrammingLanguagesFromAPI() {
-        String apiURL = dotenv.get("CODE_EXECUTION_API_URL"); // Put in environment variables because there is no security for the api
-        Request request = new Request.Builder()
-                .url(apiURL + "runtimes")
-                .get()
-                .build();
-
-        ProgrammingLanguage[] programmingLanguages = null;
-
-        try {
-            Response response = client.newCall(request).execute();
-            String responseBody = response.body().string();
-            Gson gson = new GsonBuilder()
-                    .setPrettyPrinting()
-                    .create();
-
-            try {
-                programmingLanguages = gson.fromJson(responseBody, ProgrammingLanguage[].class);
-            } catch (JsonSyntaxException | JsonIOException e) {
-                System.out.println(e.getMessage());
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return programmingLanguages;
+//        String apiURL = dotenv.get("CODE_EXECUTION_API_URL"); // Put in environment variables because there is no security for the api
+//        Request request = new Request.Builder()
+//                .url(apiURL + "runtimes")
+//                .get()
+//                .build();
+//
+//        ProgrammingLanguage[] programmingLanguages = null;
+//
+//        try {
+//            Response response = client.newCall(request).execute();
+//            String responseBody = response.body().string();
+//            Gson gson = new GsonBuilder()
+//                    .setPrettyPrinting()
+//                    .create();
+//
+//            try {
+//                programmingLanguages = gson.fromJson(responseBody, ProgrammingLanguage[].class);
+//            } catch (JsonSyntaxException | JsonIOException e) {
+//                System.out.println(e.getMessage());
+//            }
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return programmingLanguages;
     }
 
     public static void retrieveLanguagesAddToDB() {

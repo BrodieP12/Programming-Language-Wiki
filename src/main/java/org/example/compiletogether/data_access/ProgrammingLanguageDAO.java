@@ -27,38 +27,39 @@ public class ProgrammingLanguageDAO {
     private static OkHttpClient client = new OkHttpClient();
 
     public static void main(String[] args) {
-        try {
-            List<ProgrammingLanguage> languages = retrieveProgrammingLanguagesFromDB();
-
-            if (languages.isEmpty()) {
-                System.out.println("No programming languages found in the database.");
-            } else {
-                for (ProgrammingLanguage lang : languages) {
-                    System.out.println("ID: " + lang.getLanguageId());
-                    System.out.println("Name: " + lang.getLanguageName());
-                    System.out.println("Version: " + lang.getVersion());
-                    System.out.println("Premium: " + lang.isPremium());
-                    System.out.println("Last Updated: " + lang.getLastUpdated());
-                    System.out.println("Icon (data URI starts with): " + (lang.getIconData().length() > 50 ? lang.getIconData().substring(0, 50) + "..." : lang.getIconData()));
-                    System.out.println("Description: " + lang.getDescription());
-                    System.out.println("Wikipedia: " + lang.getWikipediaUrl());
-                    System.out.println("Homepage: " + lang.getHomepageUrl());
-                    System.out.println("GitHub: " + lang.getGithubRepoUrl());
-                    System.out.println("Available for Compiler: " + lang.isAvailableForCompiler());
-                    System.out.println("Created Year: " + lang.getCreatedYear());
-                    System.out.println("Displayed on Homepage: " + lang.isDisplayedOnHomepage());
-                    System.out.println("Wikidata: " + lang.getWikidataUrl());
-                    System.out.println("StackOverflow: " + lang.getStackoverflowUrl());
-                    System.out.println("Quora: " + lang.getQuoraUrl());
-                    System.out.println("Reddit: " + lang.getRedditUrl());
-                    System.out.println("Display Name: " + lang.getDisplayName());
-                    System.out.println("--------------------------------------------------");
-                }
-            }
-        } catch (Exception e) {
-            System.err.println("An error occurred while retrieving data:");
-            e.printStackTrace();
-        }
+        retrieveProgrammingLanguagesFromDB().forEach(System.out::println);
+//        try {
+//            List<ProgrammingLanguage> languages = retrieveProgrammingLanguagesFromDB();
+//
+//            if (languages.isEmpty()) {
+//                System.out.println("No programming languages found in the database.");
+//            } else {
+//                for (ProgrammingLanguage lang : languages) {
+//                    System.out.println("ID: " + lang.getLanguageId());
+//                    System.out.println("Name: " + lang.getLanguageName());
+//                    System.out.println("Version: " + lang.getVersion());
+//                    System.out.println("Premium: " + lang.isPremium());
+//                    System.out.println("Last Updated: " + lang.getLastUpdated());
+//                    System.out.println("Icon (data URI starts with): " + (lang.getIconData().length() > 50 ? lang.getIconData().substring(0, 50) + "..." : lang.getIconData()));
+//                    System.out.println("Description: " + lang.getDescription());
+//                    System.out.println("Wikipedia: " + lang.getWikipediaUrl());
+//                    System.out.println("Homepage: " + lang.getHomepageUrl());
+//                    System.out.println("GitHub: " + lang.getGithubRepoUrl());
+//                    System.out.println("Available for Compiler: " + lang.isAvailableForCompiler());
+//                    System.out.println("Created Year: " + lang.getCreatedYear());
+//                    System.out.println("Displayed on Homepage: " + lang.isDisplayedOnHomepage());
+//                    System.out.println("Wikidata: " + lang.getWikidataUrl());
+//                    System.out.println("StackOverflow: " + lang.getStackoverflowUrl());
+//                    System.out.println("Quora: " + lang.getQuoraUrl());
+//                    System.out.println("Reddit: " + lang.getRedditUrl());
+//                    System.out.println("Display Name: " + lang.getDisplayName());
+//                    System.out.println("--------------------------------------------------");
+//                }
+//            }
+//        } catch (Exception e) {
+//            System.err.println("An error occurred while retrieving data:");
+//            e.printStackTrace();
+//        }
     }
 
     public static ProgrammingLanguage[] retrieveAvailableProgrammingLanguagesFromAPI() {

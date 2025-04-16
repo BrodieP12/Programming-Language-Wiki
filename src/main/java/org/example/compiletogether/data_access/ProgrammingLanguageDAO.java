@@ -1,17 +1,9 @@
 package org.example.compiletogether.data_access;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonIOException;
-import com.google.gson.JsonSyntaxException;
-import io.github.cdimascio.dotenv.Dotenv;
 import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
 
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.sql.*;
 import java.time.Instant;
@@ -23,7 +15,6 @@ import static org.example.shared.ImageUtils.detectMimeType;
 import static org.example.shared.MySQL_Connect.getConnection;
 
 public class ProgrammingLanguageDAO {
-    private static Dotenv dotenv = Dotenv.load();
     private static OkHttpClient client = new OkHttpClient();
 
     public static void main(String[] args) {

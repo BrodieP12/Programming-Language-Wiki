@@ -1,8 +1,5 @@
 package org.example.shared;
 
-import io.github.cdimascio.dotenv.Dotenv;
-import io.github.cdimascio.dotenv.DotenvException;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;

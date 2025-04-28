@@ -1,4 +1,4 @@
-            - name: Artifact remover
+name: Artifact remover
   # You may pin to the exact commit or the version.
   # uses: MichaelMelena/remove-artifacts@6abe07068ae003104733066cc03011e41026e94a
   uses: MichaelMelena/remove-artifacts@v1.0.0

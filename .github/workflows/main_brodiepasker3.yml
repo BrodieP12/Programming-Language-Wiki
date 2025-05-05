@@ -1,7 +1,7 @@
 # Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
 # More GitHub Actions for Azure: https://github.com/Azure/actions
 
-name: Build and deploy WAR app to Azure Web App - brodiepasker2
+name: Build and deploy WAR app to Azure Web App - brodiepasker3
 
 on:
   push:
@@ -52,15 +52,15 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_8D7E28D220F94E8FAEF73A9588456780 }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_7465793583A242789D1D83787AA557BA }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_6C3F2EC7605B42CBB19CFDBB3282C327 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_9973C222853A4C8CB3B9E702F14F6864 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_FC634F349566456191D5D43A85E55C32 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_311BE0DA0A194511AEE353327626674D }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'brodiepasker2'
+          app-name: 'brodiepasker3'
           slot-name: 'Production'
           package: '*.war'
           

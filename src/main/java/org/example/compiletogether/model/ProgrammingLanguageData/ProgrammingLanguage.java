@@ -31,15 +31,8 @@ public class ProgrammingLanguage {
 
     private ProgrammingLanguageAlias[] languageAliases;
     private List<BestUsedFor> bestUsedFor = new ArrayList<>();
-    private List<Designer> designers = new ArrayList<>();
-    private List<Developer> developers = new ArrayList<>();
     private List<FileExtensions> fileExtensions = new ArrayList<>();
-    private List<ImplementedIn> implementedIn = new ArrayList<>();
-    private List<Influenced> influenced = new ArrayList<>();
-    private List<InfluencedBy> influencedBy = new ArrayList<>();
     private List<LanguageTypes> languageTypes = new ArrayList<>();
-    private List<NamedAfter> namedAfter = new ArrayList<>();
-    private List<OperatingSystem> operatingSystems = new ArrayList<>();
     private List<Paradigms> paradigms = new ArrayList<>();
     private List<ProCon> proCons = new ArrayList<>();
 
@@ -268,41 +261,6 @@ public class ProgrammingLanguage {
         return true;
     }
 
-    public List<Designer> getDesigners() {
-        return designers;
-    }
-
-    public void setDesigners(List<Designer> designers) {
-        this.designers = designers;
-    }
-    public boolean addDesigner(Designer designer) {
-        for(Designer des : this.designers) {
-            if(des.getName().equals(designer.getName())) {
-                return false;
-            }
-        }
-        this.designers.add(designer);
-        return true;
-    }
-
-    public List<Developer> getDevelopers() {
-        return developers;
-    }
-
-    public void setDevelopers(List<Developer> developers) {
-        this.developers = developers;
-    }
-    public boolean addDeveloper(Developer developer) {
-        for(Developer dev : this.developers) {
-            if(dev.getName().equals(developer.getName())) {
-                return false;
-            }
-        }
-        this.developers.add(developer);
-        return true;
-    }
-
-
     public List<FileExtensions> getFileExtensions() {
         return fileExtensions;
     }
@@ -320,44 +278,6 @@ public class ProgrammingLanguage {
         return true;
     }
 
-
-    public List<ImplementedIn> getImplementedIn() {
-        return implementedIn;
-    }
-
-    public void setImplementedIn(List<ImplementedIn> implementedIn) {
-        this.implementedIn = implementedIn;
-    }
-
-    public boolean addImplementedIn(ImplementedIn implementedIn) {
-        for(ImplementedIn imp : this.implementedIn) {
-            if(imp.getProgrammingLanguage().equals(implementedIn.getProgrammingLanguage())) {
-                return false;
-            }
-        }
-        this.implementedIn.add(implementedIn);
-        return true;
-    }
-
-    public List<Influenced> getInfluenced() {
-        return influenced;
-    }
-
-    public void setInfluenced(List<Influenced> influenced) {
-        this.influenced = influenced;
-    }
-    public boolean addInfluenced(Influenced influenced) {
-        return false;
-    }
-
-    public List<InfluencedBy> getInfluencedBy() {
-        return influencedBy;
-    }
-
-    public void setInfluencedBy(List<InfluencedBy> influencedBy) {
-        this.influencedBy = influencedBy;
-    }
-
     public List<LanguageTypes> getLanguageTypes() {
         return languageTypes;
     }
@@ -373,40 +293,6 @@ public class ProgrammingLanguage {
             }
         }
         this.languageTypes.add(languageTypes);
-        return true;
-    }
-
-    public List<NamedAfter> getNamedAfter() {
-        return namedAfter;
-    }
-
-    public void setNamedAfter(List<NamedAfter> namedAfter) {
-        this.namedAfter = namedAfter;
-    }
-    public boolean addNamedAfter(NamedAfter namedAfter) {
-        for(NamedAfter na : this.namedAfter) {
-            if(na.getName().equals(namedAfter.getName())) {
-                return false;
-            }
-        }
-        this.namedAfter.add(namedAfter);
-        return true;
-    }
-
-    public List<OperatingSystem> getOperatingSystems() {
-        return operatingSystems;
-    }
-
-    public void setOperatingSystems(List<OperatingSystem> operatingSystems) {
-        this.operatingSystems = operatingSystems;
-    }
-    public boolean addOperatingSystem(OperatingSystem operatingSystem) {
-        for(OperatingSystem os : this.operatingSystems) {
-            if(os.equals(operatingSystem)) {
-                return false;
-            }
-        }
-        this.operatingSystems.add(operatingSystem);
         return true;
     }
 
@@ -457,5 +343,15 @@ public class ProgrammingLanguage {
 
     public class ProgrammingLanguageDBAPI {
         public ProgrammingLanguage[] results;
+    }
+
+    public void addAlias(ProgrammingLanguageAlias alias) {
+        if (languageAliases == null) {
+            languageAliases = new ProgrammingLanguageAlias[0];
+        }
+        ProgrammingLanguageAlias[] newAliases = new ProgrammingLanguageAlias[languageAliases.length + 1];
+        System.arraycopy(languageAliases, 0, newAliases, 0, languageAliases.length);
+        newAliases[languageAliases.length] = alias;
+        languageAliases = newAliases;
     }
 }

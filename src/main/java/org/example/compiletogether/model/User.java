@@ -5,6 +5,7 @@ import org.example.shared.Validators;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Set;
 
 public class User implements Comparable<User> {
     private int userId;
@@ -18,13 +19,13 @@ public class User implements Comparable<User> {
     private String privileges;
     private Instant createdAt;
     private String timezone;
-    private List<ProgrammingLanguage> favoriteLanguages;
+    private Set<ProgrammingLanguage> favoriteLanguages;
 
-    public List<ProgrammingLanguage> getFavoriteLanguages() {
+    public Set<ProgrammingLanguage> getFavoriteLanguages() {
         return favoriteLanguages;
     }
 
-    public void setFavoriteLanguages(List<ProgrammingLanguage> favorite_languages) {
+    public void setFavoriteLanguages(Set<ProgrammingLanguage> favorite_languages) {
         this.favoriteLanguages = favorite_languages;
     }
 

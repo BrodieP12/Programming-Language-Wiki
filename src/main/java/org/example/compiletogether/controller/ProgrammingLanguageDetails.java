@@ -6,28 +6,45 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import org.example.compiletogether.data_access.VendorDAO;
+import org.example.compiletogether.data_access.ProgrammingLanguageDAO;
+import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
 import org.example.compiletogether.model.User;
-import org.example.compiletogether.model.Vendor;
 
 import java.io.IOException;
-import java.util.List;
 
-@WebServlet(value="/details")
+@WebServlet(value="/language-details")
 public class ProgrammingLanguageDetails extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        HttpSession session = req.getSession();
-        User userFromSession = (User)session.getAttribute("activeUser");
-        if(userFromSession == null || !userFromSession.getStatus().equals("active") || !userFromSession.getPrivileges().equals("admin")) {
-            resp.sendError(HttpServletResponse.SC_NOT_FOUND);
+        // Get the language_id parameter from the request
+        String languageIdStr = req.getParameter("language_id");
+        if (languageIdStr == null || languageIdStr.isEmpty()) {
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing language_id parameter");
             return;
         }
-        List<Vendor> vendors = VendorDAO.getVendorsAdmin();
-        for(Vendor vendor : vendors) {
-            System.out.println(vendor.toString());
+        
+        try {
+            int languageId = Integer.parseInt(languageIdStr);
+            
+            // Retrieve the programming language with all its details
+            ProgrammingLanguage language = ProgrammingLanguageDAO.retrieveProgrammingLanguageFromDBbyID(languageId);
+            
+            if (language == null) {
+                resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Programming language not found");
+                return;
+            }
+            
+            // Set the language as a request attribute
+            req.setAttribute("language", language);
+            
+            // Forward to the details.jsp page
+            req.getRequestDispatcher("WEB-INF/details.jsp").forward(req, resp);
+            
+        } catch (NumberFormatException e) {
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid language_id parameter");
+        } catch (Exception e) {
+            resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error retrieving programming language details");
+            e.printStackTrace();
         }
-        req.setAttribute("vendors", vendors);
-        req.getRequestDispatcher("WEB-INF/ecommerce/admin-vendors.jsp").forward(req, resp);
     }
 }

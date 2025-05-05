@@ -25,13 +25,7 @@ public class DataLookup extends HttpServlet {
         resp.setCharacterEncoding("UTF-8");
 
         try (PrintWriter out = resp.getWriter()) {
-            if ("designer".equalsIgnoreCase(type)) {
-                List<Designer> designers = LookupDAO.getAllDesigners();
-                out.write(new Gson().toJson(designers));
-            } else if ("developer".equalsIgnoreCase(type)) {
-                List<Developer> developers = LookupDAO.getAllDevelopers();
-                out.write(new Gson().toJson(developers));
-            } else if ("programmingLanguage".equalsIgnoreCase(type)) {
+            if ("programmingLanguage".equalsIgnoreCase(type)) {
                 List<ProgrammingLanguage> rawList = ProgrammingLanguageDAO.retrieveProgrammingLanguagesFromDB();
 
                 List<ProgrammingLanguageDTO> safeList = rawList.stream()

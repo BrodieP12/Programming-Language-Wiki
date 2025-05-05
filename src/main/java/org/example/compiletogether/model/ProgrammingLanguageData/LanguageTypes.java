@@ -6,26 +6,14 @@ public class LanguageTypes {
     private String description;
 
     public LanguageTypes(String type, String description) {
-        this.id = 0;
         this.type = type;
         this.description = description;
     }
-
-
+    
     public LanguageTypes(int id, String type, String description) {
         this.id = id;
         this.type = type;
         this.description = description;
-    }
-
-
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getType() {
@@ -42,5 +30,13 @@ public class LanguageTypes {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+    
+    public int getId() {
+        return id;
+    }
+    
+    public void setId(int id) {
+        this.id = id;
     }
 }

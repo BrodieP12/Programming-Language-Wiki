@@ -1,5 +1,7 @@
 package org.example.compiletogether.controller;
 
+import org.example.compiletogether.model.ProgrammingLanguageData.FavoriteProgrammingLanguageWeb;
+import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
 import org.example.compiletogether.model.User;
 import org.example.compiletogether.data_access.UserDAO;
 import jakarta.servlet.ServletException;
@@ -12,6 +14,10 @@ import org.example.shared.Config;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
+import java.util.Collections;
+import java.util.Enumeration;
+import java.util.List;
+
 @WebServlet("/login")
 public class Login extends HttpServlet {
     @Override
@@ -45,6 +51,8 @@ public class Login extends HttpServlet {
         req.setAttribute("email", email);
         req.setAttribute("password", password);
         req.setAttribute("rememberMe", (rememberMe != null && rememberMe[0].equals("true")) ? "true" : "");
+
+
 
         User user = null;
         try {
@@ -84,9 +92,41 @@ public class Login extends HttpServlet {
                 // Successful login
                 user.setPassword(null); // Remove the password before setting the User object as a session attribute
 
-                HttpSession session = req.getSession(); // Get existing HttSession object
+
+                HttpSession session = req.getSession(); // Get existing HttpSession object
+                FavoriteProgrammingLanguageWeb favoriteProgrammingLanguageList = (FavoriteProgrammingLanguageWeb) session.getAttribute("favoriteProgrammingLanguage");
+                if (favoriteProgrammingLanguageList == null) {
+                    favoriteProgrammingLanguageList = new FavoriteProgrammingLanguageWeb();
+                }
+                for(ProgrammingLanguage favLang : favoriteProgrammingLanguageList.getFavoriteProgrammingLanguages()) {
+                    if(user.getFavoriteLanguages().stream().noneMatch(lang -> lang.getLanguageId() == favLang.getLanguageId())){
+                        UserDAO.addFavoriteProgrammingLanguage(user.getUserId(), favLang.getLanguageId());
+                        System.out.println("User added " + favLang.getLanguageName() + " to favorite programming language list");
+                    } else {
+                        System.out.println("User already had " + favLang.getLanguageName() + " in their favorite programming language list");
+                    }
+                }
                 session.invalidate(); // Remove any existing session attributes
                 session = req.getSession(); // Create new HttpSession
+
+                session.setAttribute("favoriteProgrammingLanguage", UserDAO.getFavoriteLanguages(user.getUserId()));
+                Enumeration<String> attributeNames = session.getAttributeNames();
+
+                // While loop version
+                while (attributeNames.hasMoreElements()) {
+                    String name = attributeNames.nextElement();
+                    Object value = session.getAttribute(name);
+                    System.out.println(name + " = " + value);
+                }
+
+                // Convert to List for enhanced for-loop (Java 9+)
+                List<String> namesList = Collections.list(attributeNames);
+                for (String name : namesList) {
+                    Object value = session.getAttribute(name);
+                    System.out.println(name + " = " + value);
+                }
+
+
                 // session.removeAttribute("activeUser"); // Instead of destroying all attributes, remove only the ones necessary
                 if(rememberMe != null && rememberMe[0].equals("true")) {
                     session.setMaxInactiveInterval(30 * 24 * 60 * 60); // represented in seconds

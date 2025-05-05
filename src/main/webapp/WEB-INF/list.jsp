@@ -7,24 +7,66 @@
         overflow: hidden;
     }
 
+    .favorite-star {
+        transition: all 0.3s ease-in-out;
+        transform: scale(1);
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        color: #ccc;
+        cursor: pointer;
+        z-index: 10;
+        text-shadow: 0 0 2px rgba(0,0,0,0.3);
+    }
+
+    .favorite-star.favorited {
+        color: gold;
+        transform: scale(1.2);
+    }
+
+    .card-wrapper {
+        position: relative;
+    }
+
+    /* Ensure all cards have the same height */
+    .card {
+        height: 100%;
+    }
 </style>
 <main>
     <%-- 12 means full-width, 6 means half-width, 4 means one-third width, 3 means one-forth width   --%>
     <div class="container py-4">
         <div class="row g-4">
+            <p style="color:red;">appURL = ${appURL}</p>
+            <form id="debugForm" method="POST" action="${appURL}/api/add-favorite-programming-language">
+                <input type="hidden" name="prog_lang_id" value="2">
+                <button type="button" onclick="submitFavorite(this)">Star</button>
+            </form>
             <c:forEach items="${programmingLanguages}" var="language">
                 <div class="col-sm-12 col-md-6 col-lg-4">
-                    <div class="card shadow-sm">
-                        <div class="card-header py-2">
-                            <h4 class="my-0 text-center">${language.displayName}</h4>
-                            <img class="card-img-top" src="..." alt="Card image cap">
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text" id="description">${language.description}</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <small class="fw-bold">${language.createdYear}</small>
-                                <a href="${appURL}/language-details?language_id=${language.languageId}"
-                                   class="btn btn-secondary">Details</a>
+                    <div class="card-wrapper">
+                        <div class="card shadow-sm">
+                            <div class="card-header py-2 position-relative">
+                                <h4 class="my-0 text-center">${language.displayName}</h4>
+                                <img class="card-img-top" src="..." alt="Card image cap">
+                                
+                                <!-- Move the form inside the card but keep it absolutely positioned -->
+                                <form class="favorite-form" method="POST" action="${appURL}/api/add-favorite-programming-language">
+                                    <input type="hidden" name="prog_lang_id" value="${language.languageId}">
+                                    <button type="button" onclick="submitFavorite(this)" class="btn p-0 border-0 bg-transparent position-absolute" style="top: 10px; right: 15px; z-index: 5;">
+                                        <i class="fas fa-star favorite-star ${favoritedProgrammingLanguageId == language.languageId ? 'favorited' : ''}"
+                                        data-is-favorited="${favoritedProgrammingLanguage.hasLanguage(language.languageId)}"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text" id="description">${language.description}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="fw-bold">${language.createdYear}</small>
+                                    <a href="${appURL}/language-details?language_id=${language.languageId}"
+                                       class="btn btn-secondary">Details</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -34,3 +76,27 @@
     </div>
 
 </main>
+<script>
+    function submitFavorite(button) {
+        const form = button.closest('form');
+        const starIcon = button.querySelector('i');
+        const isFavorited = starIcon.classList.contains('favorited');
+        const progLangId = form.querySelector('input[name="prog_lang_id"]').value;
+        const formData = new URLSearchParams();
+        formData.append('prog_lang_id', progLangId);
+        formData.append('action', isFavorited ? 'remove' : 'add');
+
+        fetch(form.action, {
+            method: form.method,
+            body: formData
+        })
+            .then(result => {
+                // Toggle the star appearance
+                starIcon.classList.toggle('favorited');
+                console.log("✅ Server response:", result);
+            })
+            .catch(err => {
+                console.error("Fetch failed:", err);
+            });
+    }
+</script>

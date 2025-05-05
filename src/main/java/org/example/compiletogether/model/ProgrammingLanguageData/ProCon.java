@@ -1,36 +1,20 @@
 package org.example.compiletogether.model.ProgrammingLanguageData;
 
 public class ProCon {
-    private int id;
-    private boolean pro;
+    private boolean isPro;
     private String reason;
 
-    public ProCon(boolean pro, String reason) {
-        this.id = 0;
-        this.pro = pro;
+    public ProCon(boolean isPro, String reason) {
+        this.isPro = isPro;
         this.reason = reason;
-    }
-
-    public ProCon(int id, boolean pro, String reason) {
-        this.id = id;
-        this.pro = pro;
-        this.reason = reason;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public boolean isPro() {
-        return pro;
+        return isPro;
     }
 
     public void setPro(boolean pro) {
-        this.pro = pro;
+        isPro = pro;
     }
 
     public String getReason() {

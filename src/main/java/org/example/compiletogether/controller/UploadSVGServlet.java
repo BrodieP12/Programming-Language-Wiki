@@ -6,7 +6,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import org.example.compiletogether.data_access.ProgrammingLanguageDAO;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
-import org.example.shared.Config;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -75,13 +74,13 @@ public class UploadSVGServlet extends HttpServlet {
             lang.setSvgInputStream(svgStream);
 
             // Call the DAO method
-            boolean success = ProgrammingLanguageDAO.addLanguagesToDB(lang);
+            //boolean success = ProgrammingLanguageDAO.addLanguagesToDB(lang);
 
             // Respond to client
             response.setContentType("text/html;charset=UTF-8");
-            response.getWriter().println(success
-                    ? "<p style='color:green;'>Programming Language added successfully!</p>"
-                    : "<p style='color:red;'>Failed to add Programming Language.</p>");
+//            response.getWriter().println(success
+//                    ? "<p style='color:green;'>Programming Language added successfully!</p>"
+//                    : "<p style='color:red;'>Failed to add Programming Language.</p>");
 
         } catch (Exception e) {
             response.setContentType("text/html;charset=UTF-8");

@@ -15,7 +15,7 @@
                     <table class="table table-bordered">
                         <thead>
                         <tr>
-                            <th scope="col"></th>
+                            <th scope="col">Icon</th>
                             <th scope="col">Programming Language</th>
                             <th scope="col">Version</th>
                             <th scope="col">Aliases</th>

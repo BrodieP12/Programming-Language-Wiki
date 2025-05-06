@@ -87,7 +87,7 @@ public class ProgrammingLanguageDAO {
                 
                 // Now fetch all related data
                 // 1. Fetch aliases
-                try (CallableStatement aliasStmt = connection.prepareCall("{CALL sp_get_programming_language_aliases(?)}")) {
+                try (CallableStatement aliasStmt = connection.prepareCall("{CALL sp_get_programming_language_alias(?)}")) {
                     aliasStmt.setInt(1, id);
                     try (ResultSet aliasRs = aliasStmt.executeQuery()) {
                         while (aliasRs.next()) {

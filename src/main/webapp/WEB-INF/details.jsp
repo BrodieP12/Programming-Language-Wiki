@@ -1,5 +1,4 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
 
 <style>
     .language-icon {
@@ -53,7 +52,7 @@
     <div class="container py-5">
         <div class="row mb-4">
             <div class="col-md-12">
-                <a href="${appURL}/programming-languages" class="btn btn-secondary mb-3">
+                <a href="${appURL}/list" class="btn btn-secondary mb-3">
                     <i class="fas fa-arrow-left"></i> Back to List
                 </a>
                 <div class="card">
@@ -88,12 +87,6 @@
                                         <strong>Version:</strong> ${language.version}
                                     </div>
                                 </c:if>
-                                
-                                <!-- Display Last Updated -->
-                                <div class="mb-3">
-                                    <strong>Last Updated:</strong> 
-                                    <fmt:formatDate value="${language.lastUpdated}" pattern="MMMM d, yyyy" />
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -111,7 +104,7 @@
                             <c:choose>
                                 <c:when test="${not empty language.fileExtensions}">
                                     <c:forEach items="${language.fileExtensions}" var="ext">
-                                        <span class="badge bg-secondary">.${ext.fileExtension}</span>
+                                        <span class="badge bg-secondary">${ext.fileExtension}</span>
                                     </c:forEach>
                                 </c:when>
                                 <c:otherwise>
@@ -130,7 +123,7 @@
                             <c:choose>
                                 <c:when test="${not empty language.languageTypes}">
                                     <c:forEach items="${language.languageTypes}" var="type">
-                                        <span class="badge bg-primary">${type.type}</span>
+                                        <span class="badge bg-primary" data-toggle="tooltip" data-placement="right" title="${fn:escapeXml(type.description)}">${type.type}</span>
                                     </c:forEach>
                                 </c:when>
                                 <c:otherwise>
@@ -149,7 +142,7 @@
                             <c:choose>
                                 <c:when test="${not empty language.paradigms}">
                                     <c:forEach items="${language.paradigms}" var="paradigm">
-                                        <span class="badge bg-success">${paradigm.paradigm}</span>
+                                        <span class="badge bg-success" data-toggle="tooltip" data-placement="right" title="${fn:escapeXml(paradigm.description)}">${paradigm.paradigm}</span>
                                     </c:forEach>
                                 </c:when>
                                 <c:otherwise>

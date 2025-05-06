@@ -38,11 +38,6 @@
     <%-- 12 means full-width, 6 means half-width, 4 means one-third width, 3 means one-forth width   --%>
     <div class="container py-4">
         <div class="row g-4">
-            <p style="color:red;">appURL = ${appURL}</p>
-            <form id="debugForm" method="POST" action="${appURL}/api/add-favorite-programming-language">
-                <input type="hidden" name="prog_lang_id" value="2">
-                <button type="button" onclick="submitFavorite(this)">Star</button>
-            </form>
             <c:forEach items="${programmingLanguages}" var="language">
                 <div class="col-sm-12 col-md-6 col-lg-4">
                     <div class="card-wrapper">
@@ -50,20 +45,27 @@
                             <div class="card-header py-2 position-relative">
                                 <h4 class="my-0 text-center">${language.displayName}</h4>
                                 <img class="card-img-top" src="..." alt="Card image cap">
-                                
+
                                 <!-- Move the form inside the card but keep it absolutely positioned -->
-                                <form class="favorite-form" method="POST" action="${appURL}/api/add-favorite-programming-language">
-                                    <input type="hidden" name="prog_lang_id" value="${language.languageId}">
-                                    <button type="button" onclick="submitFavorite(this)" class="btn p-0 border-0 bg-transparent position-absolute" style="top: 10px; right: 15px; z-index: 5;">
-                                        <i class="fas fa-star favorite-star ${favoritedProgrammingLanguageId == language.languageId ? 'favorited' : ''}"
-                                        data-is-favorited="${favoritedProgrammingLanguage.hasLanguage(language.languageId)}"></i>
-                                    </button>
-                                </form>
+                                <c:if test="${not empty sessionScope.activeUser}">
+                                    <form class="favorite-form" method="POST" action="${appURL}/api/add-favorite-programming-language">
+                                        <input type="hidden" name="user_id" value="${userid}"/>
+                                        <input type="hidden" name="prog_lang_id" value="${language.languageId}">
+                                        <button type="button" onclick="submitFavorite(this)" class="btn p-0 border-0 bg-transparent position-absolute" style="top: 10px; right: 15px; z-index: 5;">
+                                            <i class="fas fa-star favorite-star ${favoritedProgrammingLanguageId == language.languageId ? 'favorited' : ''}"
+                                            data-is-favorited="${favoritedProgrammingLanguage.hasLanguage(language.languageId)}"></i>
+                                        </button>
+                                    </form>
+                                </c:if>
                             </div>
                             <div class="card-body">
                                 <p class="card-text" id="description">${language.description}</p>
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <small class="fw-bold">${language.createdYear}</small>
+                                    <small class="fw-bold">
+                                        <c:if test="${language.createdYear > 0}">
+                                            ${language.createdYear}
+                                        </c:if>
+                                    </small>
                                     <a href="${appURL}/language-details?language_id=${language.languageId}"
                                        class="btn btn-secondary">Details</a>
                                 </div>

@@ -44,7 +44,6 @@
                         <div class="card shadow-sm">
                             <div class="card-header py-2 position-relative">
                                 <h4 class="my-0 text-center">${language.displayName}</h4>
-                                <img class="card-img-top" src="..." alt="Card image cap">
 
                                 <!-- Move the form inside the card but keep it absolutely positioned -->
                                 <c:if test="${not empty sessionScope.activeUser}">

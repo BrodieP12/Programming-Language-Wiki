@@ -60,20 +60,13 @@
                         <div class="row">
                             <!-- Language Icon and Basic Info -->
                             <div class="col-md-3 text-center mb-3 mb-md-0">
-                                <img src="${language.iconData}" alt="${language.displayName} logo" class="language-icon mb-3">
+                                <img src="${language.icon}" alt="${language.displayName} logo" class="language-icon mb-3">
                                 <h2>${language.displayName}</h2>
                                 <div class="text-muted mb-2">
                                     <c:if test="${language.createdYear > 0}">
                                         Created in ${language.createdYear}
                                     </c:if>
                                 </div>
-                                
-                                <c:if test="${language.premium}">
-                                    <span class="badge bg-warning text-dark">Premium</span>
-                                </c:if>
-                                <c:if test="${language.availableForCompiler}">
-                                    <span class="badge bg-success">Available for Compiler</span>
-                                </c:if>
                             </div>
                             
                             <!-- Language Description -->

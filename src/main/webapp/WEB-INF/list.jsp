@@ -37,7 +37,14 @@
 <main>
     <%-- 12 means full-width, 6 means half-width, 4 means one-third width, 3 means one-forth width   --%>
     <div class="container py-4">
-        <div class="row g-4">
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="col d-flex justify-content-between align-items-center">
+                    <p class="lead">${fn:length(programmingLanguages)} programming languages${fn:length(programmingLanguages) != 1 ? "s" : ""} shown</p>
+                    <%@include file="/WEB-INF/pagination.jspf"%>
+                </div>
+            </div>
+        </div>
             <c:forEach items="${programmingLanguages}" var="language">
                 <div class="col-sm-12 col-md-6 col-lg-4">
                     <div class="card-wrapper">

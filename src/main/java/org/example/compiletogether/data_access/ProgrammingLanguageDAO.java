@@ -9,22 +9,19 @@ import org.example.compiletogether.model.ProgrammingLanguageData.LanguageTypes;
 import org.example.compiletogether.model.ProgrammingLanguageData.Paradigms;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProCon;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.InputStream;
 import java.sql.*;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.List;
 
-import static org.example.shared.ImageUtils.detectMimeType;
 import static org.example.shared.MySQL_Connect.getConnection;
 
 public class ProgrammingLanguageDAO {
     private static OkHttpClient client = new OkHttpClient();
 
     public static void main(String[] args) {
+        ProgrammingLanguage pl = retrieveProgrammingLanguageFromDBbyID(1);
+        System.out.println(pl);
     }
 
     public static ProgrammingLanguage retrieveProgrammingLanguageFromDBbyID(int languageID) {
@@ -44,27 +41,7 @@ public class ProgrammingLanguageDAO {
                 String version = rs.getString("version");
                 boolean premium = rs.getBoolean("premium");
                 Instant lastUpdated = rs.getTimestamp("last_updated").toInstant();
-
-                // Detect file type and encode as Base64 data URI
-                String iconData = "";
-                Blob iconBlob = rs.getBlob("icon");
-                if (iconBlob != null) {
-                    try (InputStream is = iconBlob.getBinaryStream();
-                         ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
-                        byte[] buffer = new byte[1024];
-                        int bytesRead;
-                        while ((bytesRead = is.read(buffer)) != -1) {
-                            baos.write(buffer, 0, bytesRead);
-                        }
-                        byte[] imageBytes = baos.toByteArray();
-                        String mimeType = detectMimeType(imageBytes);
-                        String base64 = Base64.getEncoder().encodeToString(imageBytes);
-                        iconData = "data:" + mimeType + ";base64," + base64;
-                    } catch (Exception e) {
-                        throw new RuntimeException("Failed to read and encode icon", e);
-                    }
-                }
-
+                String icon = rs.getString("icon");
                 String description = rs.getString("description");
                 String wikipediaUrl = rs.getString("wikipedia_url");
                 String homepageUrl = rs.getString("homepage");
@@ -79,7 +56,7 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 programmingLanguage = new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, iconData,
+                        id, languageName, version, premium, lastUpdated, icon,
                         description, wikipediaUrl, homepageUrl, githubRepoUrl,
                         availableForCompiler, createdYear, displayedOnHomepage,
                         wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
@@ -184,27 +161,7 @@ public class ProgrammingLanguageDAO {
                 String version = rs.getString("version");
                 boolean premium = rs.getBoolean("premium");
                 Instant lastUpdated = rs.getTimestamp("last_updated").toInstant();
-
-                // Detect file type and encode as Base64 data URI
-                String iconData = "";
-                Blob iconBlob = rs.getBlob("icon");
-                if (iconBlob != null) {
-                    try (InputStream is = iconBlob.getBinaryStream();
-                         ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
-                        byte[] buffer = new byte[1024];
-                        int bytesRead;
-                        while ((bytesRead = is.read(buffer)) != -1) {
-                            baos.write(buffer, 0, bytesRead);
-                        }
-                        byte[] imageBytes = baos.toByteArray();
-                        String mimeType = detectMimeType(imageBytes); // ← key method
-                        String base64 = Base64.getEncoder().encodeToString(imageBytes);
-                        iconData = "data:" + mimeType + ";base64," + base64;
-                    } catch (Exception e) {
-                        throw new RuntimeException("Failed to read and encode icon", e);
-                    }
-                }
-
+                String icon = rs.getString("icon");
                 String description = rs.getString("description");
                 String wikipediaUrl = rs.getString("wikipedia_url");
                 String homepageUrl = rs.getString("homepage");
@@ -219,7 +176,7 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 langs.add(new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, iconData,
+                        id, languageName, version, premium, lastUpdated, icon,
                         description, wikipediaUrl, homepageUrl, githubRepoUrl,
                         availableForCompiler, createdYear, displayedOnHomepage,
                         wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName

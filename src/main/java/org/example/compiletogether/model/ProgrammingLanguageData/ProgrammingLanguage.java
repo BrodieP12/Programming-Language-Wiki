@@ -13,7 +13,7 @@ public class ProgrammingLanguage {
     private String version;
     private boolean premium;
     private Instant lastUpdated;
-    private String iconData;
+    private String icon;
     private String description;
     private String wikipediaUrl;
     private String homepageUrl;
@@ -26,8 +26,6 @@ public class ProgrammingLanguage {
     private String quoraUrl;
     private String redditUrl;
     private String[] aliases;
-    private transient InputStream svgInputStream;
-    // Making sure svgInputStream isnt serialized
 
     private ProgrammingLanguageAlias[] languageAliases;
     private List<BestUsedFor> bestUsedFor = new ArrayList<>();
@@ -41,7 +39,7 @@ public class ProgrammingLanguage {
                                String version,
                                boolean premium,
                                Instant lastUpdated,
-                               String iconData,
+                               String icon,
                                String description,
                                String wikipediaUrl,
                                String homepageUrl,
@@ -65,7 +63,7 @@ public class ProgrammingLanguage {
         this.version = version;
         this.premium = premium;
         this.lastUpdated = lastUpdated;
-        this.iconData = iconData;
+        this.icon = icon;
         this.description = description;
         this.wikipediaUrl = wikipediaUrl;
         this.homepageUrl = homepageUrl;
@@ -77,12 +75,6 @@ public class ProgrammingLanguage {
         this.stackoverflowUrl = stackoverflowUrl;
         this.quoraUrl = quoraUrl;
         this.redditUrl = redditUrl;
-    }
-    public void setSvgInputStream(InputStream svgInputStream) {
-        this.svgInputStream = svgInputStream;
-    }
-    public InputStream getSvgInputStream() {
-        return svgInputStream;
     }
 
     public int getLanguageId() {
@@ -132,12 +124,12 @@ public class ProgrammingLanguage {
         this.lastUpdated = lastUpdated;
     }
 
-    public String getIconData() {
-        return iconData;
+    public String getIcon() {
+        return icon;
     }
 
-    public void setIconData(String iconData) {
-        this.iconData = iconData;
+    public void setIcon(String iconData) {
+        this.icon = iconData;
     }
 
     public String getDescription() {

@@ -36,7 +36,7 @@ public class DataLookup extends HttpServlet {
                                 p.getVersion(),
                                 p.isPremium(),
                                 p.getLastUpdated().toString(),
-                                p.getIconData(),
+                                p.getIcon(),
                                 p.getDescription(),
                                 p.getWikipediaUrl(),
                                 p.getHomepageUrl(),

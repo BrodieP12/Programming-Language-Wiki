@@ -1,4 +1,3 @@
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
 <header class="p-3" data-bs-theme="dark">
     <div class="container" data-bs-theme="dark">
         <nav class="navbar navbar-expand-lg bg-body-tertiary rounded" aria-label="Eleventh navbar example" data-bs-theme="dark">
@@ -7,7 +6,6 @@
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample09" aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-
                 <div class="collapse navbar-collapse" id="navbarsExample09">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
@@ -32,11 +30,10 @@
                         </li>
                         </c:if>
                     </ul>
-                    <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3 position-relative" role="search">
+                    <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3 position-relative" role="search" id="languageSearchForm">
                         <input type="search" id="searchInput" class="form-control" placeholder="Search..." aria-label="Search">
                         <div id="searchResultsContainer"
-                             class="position-absolute bg-light border rounded mt-1 w-100"
-                             style="z-index: 1000; display: none; max-height: 300px; overflow-y: auto;">
+                             class="position-absolute mt-1 w-100">
                         </div>
                     </form>
                     <div class="text-end">
@@ -61,154 +58,193 @@
     </div>
 </header>
 <script>
-    function removeUrlPrefix(urlString) {
-        if (urlString == null) {
-            return "";
-        }
+    const searchForm = document.getElementById('languageSearchForm');
+    const searchInput = document.getElementById('searchInput');
+    const resultsContainer = document.getElementById('searchResultsContainer');
+    let websocket;
+    let searchTimeout;
+    let connected = false;
 
-        let currentUrl = String(urlString);
+    function initializeWebSocket() {
+        // *** IMPORTANT: Adjust contextPath if your app is not at the root ***
+        // Examples:
+        // const contextPath = ""; // If app is at http://localhost:8080/
+        // const contextPath = "/YourAppName"; // If app is at http://localhost:8080/YourAppName/
+        const contextPath = "/card_game_website_war_exploded"; // MODIFY THIS TO YOUR DEPLOYMENT'S CONTEXT PATH
 
-        const prefixesToRemove = ["https://www.", "http://www.", "http://", "https://"];
+        const wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
+        const wsHost = document.location.host;
+        const wsEndpointPath = "/language_search"; // Matches @ServerEndpoint value in Search.java
 
-        for (const prefix of prefixesToRemove) {
-            if (currentUrl.startsWith(prefix)) {
-                return currentUrl.substring(prefix.length);
+
+        const wsUri = wsProtocol + wsHost + contextPath + wsEndpointPath;
+
+        websocket = new WebSocket(wsUri);
+
+        websocket.onopen = function (event) {
+            console.log("WebSocket connection opened:", event);
+            connected = true;
+        };
+
+        websocket.onmessage = function (event) {
+            console.log("Raw message from server:", event.data);
+            try {
+                const serverResponse = JSON.parse(event.data);
+                if (serverResponse.error) {
+                    displayError(serverResponse.error);
+                } else if (serverResponse.searchResults) {
+                    displayResults(serverResponse.searchResults);
+                } else {
+                    console.warn("Received unknown message format:", serverResponse);
+                    displayError("Received an unrecognised message from the server.");
+                }
+            } catch (e) {
+                console.error("Error parsing JSON from server:", e);
+                console.error("Raw data was: " + event.data);
+                displayError("Error processing server response.");
             }
-        }
+        };
 
-        return currentUrl;
+        websocket.onclose = function (event) {
+            if (event.wasClean) {
+                console.log(`Connection closed cleanly, code=${event.code} reason=${event.reason}`);
+            } else {
+                console.error('Connection died');
+                setTimeout(initializeWebSocket, 5000); // Simple reconnect attempt
+            }
+            hideResults();
+            connected = false;
+        };
+
+        websocket.onerror = function (event) {
+            console.error("WebSocket error:", event);
+            // onclose will usually follow
+            connected = false;
+        };
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-        // Get references to the search input and results container
-        const searchInput = document.getElementById('searchInput');
-        const resultsContainer = document.getElementById('searchResultsContainer');
+    function sendSearchQuery() {
+        const queryText = searchInput.value.trim();
 
-        const webSocketUrl = 'ws://' + removeUrlPrefix('${appURL}') + '/language_search';
-        console.log(webSocketUrl);
-        let socket;
-
-        // Function to initialize WebSocket connection
-        function initializeWebSocket() {
-            socket = new WebSocket(webSocketUrl);
-
-            // --- WebSocket Event Handlers ---
-
-            // Called when the connection is successfully opened
-            socket.onopen = () => {
-                console.log('WebSocket connection established for search.');
-                // You could potentially send an initial message or auth token here if needed
-            };
-
-            // Called when a message is received from the server
-            socket.onmessage = (event) => {
-                console.log('Message from server: ', event.data);
-                try {
-                    // Assuming the server sends back a JSON string that is an array of results
-                    // Each result could be an object like { text: "Result Text", url: "/link-to-result" }
-                    // Or simply an array of strings. Adjust parsing as per your backend response.
-                    const results = JSON.parse(event.data);
-                    displayResults(results);
-                } catch (error) {
-                    console.error('Error parsing search results:', error);
-                    resultsContainer.innerHTML = '<div class="search-result-item text-danger">Error loading results.</div>';
-                    resultsContainer.style.display = 'block';
-                }
-            };
-
-            // Called when an error occurs with the WebSocket connection
-            socket.onerror = (error) => {
-                console.error('WebSocket Error: ', error);
-                // Optionally, display an error message to the user in the results container
-                resultsContainer.innerHTML = '<div class="search-result-item text-danger">Search unavailable. Connection error.</div>';
-                resultsContainer.style.display = 'block';
-            };
-
-            // Called when the connection is closed
-            socket.onclose = (event) => {
-                console.log('WebSocket connection closed for search.', event);
-                // Optionally, try to reconnect or inform the user
-                // For a robust solution, you might implement a reconnection strategy here
-            };
+        if (!websocket || websocket.readyState !== WebSocket.OPEN) {
+            console.error("WebSocket is not open. Cannot send message.");
+            return;
         }
 
-        // Function to display search results in the container
-        function displayResults(results) {
-            resultsContainer.innerHTML = '';
-            if (results && results.searchResults.length > 0) {
-                results.searchResults.forEach(result => {
-                    console.log(result)
-                    const item = document.createElement('div');
-                    item.classList.add('search-result-item');
-
-                    // Assuming 'result' is a string.
-                    // If 'result' is an object (e.g., { text: 'Display Name', value: 'someId', url: '/details/someId' }),
-                    if (typeof result === 'string') {
-
-                    } else if (typeof result === 'object' && result.text) {
-                        const pageLink = document.createElement('a');
-                        pageLink.setAttribute('href', '${appURL}' + '/language-details?language_id=' + result.id);
-                        console.log('${appURL}' + '/language-details?language_id=' + result.id);
-                        pageLink.textContent = result.text;
-                        item.appendChild(pageLink);
-                    } else {
-                        item.textContent = 'Invalid result format';
-                    }
-                    resultsContainer.appendChild(item);
-                });
-                resultsContainer.style.display = 'block'; // Show the results container
-            } else if (searchInput.value.trim() !== '') { // Only show "no results" if there was a query
-                resultsContainer.innerHTML = '<div class="search-result-item text-muted">No results found.</div>';
-                resultsContainer.style.display = 'block';
-            } else {
-                resultsContainer.style.display = 'none';
+        if (queryText === "") {
+            // If query is empty, clear results and hide container
+            // but only if it was the user clearing it, not just an initial empty state
+            if (resultsContainer.style.display !== 'none') {
+                clearAndHideResults();
             }
+            return;
         }
 
-        if (searchInput && resultsContainer) {
-            initializeWebSocket();
+        resultsContainer.innerHTML = '<div class="list-group-item no-results">Searching...</div>';
+        showResultsContainer();
 
-            searchInput.addEventListener('input', () => {
-                const query = searchInput.value.trim();
+        const message = {
+            searchQuery: queryText
+        };
+        websocket.send(JSON.stringify(message));
+        console.log("Sent search query:", queryText);
+    }
 
-                if (query.length > 0) {
-                    if (socket && socket.readyState === WebSocket.OPEN) {
-                        socket.send(query);
-                    } else {
-                        console.warn('WebSocket is not open. ReadyState: ' + (socket ? socket.readyState : 'N/A'));
-                        // Optionally, you could try to re-initialize or queue the message
-                        // resultsContainer.innerHTML = '<div class="search-result-item text-warning">Reconnecting to search...</div>';
-                        // resultsContainer.style.display = 'block';
-                        // if (!socket || socket.readyState === WebSocket.CLOSED) {
-                        // initializeWebSocket(); // Attempt to reconnect
-                        // }
-                    }
-                } else {
-                    // Clear results if the input is empty
-                    resultsContainer.innerHTML = '';
-                    resultsContainer.style.display = 'none';
-                }
-            });
-
-            // Hide results when clicking outside the search input and results container
-            document.addEventListener('click', (event) => {
-                if (!searchInput.contains(event.target) && !resultsContainer.contains(event.target)) {
-                    resultsContainer.style.display = 'none';
-                }
-            });
-
-            // Show results if search input is focused and has content
-            searchInput.addEventListener('focus', () => {
-                if (searchInput.value.trim() !== '' && resultsContainer.children.length > 0) {
-                    resultsContainer.style.display = 'block';
-                }
-            });
-
+    function displayResults(results) {
+        resultsContainer.innerHTML = ''; // Clear previous content (like "Searching...")
+        if (!results || results.length === 0) {
+            resultsContainer.innerHTML = '<div class="list-group-item no-results">No results found.</div>';
         } else {
-            console.error('Search input or results container not found in the DOM.');
+            results.forEach(result => {
+                const item = document.createElement('div');
+                item.classList.add('list-group-item'); // Using a generic class for styling
+                console.log(result.text);
+                item.textContent = result.text; // (ID: ${result.id})
+                item.classList.add('search-result-item');
+                console.log(item.textContent);
+                // TODO: Add click handler if results should be selectable
+                // item.onclick = () => { /* handle result selection */ console.log('Selected:', result); hideResults(); searchInput.value = result.text; };
+                resultsContainer.appendChild(item);
+            });
+        }
+        showResultsContainer(); // Ensure it's visible if there are results or "no results" message
+    }
+
+    function displayError(errorMessage) {
+        resultsContainer.innerHTML = '';
+        const errorDiv = document.createElement('div');
+        errorDiv.classList.add('list-group-item', 'no-results'); // Re-use styling
+        errorDiv.style.color = 'red';
+        errorDiv.textContent = `Error: ${errorMessage}`;
+        resultsContainer.appendChild(errorDiv);
+        showResultsContainer();
+    }
+
+    function showResultsContainer() {
+        resultsContainer.style.display = 'block';
+    }
+
+    function hideResults() {
+        resultsContainer.style.display = 'none';
+    }
+
+    function clearAndHideResults() {
+        resultsContainer.innerHTML = '';
+        hideResults();
+    }
+
+
+    // Event Listeners
+    searchInput.addEventListener('input', function () {
+        // Debounce the search query to avoid sending too many requests
+        clearTimeout(searchTimeout);
+        const queryText = searchInput.value.trim();
+        if (queryText === "") { // If input becomes empty, hide results immediately
+            clearAndHideResults();
+            return;
+        }
+        searchTimeout = setTimeout(() => {
+            sendSearchQuery();
+        }, 300); // Adjust debounce delay as needed (e.g., 300-500ms)
+    });
+
+    searchInput.addEventListener('focus', function () {
+        if(connected == false){
+            initializeWebSocket();
+        }
+        // Show results container if there's text or if we expect to show history/suggestions
+        // For now, only show if there is text.
+        if (searchInput.value.trim() !== "") {
+            // Potentially re-trigger search or show previous results if desired
+            // For now, just ensure it's visible if there was content.
+            // If resultsContainer has children (i.e. previous results or a message), show it.
+            if(resultsContainer.children.length > 0) {
+                showResultsContainer();
+            } else if(searchInput.value.trim() !== "") {
+                // If there's text but no results showing (e.g. page just loaded with text), trigger search
+                sendSearchQuery();
+            }
         }
     });
 
+    // Hide results when clicking outside the search form (input and results container)
+    document.addEventListener('click', function (event) {
+        if (!searchForm.contains(event.target)) {
+            hideResults();
+        }
+    });
+
+    // Prevent form submission on Enter and trigger search
+    searchForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // Stop default form submission
+        clearTimeout(searchTimeout); // Clear any pending debounced search
+        sendSearchQuery(); // Send search immediately
+    });
+
+
+
+    // Initialize WebSocket connection when the page loads
+    document.addEventListener('DOMContentLoaded', initializeWebSocket);
 </script>
 
 <style>

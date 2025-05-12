@@ -11,21 +11,23 @@ import jakarta.websocket.OnMessage;
 import jakarta.websocket.OnOpen;
 import jakarta.websocket.Session;
 import jakarta.websocket.server.ServerEndpoint;
+import jakarta.websocket.EncodeException;
 
-// Assuming MyJson and MyEncoder are correctly defined in this package or imported
-// import org.example.shared.websocket.MyJson; // Already in the same package
-// import org.example.shared.websocket.MyEncoder; // Already in the same package
-import static org.example.shared.MySQL_Connect.getConnection; // Keep this if MySQL_Connect is in this package or a subpackage. Otherwise, use full path.
+import org.example.shared.websocket.MyJson;
+import org.example.shared.websocket.MyDecoder;
+import org.example.shared.websocket.MyEncoder;
+import static org.example.shared.MySQL_Connect.getConnection;
 
 import java.io.IOException;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-// import java.time.Instant; // Not currently used, can be removed
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -33,44 +35,30 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
-// No duplicate import for getConnection needed.
-
-// Register your custom encoder.
-@ServerEndpoint(value = "/language_search", encoders = {MyEncoder.class})
+@ServerEndpoint(value = "/language_search", encoders = {MyEncoder.class}, decoders = {MyDecoder.class})
 public class Search {
 
     private static final Logger LOGGER = Logger.getLogger(Search.class.getName());
-    // dataCache stores items loaded from the database.
     private static List<CachedDataItem> dataCache = Collections.synchronizedList(new ArrayList<>());
+    private static final Set<Session> subscribers = Collections.synchronizedSet(new HashSet<>());
 
     private static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = Executors.defaultThreadFactory().newThread(r);
-        t.setDaemon(true); // Allow JVM to exit if only daemon threads like this scheduler are running
+        t.setDaemon(true);
         return t;
     });
 
     static {
         try {
             LOGGER.info("Performing initial data load...");
-            loadDataFromDatabase(); // Initial load
-            // Schedule periodic refresh. The loadDataFromDatabase method handles its own exceptions.
+            loadDataFromDatabase();
             scheduler.scheduleAtFixedRate(Search::loadDataFromDatabase, 1, 1, TimeUnit.HOURS);
             LOGGER.info("Data loading task scheduled to run every 1 hour.");
-        } catch (Exception e) { // Catching a broader exception for initial setup issues
-            LOGGER.log(Level.SEVERE, "Critical error during static initialization or initial data load: " + e.getMessage(), e);
-            // Depending on the application, you might want to re-throw as a RuntimeException
-            // to prevent the application from starting in a bad state.
-            // throw new RuntimeException("Failed to initialize Search endpoint", e);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Critical error during static initialization: " + e.getMessage(), e);
         }
     }
 
-    /**
-     * Loads or refreshes data from the database into the in-memory cache.
-     * This method is synchronized to prevent concurrent refresh attempts.
-     * It handles its own SQLExceptions, logging them and preventing them
-     * from disrupting the scheduler.
-     * The cache is only updated if the database retrieval is successful.
-     */
     private static synchronized void loadDataFromDatabase() {
         LOGGER.info("Attempting to load/refresh data from database...");
         List<CachedDataItem> tempData = new ArrayList<>();
@@ -78,38 +66,34 @@ public class Search {
         boolean loadSuccessful = false;
 
         try {
-            connection = getConnection(); // Method from MySQL_Connect
-
+            connection = getConnection();
             if (connection == null) {
                 LOGGER.severe("Failed to get database connection. Cache will not be updated.");
-                return; // Exit if no connection, cache remains stale
+                return;
             }
 
             try (CallableStatement statement = connection.prepareCall("{CALL sp_get_search_details()}");
                  ResultSet rs = statement.executeQuery()) {
-
                 while (rs.next()) {
                     tempData.add(new CachedDataItem(
                             rs.getInt("language_id"),
                             rs.getString("language_name")));
                 }
                 loadSuccessful = true;
-                LOGGER.info("Successfully fetched " + tempData.size() + " items from database query.");
-
+                LOGGER.info("Successfully fetched " + tempData.size() + " items from database.");
             } catch (SQLException ex) {
-                LOGGER.log(Level.WARNING, "SQLException during stored procedure call or data processing: " + ex.getMessage(), ex);
+                LOGGER.log(Level.WARNING, "SQLException during DB operation: " + ex.getMessage(), ex);
             }
-
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "SQLException while trying to establish connection or during other setup: " + e.getMessage(), e);
+            LOGGER.log(Level.SEVERE, "SQLException establishing connection: " + e.getMessage(), e);
         } catch (IllegalStateException e) {
-            LOGGER.log(Level.SEVERE, "Configuration error for database connection: " + e.getMessage(), e);
+            LOGGER.log(Level.SEVERE, "Configuration error for DB connection: " + e.getMessage(), e);
         } finally {
             if (connection != null) {
                 try {
                     connection.close();
                 } catch (SQLException e) {
-                    LOGGER.log(Level.WARNING, "Error closing database connection: " + e.getMessage(), e);
+                    LOGGER.log(Level.WARNING, "Error closing DB connection: " + e.getMessage(), e);
                 }
             }
         }
@@ -126,155 +110,139 @@ public class Search {
 
     @OnOpen
     public void onOpen(Session session) {
-        LOGGER.info("WebSocket connection opened: " + session.getId() + ". Current cache size: " + dataCache.size());
+        subscribers.add(session);
+        LOGGER.info("WebSocket connection opened: " + session.getId() + ". Total subscribers: " + subscribers.size());
     }
 
     @OnMessage
-    public void onMessage(String searchQuery, Session session) {
-        String trimmedQuery = (searchQuery != null) ? searchQuery.trim().toLowerCase() : "";
-        LOGGER.info("Search query received from " + session.getId() + ": '" + trimmedQuery + "'");
-
-        if (trimmedQuery.isEmpty()) {
-            LOGGER.info("Empty search query received from " + session.getId() + ". Sending empty results.");
+    public void onMessage(MyJson incomingJson, Session session) {
+        String searchQuery = "";
+        if (incomingJson != null && incomingJson.getJson() != null) {
+            JsonObject jsonObject = incomingJson.getJson();
+            if (jsonObject.containsKey("searchQuery") && !jsonObject.isNull("searchQuery")) {
+                searchQuery = jsonObject.getString("searchQuery", "").trim().toLowerCase();
+            } else {
+                LOGGER.warning("Received MyJson message without 'searchQuery' field or it was null from " + session.getId());
+            }
+        } else {
+            LOGGER.warning("Received null or invalid MyJson message from " + session.getId());
+            // Optionally send an error back to the client
+            sendErrorToClient(session, "Invalid or null message received.");
+            return;
         }
 
-        List<SearchResult> searchResultsData = performSearch(trimmedQuery);
+        LOGGER.info("Search query '" + searchQuery + "' received from " + session.getId());
+
+        List<SearchResult> searchResultsData = performSearch(searchQuery);
         MyJson responseJson = convertResultsToMyJson(searchResultsData);
 
         try {
-            session.getBasicRemote().sendObject(responseJson); // Assumes MyEncoder handles MyJson
-            for(CachedDataItem item : dataCache) {
-                LOGGER.log(Level.SEVERE, item.getId() + ": " + item.getName());
+            if (session.isOpen()) {
+                session.getBasicRemote().sendObject(responseJson);
+                LOGGER.info("Sent " + searchResultsData.size() + " search results to " + session.getId() + " for query '" + searchQuery + "'");
+            } else {
+                LOGGER.warning("Session " + session.getId() + " was closed before sending search results.");
             }
-            LOGGER.info("Sent " + searchResultsData.size() + " search results to " + session.getId() + " for query '" + trimmedQuery + "'");
-        } catch (IOException | jakarta.websocket.EncodeException e) {
+        } catch (IOException | EncodeException e) {
             LOGGER.log(Level.SEVERE, "Error sending search results to client " + session.getId(), e);
         }
     }
 
+    private void sendErrorToClient(Session session, String errorMessage) {
+        try {
+            if (session.isOpen()) {
+                JsonObject errorObject = Json.createObjectBuilder()
+                        .add("error", errorMessage)
+                        .build();
+                session.getBasicRemote().sendObject(new MyJson(errorObject)); // Assuming MyEncoder handles this
+            }
+        } catch (IOException | EncodeException e) {
+            LOGGER.log(Level.WARNING, "Failed to send error message to client " + session.getId(), e);
+        }
+    }
+
+
     @OnClose
     public void onClose(Session session) {
-        LOGGER.info("WebSocket connection closed: " + session.getId());
+        subscribers.remove(session);
+        LOGGER.info("WebSocket connection closed: " + session.getId() + ". Total subscribers: " + subscribers.size());
     }
 
     @OnError
     public void onError(Session session, Throwable throwable) {
         LOGGER.log(Level.WARNING, "WebSocket error for session " + session.getId() + ": " + throwable.getMessage(), throwable);
+        // Optionally close session and remove from subscribers if not already handled by onClose
+        // subscribers.remove(session);
     }
 
-    /**
-     * Performs a search on the cached data.
-     *
-     * @param query The search query string (expected to be trimmed and lowercased).
-     * @return A list of SearchResult objects.
-     */
     private List<SearchResult> performSearch(String query) {
         if (query == null || query.isEmpty()) {
             return Collections.emptyList();
         }
+        String lowerCaseQuery = query.toLowerCase(); // Ensure query is lowercased for case-insensitive search
 
         List<SearchResult> results;
         synchronized (dataCache) {
             results = dataCache.stream()
-                    .filter(item -> item.getName() != null && item.getName().toLowerCase().contains(query))
-                    .map(item -> new SearchResult(item.getName(), item.getId())) // Map CachedDataItem to SearchResult.
-                    .limit(10) // Limit results
+                    .filter(item -> item.getName() != null && item.getName().toLowerCase().contains(lowerCaseQuery))
+                    .map(item -> new SearchResult(item.getName(), item.getId()))
+                    .limit(10)
                     .collect(Collectors.toList());
         }
         return results;
     }
 
-    /**
-     * Converts a list of SearchResult objects into a MyJson object for the WebSocket response.
-     *
-     * @param searchResults The list of search results.
-     * @return A MyJson object.
-     */
     private MyJson convertResultsToMyJson(List<SearchResult> searchResults) {
         JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
-        for (SearchResult result : searchResults) {
-            JsonObjectBuilder objectBuilder = Json.createObjectBuilder();
-            objectBuilder.add("text", result.getText() != null ? result.getText() : "");
-            if (result.getId() != null && !result.getId().isEmpty()) {
-                objectBuilder.add("id", result.getId());
+        if (searchResults != null) {
+            for (SearchResult result : searchResults) {
+                JsonObjectBuilder objectBuilder = Json.createObjectBuilder();
+                objectBuilder.add("text", result.getText() != null ? result.getText() : "");
+                if (result.getId() != null && !result.getId().isEmpty()) {
+                    objectBuilder.add("id", result.getId());
+                }
+                arrayBuilder.add(objectBuilder.build());
             }
-            // Add other fields from SearchResult as needed
-            arrayBuilder.add(objectBuilder.build());
         }
         JsonArray resultArray = arrayBuilder.build();
-
         JsonObject finalJsonObject = Json.createObjectBuilder()
                 .add("searchResults", resultArray)
                 .build();
-
-        return new MyJson(finalJsonObject); // Assuming MyJson constructor takes a JsonObject
+        return new MyJson(finalJsonObject);
     }
 
-    /**
-     * Represents an item loaded from the database and stored in the cache.
-     */
     private static class CachedDataItem {
-        private final int id; // Making fields final if they don't change after construction
+        private final int id;
         private final String name;
-
-        public CachedDataItem(int id, String name) {
-            this.id = id;
-            this.name = name;
-        }
-
-        public int getId() {
-            return id;
-        }
-
-        public String getName() {
-            return name;
-        }
+        public CachedDataItem(int id, String name) { this.id = id; this.name = name; }
+        public int getId() { return id; }
+        public String getName() { return name; }
     }
 
-    /**
-     * Represents a search result item to be sent to the client.
-     */
     private static class SearchResult {
         private final String text;
         private final int id;
-
-        public SearchResult(String text, int id) {
-            this.text = text;
-            this.id = id;
-        }
-
-        public String getText() {
-            return text;
-        }
-        public String getId() {
-            return "" + id;
-        }
+        public SearchResult(String text, int id) { this.text = text; this.id = id; }
+        public String getText() { return text; }
+        public String getId() { return String.valueOf(id); }
     }
 
-    /**
-     * HAD TO USE AI FOR THIS PART
-     * Call this method when the application is shutting down to gracefully
-     * terminate the scheduled data loading task.
-     * In a web application, this should typically be called from
-     * {@code jakarta.servlet.ServletContextListener#contextDestroyed}.
-     */
+    // Call this from your ServletContextListener's contextDestroyed method
     public static void shutdownScheduler() {
         LOGGER.info("Shutting down the data loading scheduler...");
-        scheduler.shutdown();
-        try {
-            // Wait a reasonable amount of time for existing tasks to complete
-            if (!scheduler.awaitTermination(30, TimeUnit.SECONDS)) {
-                scheduler.shutdownNow(); // Cancel currently executing tasks
-                // Wait again for tasks to respond to being cancelled
+        if (scheduler != null && !scheduler.isShutdown()) {
+            scheduler.shutdown();
+            try {
                 if (!scheduler.awaitTermination(30, TimeUnit.SECONDS)) {
-                    LOGGER.severe("Scheduler did not terminate cleanly.");
+                    scheduler.shutdownNow();
+                    if (!scheduler.awaitTermination(30, TimeUnit.SECONDS)) {
+                        LOGGER.severe("Scheduler did not terminate cleanly.");
+                    }
                 }
+            } catch (InterruptedException ie) {
+                scheduler.shutdownNow();
+                Thread.currentThread().interrupt();
             }
-        } catch (InterruptedException ie) {
-            // (Re-)Cancel if current thread also interrupted
-            scheduler.shutdownNow();
-            // Preserve interrupt status
-            Thread.currentThread().interrupt();
         }
         LOGGER.info("Data loading scheduler shut down.");
     }

@@ -17,7 +17,7 @@
         color: #ccc;
         cursor: pointer;
         z-index: 10;
-        text-shadow: 0 0 2px rgba(0,0,0,0.3);
+        text-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
     }
 
     .favorite-star.favorited {
@@ -35,54 +35,57 @@
     }
 </style>
 <main>
-    <%-- 12 means full-width, 6 means half-width, 4 means one-third width, 3 means one-forth width   --%>
     <div class="container py-4">
+        <%-- 12 means full-width, 6 means half-width, 4 means one-third width, 3 means one-forth width   --%>
         <div class="row">
             <div class="col-lg-9">
                 <div class="col d-flex justify-content-between align-items-center">
-                    <p class="lead">${fn:length(programmingLanguages)} programming languages${fn:length(programmingLanguages) != 1 ? "s" : ""} shown</p>
-                    <%@include file="/WEB-INF/pagination.jspf"%>
+                    <p class="lead">Showings Programming Languages ${firstLanguageShown}-${lastLanguageShown}
+                        of ${totalLanguages}</p>
+                    <%@include file="/WEB-INF/pagination.jspf" %>
                 </div>
-            </div>
-        </div>
-            <c:forEach items="${programmingLanguages}" var="language">
-                <div class="col-sm-12 col-md-6 col-lg-4">
-                    <div class="card-wrapper">
-                        <div class="card shadow-sm">
-                            <div class="card-header py-2 position-relative">
-                                <h4 class="my-0 text-center">${language.displayName}</h4>
+                <div class="row g-4">
+                    <c:forEach items="${programmingLanguages}" var="language">
+                        <div class="col-sm-12 col-md-6 col-lg-4">
+                            <div class="card-wrapper">
+                                <div class="card shadow-sm">
+                                    <div class="card-header py-2 position-relative">
+                                        <h4 class="my-0 text-center">${language.displayName}</h4>
 
-                                <!-- Move the form inside the card but keep it absolutely positioned -->
-                                <c:if test="${not empty sessionScope.activeUser}">
-                                    <form class="favorite-form" method="POST" action="${appURL}/api/add-favorite-programming-language">
-                                        <input type="hidden" name="user_id" value="${userid}"/>
-                                        <input type="hidden" name="prog_lang_id" value="${language.languageId}">
-                                        <button type="button" onclick="submitFavorite(this)" class="btn p-0 border-0 bg-transparent position-absolute" style="top: 10px; right: 15px; z-index: 5;">
-                                            <i class="fas fa-star favorite-star ${favoritedProgrammingLanguageId == language.languageId ? 'favorited' : ''}"
-                                            data-is-favorited="${favoritedProgrammingLanguage.hasLanguage(language.languageId)}"></i>
-                                        </button>
-                                    </form>
-                                </c:if>
-                            </div>
-                            <div class="card-body">
-                                <p class="card-text" id="description">${language.description}</p>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <small class="fw-bold">
-                                        <c:if test="${language.createdYear > 0}">
-                                            ${language.createdYear}
+                                        <!-- Move the form inside the card but keep it absolutely positioned -->
+                                        <c:if test="${not empty sessionScope.activeUser}">
+                                            <form class="favorite-form" method="POST"
+                                                  action="${appURL}/api/add-favorite-programming-language">
+                                                <input type="hidden" name="user_id" value="${userid}"/>
+                                                <input type="hidden" name="prog_lang_id" value="${language.languageId}">
+                                                <button type="button" onclick="submitFavorite(this)"
+                                                        class="btn p-0 border-0 bg-transparent position-absolute"
+                                                        style="top: 10px; right: 15px; z-index: 5;">
+                                                    <i class="fas fa-star favorite-star ${favoritedProgrammingLanguageId == language.languageId ? 'favorited' : ''}"
+                                                       data-is-favorited="${favoritedProgrammingLanguage.hasLanguage(language.languageId)}"></i>
+                                                </button>
+                                            </form>
                                         </c:if>
-                                    </small>
-                                    <a href="${appURL}/language-details?language_id=${language.languageId}"
-                                       class="btn btn-secondary">Details</a>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="card-text" id="description">${language.description}</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="fw-bold">
+                                                <c:if test="${language.createdYear > 0}">
+                                                    ${language.createdYear}
+                                                </c:if>
+                                            </small>
+                                            <a href="${appURL}/language-details?language_id=${language.languageId}"
+                                               class="btn btn-secondary">Details</a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </c:forEach>
                 </div>
-            </c:forEach>
-        </div>
-    </div>
-
+            </div>
+            <%@include file="list-sidebar.jsp" %>
 </main>
 <script>
     function submitFavorite(button) {

@@ -16,13 +16,17 @@
                         </li>
                         <li class="nav-item">
                         </li>
+                        <script>
+                            console.log(sessionScope.activeUser);
+                            console.log(sessionScope.activeUser.privileges);
+                        </script>
                         <c:if test="${not empty sessionScope.activeUser && sessionScope.activeUser.privileges eq 'admin'}">
                         <a class="nav-link disabled" aria-disabled="true">Disabled</a>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="${appURL}/users">All Users</a></li>
-                                <li><a class="dropdown-item" href="${appURL}/vendors">All Vendors</a></li>
+                                <li><a class="dropdown-item" href="${appURL}/doctor-list">All Doctors</a></li>
                                 <li><a class="dropdown-item" href="${appURL}/products">All Products</a></li>
                                 <li><a class="dropdown-item" href="${appURL}/orders">All Orders</a></li>
                             </ul>
@@ -30,12 +34,6 @@
                         </li>
                         </c:if>
                     </ul>
-                    <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3 position-relative" role="search" id="languageSearchForm">
-                        <input type="search" id="searchInput" class="form-control" placeholder="Search..." aria-label="Search">
-                        <div id="searchResultsContainer"
-                             class="position-absolute mt-1 w-100">
-                        </div>
-                    </form>
                     <div class="text-end">
                         <c:choose>
                             <c:when test="${empty sessionScope.activeUser}">
@@ -57,241 +55,3 @@
         </nav>
     </div>
 </header>
-<script>
-    const searchForm = document.getElementById('languageSearchForm');
-    const searchInput = document.getElementById('searchInput');
-    const resultsContainer = document.getElementById('searchResultsContainer');
-    let websocket;
-    let searchTimeout;
-    let connected = false;
-
-    function initializeWebSocket() {
-        // *** IMPORTANT: Adjust contextPath if your app is not at the root ***
-        // Examples:
-        // const contextPath = ""; // If app is at http://localhost:8080/
-        // const contextPath = "/YourAppName"; // If app is at http://localhost:8080/YourAppName/
-        const contextPath = "/card_game_website_war_exploded"; // MODIFY THIS TO YOUR DEPLOYMENT'S CONTEXT PATH
-
-        const wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
-        const wsHost = document.location.host;
-        const wsEndpointPath = "/language_search"; // Matches @ServerEndpoint value in Search.java
-
-
-        const wsUri = wsProtocol + wsHost + contextPath + wsEndpointPath;
-
-        websocket = new WebSocket(wsUri);
-
-        websocket.onopen = function (event) {
-            console.log("WebSocket connection opened:", event);
-            connected = true;
-        };
-
-        websocket.onmessage = function (event) {
-            console.log("Raw message from server:", event.data);
-            try {
-                const serverResponse = JSON.parse(event.data);
-                if (serverResponse.error) {
-                    displayError(serverResponse.error);
-                } else if (serverResponse.searchResults) {
-                    displayResults(serverResponse.searchResults);
-                } else {
-                    console.warn("Received unknown message format:", serverResponse);
-                    displayError("Received an unrecognised message from the server.");
-                }
-            } catch (e) {
-                console.error("Error parsing JSON from server:", e);
-                console.error("Raw data was: " + event.data);
-                displayError("Error processing server response.");
-            }
-        };
-
-        websocket.onclose = function (event) {
-            if (event.wasClean) {
-                console.log(`Connection closed cleanly, code=${event.code} reason=${event.reason}`);
-            } else {
-                console.error('Connection died');
-                setTimeout(initializeWebSocket, 5000); // Simple reconnect attempt
-            }
-            hideResults();
-            connected = false;
-        };
-
-        websocket.onerror = function (event) {
-            console.error("WebSocket error:", event);
-            // onclose will usually follow
-            connected = false;
-        };
-    }
-
-    function sendSearchQuery() {
-        const queryText = searchInput.value.trim();
-
-        if (!websocket || websocket.readyState !== WebSocket.OPEN) {
-            console.error("WebSocket is not open. Cannot send message.");
-            return;
-        }
-
-        if (queryText === "") {
-            // If query is empty, clear results and hide container
-            // but only if it was the user clearing it, not just an initial empty state
-            if (resultsContainer.style.display !== 'none') {
-                clearAndHideResults();
-            }
-            return;
-        }
-
-        resultsContainer.innerHTML = '<div class="list-group-item no-results">Searching...</div>';
-        showResultsContainer();
-
-        const message = {
-            searchQuery: queryText
-        };
-        websocket.send(JSON.stringify(message));
-        console.log("Sent search query:", queryText);
-    }
-
-    function displayResults(results) {
-        resultsContainer.innerHTML = ''; // Clear previous content (like "Searching...")
-        if (!results || results.length === 0) {
-            resultsContainer.innerHTML = '<div class="list-group-item no-results">No results found.</div>';
-        } else {
-            results.forEach(result => {
-                const item = document.createElement('div');
-                item.classList.add('list-group-item'); // Using a generic class for styling
-                console.log(result.text);
-                item.textContent = result.text; // (ID: ${result.id})
-                item.classList.add('search-result-item');
-                console.log(item.textContent);
-                // TODO: Add click handler if results should be selectable
-                // item.onclick = () => { /* handle result selection */ console.log('Selected:', result); hideResults(); searchInput.value = result.text; };
-                resultsContainer.appendChild(item);
-            });
-        }
-        showResultsContainer(); // Ensure it's visible if there are results or "no results" message
-    }
-
-    function displayError(errorMessage) {
-        resultsContainer.innerHTML = '';
-        const errorDiv = document.createElement('div');
-        errorDiv.classList.add('list-group-item', 'no-results'); // Re-use styling
-        errorDiv.style.color = 'red';
-        errorDiv.textContent = `Error: ${errorMessage}`;
-        resultsContainer.appendChild(errorDiv);
-        showResultsContainer();
-    }
-
-    function showResultsContainer() {
-        resultsContainer.style.display = 'block';
-    }
-
-    function hideResults() {
-        resultsContainer.style.display = 'none';
-    }
-
-    function clearAndHideResults() {
-        resultsContainer.innerHTML = '';
-        hideResults();
-    }
-
-
-    // Event Listeners
-    searchInput.addEventListener('input', function () {
-        // Debounce the search query to avoid sending too many requests
-        clearTimeout(searchTimeout);
-        const queryText = searchInput.value.trim();
-        if (queryText === "") { // If input becomes empty, hide results immediately
-            clearAndHideResults();
-            return;
-        }
-        searchTimeout = setTimeout(() => {
-            sendSearchQuery();
-        }, 300); // Adjust debounce delay as needed (e.g., 300-500ms)
-    });
-
-    searchInput.addEventListener('focus', function () {
-        if(connected == false){
-            initializeWebSocket();
-        }
-        // Show results container if there's text or if we expect to show history/suggestions
-        // For now, only show if there is text.
-        if (searchInput.value.trim() !== "") {
-            // Potentially re-trigger search or show previous results if desired
-            // For now, just ensure it's visible if there was content.
-            // If resultsContainer has children (i.e. previous results or a message), show it.
-            if(resultsContainer.children.length > 0) {
-                showResultsContainer();
-            } else if(searchInput.value.trim() !== "") {
-                // If there's text but no results showing (e.g. page just loaded with text), trigger search
-                sendSearchQuery();
-            }
-        }
-    });
-
-    // Hide results when clicking outside the search form (input and results container)
-    document.addEventListener('click', function (event) {
-        if (!searchForm.contains(event.target)) {
-            hideResults();
-        }
-    });
-
-    // Prevent form submission on Enter and trigger search
-    searchForm.addEventListener('submit', function(event) {
-        event.preventDefault(); // Stop default form submission
-        clearTimeout(searchTimeout); // Clear any pending debounced search
-        sendSearchQuery(); // Send search immediately
-    });
-
-
-
-    // Initialize WebSocket connection when the page loads
-    document.addEventListener('DOMContentLoaded', initializeWebSocket);
-</script>
-
-<style>
-    /* --- Light Theme (Default Styles) --- */
-
-    #searchResultsContainer {
-        /* Structural styles are in your HTML (position, z-index, etc.) */
-        background-color: #f8f9fa; /* A common light gray, similar to Bootstrap's 'bg-light' */
-        border: 1px solid #dee2e6;   /* A standard light border color */
-        /* Ensure Bootstrap's 'rounded', 'mt-1', 'w-100' classes still apply for layout */
-    }
-
-    .search-result-item {
-        padding: 8px 12px;
-        cursor: pointer;
-        color: #212529;                /* Dark text for readability on light backgrounds */
-        background-color: transparent;   /* Make item background transparent by default */
-        border-bottom: 1px solid #eeeeee; /* Light separator line between items */
-    }
-
-    .search-result-item:last-child {
-        border-bottom: none; /* Remove border from the last item */
-    }
-
-    .search-result-item:hover {
-        background-color: #e9ecef; /* A slightly darker gray for hover on light theme */
-        color: #000000;                /* Ensure text remains dark and clear on hover */
-    }
-
-    /* --- Dark Theme Styles (Applied when data-bs-theme="dark" is on an ancestor) --- */
-
-    [data-bs-theme="dark"] #searchResultsContainer {
-        background-color: #212529 !important; /* A common dark background color */
-        border: 1px solid #495057 !important;   /* A border color that shows up on the dark background */
-    }
-
-    [data-bs-theme="dark"] .search-result-item {
-        color: #f8f9fa;                /* Light text color for readability on dark backgrounds */
-        background-color: transparent;
-        border-bottom: 1px solid #495057; /* Separator line color for dark theme */
-    }
-
-    /* No need to redefine .search-result-item:last-child for dark theme if it's just removing the border */
-
-    [data-bs-theme="dark"] .search-result-item:hover {
-        background-color: #343a40; /* A slightly lighter dark shade for hover */
-        color: #ffffff;                /* Ensure text remains white and clear on hover */
-    }
-
-</style>

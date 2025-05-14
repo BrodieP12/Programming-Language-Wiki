@@ -148,6 +148,296 @@ public class ProgrammingLanguageDAO {
         return programmingLanguage;
     }
 
+    public static List<String> getAllParadigms(){
+        List<String> p = new ArrayList<>();
+        try{
+            Connection connection = getConnection();
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_all_programming_paradigms()}");
+            ResultSet rs = statement.executeQuery();
+            while (rs.next()) {
+                p.add(rs.getString("paradigm"));
+            }
+        } catch (SQLException e){
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return p;
+    }
+
+    public static int countLanguagesForParadigm(String paradigm){
+        int count = 0;
+        try{
+            Connection connection = null;
+            connection = getConnection();
+            CallableStatement statement = connection.prepareCall("{CALL sp_count_languages_for_paradigm(?)}");
+            statement.setString(1, paradigm);
+            ResultSet rs = statement.executeQuery();
+
+            if(rs.next()) {
+                count = rs.getInt("total_languages");
+            }
+        } catch(SQLException e){
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return count;
+    }
+
+    public static List<ProgrammingLanguage> getLanguagesForParadigm(int limit, int offset, String paradigm) {
+        List<ProgrammingLanguage> langs = new ArrayList<>();
+
+        try (Connection connection = getConnection()) {
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_languages_for_paradigm(?,?,?)}");
+            statement.setInt(1, limit);
+            statement.setInt(2, offset);
+            statement.setString(3, paradigm);
+            ResultSet rs = statement.executeQuery();
+
+            while (rs.next()) {
+                int id = rs.getInt("language_id");
+                String languageName = rs.getString("language_name");
+                String version = rs.getString("version");
+                boolean premium = rs.getBoolean("premium");
+                Instant lastUpdated = rs.getTimestamp("last_updated").toInstant();
+                String icon = rs.getString("icon");
+                String description = rs.getString("description");
+                String wikipediaUrl = rs.getString("wikipedia_url");
+                String homepageUrl = rs.getString("homepage");
+                String githubRepoUrl = rs.getString("github_repo_url");
+                boolean availableForCompiler = rs.getBoolean("available_for_compiler");
+                int createdYear = rs.getInt("created_year");
+                boolean displayedOnHomepage = rs.getBoolean("displayed_on_homepage");
+                String wikidataUrl = rs.getString("wikidata_url");
+                String stackoverflowUrl = rs.getString("stackoverflow_url");
+                String quoraUrl = rs.getString("quora_url");
+                String redditUrl = rs.getString("reddit_url");
+                String displayName = rs.getString("display_name");
+
+                langs.add(new ProgrammingLanguage(
+                        id, languageName, version, premium, lastUpdated, icon,
+                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        availableForCompiler, createdYear, displayedOnHomepage,
+                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                ));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return langs;
+    }
+    public static List<ProgrammingLanguage> getLimitedProgrammingLanguages(int limit, int offset) {
+        List<ProgrammingLanguage> langs = new ArrayList<>();
+
+        try (Connection connection = getConnection()) {
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_limited_programming_languages(?,?)}");
+            statement.setInt(1, limit);
+            statement.setInt(2, offset);
+            ResultSet rs = statement.executeQuery();
+
+            while (rs.next()) {
+                int id = rs.getInt("language_id");
+                String languageName = rs.getString("language_name");
+                String version = rs.getString("version");
+                boolean premium = rs.getBoolean("premium");
+                Instant lastUpdated = rs.getTimestamp("last_updated").toInstant();
+                String icon = rs.getString("icon");
+                String description = rs.getString("description");
+                String wikipediaUrl = rs.getString("wikipedia_url");
+                String homepageUrl = rs.getString("homepage");
+                String githubRepoUrl = rs.getString("github_repo_url");
+                boolean availableForCompiler = rs.getBoolean("available_for_compiler");
+                int createdYear = rs.getInt("created_year");
+                boolean displayedOnHomepage = rs.getBoolean("displayed_on_homepage");
+                String wikidataUrl = rs.getString("wikidata_url");
+                String stackoverflowUrl = rs.getString("stackoverflow_url");
+                String quoraUrl = rs.getString("quora_url");
+                String redditUrl = rs.getString("reddit_url");
+                String displayName = rs.getString("display_name");
+
+                langs.add(new ProgrammingLanguage(
+                        id, languageName, version, premium, lastUpdated, icon,
+                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        availableForCompiler, createdYear, displayedOnHomepage,
+                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                ));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return langs;
+    }
+
+    public static List<String> getAllLanguageTypes(){
+        List<String> lt = new ArrayList<>();
+        try{
+            Connection connection = getConnection();
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_all_language_types()}");
+            ResultSet rs = statement.executeQuery();
+            while (rs.next()) {
+                lt.add(rs.getString("type"));
+            }
+        } catch (SQLException e){
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return lt;
+    }
+
+    public static int countLanguagesForType(String type){
+        int count = 0;
+        try{
+            Connection connection = null;
+            connection = getConnection();
+            CallableStatement statement = connection.prepareCall("{CALL sp_count_languages_for_type(?)}");
+            statement.setString(1, type);
+            ResultSet rs = statement.executeQuery();
+
+            if(rs.next()) {
+                count = rs.getInt("total_languages");
+            }
+        } catch(SQLException e){
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return count;
+    }
+
+    public static List<ProgrammingLanguage> getLanguagesForType(int limit, int offset, String type) {
+        List<ProgrammingLanguage> langs = new ArrayList<>();
+
+        try (Connection connection = getConnection()) {
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_languages_for_type(?,?,?)}");
+            statement.setInt(1, limit);
+            statement.setInt(2, offset);
+            statement.setString(3, type);
+            ResultSet rs = statement.executeQuery();
+
+            while (rs.next()) {
+                int id = rs.getInt("language_id");
+                String languageName = rs.getString("language_name");
+                String version = rs.getString("version");
+                boolean premium = rs.getBoolean("premium");
+                Instant lastUpdated = rs.getTimestamp("last_updated").toInstant();
+                String icon = rs.getString("icon");
+                String description = rs.getString("description");
+                String wikipediaUrl = rs.getString("wikipedia_url");
+                String homepageUrl = rs.getString("homepage");
+                String githubRepoUrl = rs.getString("github_repo_url");
+                boolean availableForCompiler = rs.getBoolean("available_for_compiler");
+                int createdYear = rs.getInt("created_year");
+                boolean displayedOnHomepage = rs.getBoolean("displayed_on_homepage");
+                String wikidataUrl = rs.getString("wikidata_url");
+                String stackoverflowUrl = rs.getString("stackoverflow_url");
+                String quoraUrl = rs.getString("quora_url");
+                String redditUrl = rs.getString("reddit_url");
+                String displayName = rs.getString("display_name");
+
+                langs.add(new ProgrammingLanguage(
+                        id, languageName, version, premium, lastUpdated, icon,
+                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        availableForCompiler, createdYear, displayedOnHomepage,
+                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                ));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+
+        return langs;
+    }
+
+    //
+    // sp_get_languages_for_paradigm
+    // sp_get_all_best_used_for
+    public static List<String> getAllBestUsedFor(){
+        List<String> buf = new ArrayList<>();
+        try{
+            Connection connection = getConnection();
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_all_best_used_for()}");
+            ResultSet rs = statement.executeQuery();
+            while (rs.next()) {
+                buf.add(rs.getString("project"));
+            }
+        } catch (SQLException e){
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return buf;
+    }
+
+    public static int countAllLanguagesByBestUsedFor(String project){
+        int count = 0;
+        try{
+            Connection connection = null;
+            connection = getConnection();
+            CallableStatement statement = connection.prepareCall("{CALL sp_count_all_languages_by_best_used_for(?)}");
+            statement.setString(1, project);
+            ResultSet rs = statement.executeQuery();
+
+            if(rs.next()) {
+                count = rs.getInt("total_languages");
+            }
+        } catch(SQLException e){
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return count;
+    }
+
+    public static List<ProgrammingLanguage> getAllLanguagesByBestUsedFor(int limit, int offset, String project) {
+        List<ProgrammingLanguage> langs = new ArrayList<>();
+
+        try (Connection connection = getConnection()) {
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_all_languages_by_best_used_for(?,?,?)}");
+            statement.setInt(1, limit);
+            statement.setInt(2, offset);
+            statement.setString(3, project);
+            ResultSet rs = statement.executeQuery();
+
+            while (rs.next()) {
+                int id = rs.getInt("language_id");
+                String languageName = rs.getString("language_name");
+                String version = rs.getString("version");
+                boolean premium = rs.getBoolean("premium");
+                Instant lastUpdated = rs.getTimestamp("last_updated").toInstant();
+                String icon = rs.getString("icon");
+                String description = rs.getString("description");
+                String wikipediaUrl = rs.getString("wikipedia_url");
+                String homepageUrl = rs.getString("homepage");
+                String githubRepoUrl = rs.getString("github_repo_url");
+                boolean availableForCompiler = rs.getBoolean("available_for_compiler");
+                int createdYear = rs.getInt("created_year");
+                boolean displayedOnHomepage = rs.getBoolean("displayed_on_homepage");
+                String wikidataUrl = rs.getString("wikidata_url");
+                String stackoverflowUrl = rs.getString("stackoverflow_url");
+                String quoraUrl = rs.getString("quora_url");
+                String redditUrl = rs.getString("reddit_url");
+                String displayName = rs.getString("display_name");
+
+                langs.add(new ProgrammingLanguage(
+                        id, languageName, version, premium, lastUpdated, icon,
+                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        availableForCompiler, createdYear, displayedOnHomepage,
+                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                ));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return langs;
+    }
+
+    public static int getProgrammingLanguageCount(){
+        int count = 0;
+        try{
+            Connection connection = null;
+            connection = getConnection();
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_total_programming_languages()}");
+            ResultSet rs = statement.executeQuery();
+
+            if(rs.next()) {
+                count = rs.getInt("total_languages");
+            }
+        } catch(SQLException e){
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return count;
+    }
+
     public static List<ProgrammingLanguage> retrieveProgrammingLanguagesFromDB() {
         List<ProgrammingLanguage> langs = new ArrayList<>();
 

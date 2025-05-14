@@ -3,6 +3,7 @@ package org.example.compiletogether.model;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
 import org.example.shared.Validators;
 
+import java.util.Date;
 import java.time.Instant;
 import java.util.List;
 import java.util.Set;
@@ -19,6 +20,25 @@ public class User implements Comparable<User> {
     private String privileges;
     private Instant createdAt;
     private String timezone;
+
+    public String getBiography() {
+        return biography;
+    }
+
+    public void setBiography(String biography) {
+        this.biography = biography;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    private String biography;
+    private String userName;
     private Set<ProgrammingLanguage> favoriteLanguages;
 
     public Set<ProgrammingLanguage> getFavoriteLanguages() {
@@ -143,8 +163,8 @@ public class User implements Comparable<User> {
         this.privileges = privileges;
     }
 
-    public Instant getCreatedAt() {
-        return createdAt;
+    public Date getCreatedAt() {
+        return Date.from(this.createdAt);
     }
 
     public void setCreatedAt(Instant createdAt) {

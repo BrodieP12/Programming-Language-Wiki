@@ -19,4 +19,15 @@
             &lt;c:if test="${fn:contains(String[] arr, int)}">
         </example>
     </function>
+    <function>
+        <description>
+            Checks if an array of Strings contains a certain string (string)
+        </description>
+        <name>stringContains</name>
+        <function-class>org.example.shared.Functions</function-class>
+        <function-signature>boolean stringContains(java.lang.String[],java.lang.String)</function-signature>
+        <example>
+            &lt;c:if test="${fn:stringContains(String[] arr, string)}">
+        </example>
+    </function>
 </taglib>

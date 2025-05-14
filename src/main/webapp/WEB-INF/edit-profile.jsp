@@ -61,6 +61,18 @@
                                     <c:if test="${not empty languageError }"><div class="invalid-feedback">${languageError}</div></c:if>
                                 </div>
 
+                                <div class="col-md-6">
+                                    <label class="form-label" for="timezone">Timezone</label>
+                                    <select class="<c:if test="${not empty timezoneError}">is-invalid</c:if> form-select js-choice" aria-label=".form-select-sm" id="timezone" name="timezone">
+                                        <option ${sessionScope.activeUser.timezone == 'America/Chicago' ? 'selected' : ''}>America/Chicago</option>
+                                        <option ${sessionScope.activeUser.timezone == 'US/Eastern' ? 'selected' : ''}>US/Eastern</option>
+                                        <option ${sessionScope.activeUser.timezone == 'US/Central' ? 'selected' : ''}>US/Central</option>
+                                        <option ${sessionScope.activeUser.timezone == 'US/Mountain' ? 'selected' : ''}>US/Mountain</option>
+                                        <option ${sessionScope.activeUser.timezone == 'US/Pacific' ? 'selected' : ''}>US/Pacific</option>
+                                    </select>
+                                    <c:if test="${not empty timezoneError }"><div class="invalid-feedback">${timezoneError}</div></c:if>
+                                </div>
+
                                 <!-- Save button -->
                                 <div class="d-sm-flex justify-content-end">
                                     <button type="submit" class="btn btn-primary mb-0">Save changes</button>

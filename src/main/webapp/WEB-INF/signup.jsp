@@ -1,8 +1,7 @@
 <div class="container col-xl-10 col-xxl-8 px-4 py-5">
   <div class="row align-items-center g-lg-5 py-5">
     <div class="col-lg-7 text-center text-lg-start">
-      <h1 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">Vertically centered hero sign-up form</h1>
-      <p class="col-lg-10 fs-4">Below is an example form built entirely with Bootstrap’s form controls. Each required form group has a validation state that can be triggered by attempting to submit the form without completing it.</p>
+      <h1 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">Sign-up to LangDex</h1>
     </div>
     <div class="col-md-10 mx-auto col-lg-5">
       <c:if test="${not empty userAddFail}">
@@ -14,6 +13,11 @@
           <label for="email">Email address</label>
           <c:if test="${not empty emailError}"><div class="invalid-feedback">${emailError}</div></c:if>
         </div>
+<%--        <div class="form-floating mb-3">--%>
+<%--          <input type="text" class="form-control <c:if test="${not empty usernameError}">is-invalid</c:if>" id="username" name="username" value="${username}" placeholder="Username">--%>
+<%--          <label for="username">Username</label>--%>
+<%--          <c:if test="${not empty usernameError}"><div class="invalid-feedback">${usernameError}</div></c:if>--%>
+<%--        </div>--%>
         <div class="form-floating mb-3">
           <input type="password" class="form-control  <c:if test="${not empty password1Error}">is-invalid</c:if>" id="password1" name="password1" value="${password1}" placeholder="Password">
           <label for="password1">Password</label>

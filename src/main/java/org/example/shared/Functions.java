@@ -9,4 +9,10 @@ public class Functions {
         }
         return Arrays.asList(arr).contains(String.valueOf(num));
     }
+    public static boolean stringContains(String[] arr, String val){
+        if(arr == null) {
+            return false;
+        }
+        return Arrays.asList(arr).contains(val);
+    }
 }

@@ -22,6 +22,7 @@ public class EditProfile extends HttpServlet {
         String language = req.getParameter("language");
         req.setAttribute("email", email);
         req.setAttribute("phone", phone);
+        String timezone = req.getParameter("timezone");
 
         HttpSession session = req.getSession();
         User user = (User)session.getAttribute("activeUser");
@@ -65,6 +66,15 @@ public class EditProfile extends HttpServlet {
         } catch(IllegalArgumentException e) {
             errorFound = true;
             req.setAttribute("languageError", e.getMessage());
+        }
+
+        try {
+            if(!timezone.equals(user.getTimezone())) {
+                user.setTimezone(timezone);
+            }
+        } catch(IllegalArgumentException e) {
+            errorFound = true;
+            req.setAttribute("timezoneError", e.getMessage());
         }
 
         if(!errorFound) {

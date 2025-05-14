@@ -3,6 +3,7 @@ package org.example.compiletogether.data_access;
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.compiletogether.model.User;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
+import org.example.shared.NotSus;
 import org.example.shared.email.EmailThread;
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -49,6 +50,18 @@ public class UserDAO {
         return list;
     }
 
+    public static boolean usernameExists(String username) {
+        int count = 0;
+        try(Connection connection = getConnection();
+            CallableStatement cstmt = connection.prepareCall("{call sp_does_username_exist(?)}")){
+            cstmt.setString(1, username);
+            count = cstmt.executeUpdate();
+            return count == 1;
+        } catch (SQLException e) {
+        throw new RuntimeException(e);
+        }
+    }
+
 
     public static User get(String email) {
         User user = null;
@@ -68,6 +81,7 @@ public class UserDAO {
                 Instant createdAt = rs.getTimestamp("created_at").toInstant();
                 String timezone = rs.getString("timezone");
 
+
                 user = new User(userId, firstName, lastName, email, phone, password, language, status, privileges, createdAt, timezone);
                 user.setFavoriteLanguages(getFavoriteLanguages(userId));
             }
@@ -76,6 +90,7 @@ public class UserDAO {
         }
         return user;
     }
+
     public static boolean addFavoriteProgrammingLanguage(int userID, int langID){
         try (Connection connection = getConnection();
         CallableStatement statement = connection.prepareCall("{CALL sp_add_favorite_programming_language(?,?)}");
@@ -165,15 +180,20 @@ public class UserDAO {
 
     public static boolean add(User user) {
         try (Connection connection = getConnection();
-             CallableStatement statement = connection.prepareCall("{CALL sp_add_user(?,?,?,?)}");
+             CallableStatement statement = connection.prepareCall("{CALL sp_add_user(?,?,?,?,?,?,?)}");
         ) {
-            statement.setString(1, user.getEmail());
+            statement.setString(1, user.getEmail());  //Config.getEnv("aes_key"));
+            NotSus aesEncryptor = new NotSus("0d8XLsOIQ0q5ydwYXhbN2YG7ipu+78mppX+XmJs5CvE=");
+            NotSus.EncryptedPayload encryptedData = aesEncryptor.encrypt(user.getPassword().toString());
             statement.setString(2, BCrypt.hashpw(String.valueOf(user.getPassword()), BCrypt.gensalt(12)));
             statement.setString(3, user.getStatus());
             statement.setString(4, user.getPrivileges());
+            statement.setString(5, "user.getUserName()");
+            statement.setString(6, encryptedData.ivBase64);
+            statement.setString(7, encryptedData.cipherTextBase64);
             int rowsAdded = statement.executeUpdate();
             return rowsAdded == 1;
-        } catch (SQLException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }

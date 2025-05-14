@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.example.shared.Config;
+import org.example.shared.NotSus;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
@@ -75,7 +76,7 @@ public class Login extends HttpServlet {
             try {
                 passwordMatches = BCrypt.checkpw(password, String.valueOf(user.getPassword()));
             } catch (Exception e) {
-                req.setAttribute("loginFail", "An error occurred."); // Use e.getMessage() to see the NoSuchAlgorithmException or InvalidKeySpecException
+                    req.setAttribute("loginFail", "An error occurred."); // Use e.getMessage() to see the NoSuchAlgorithmException or InvalidKeySpecException
             }
             // No user found that matches the password
             if (!passwordMatches) {

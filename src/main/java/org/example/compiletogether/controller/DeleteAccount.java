@@ -19,7 +19,7 @@ public class DeleteAccount extends HttpServlet {
         HttpSession session = req.getSession();
         User user = (User)session.getAttribute("activeUser");
         if(user == null) {
-            session.setAttribute("flashMessageWarning", "You must be logged in to delete your account.");
+            session.setAttribute("flashMessageWarning", "You must be logged in to edit your profile.");
             resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/login?redirect=delete-account"));
             return;
         } else if(user != null && !user.getStatus().equals("active")) {
@@ -31,25 +31,31 @@ public class DeleteAccount extends HttpServlet {
         req.getRequestDispatcher("WEB-INF/delete-account.jsp").forward(req, resp);
     }
 
-
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String email = req.getParameter("email");
+        req.setAttribute("email", email);
+
         HttpSession session = req.getSession();
-        User activeUser = (User)session.getAttribute("activeUser");
+        User user = (User)session.getAttribute("activeUser");
+
         boolean errorFound = false;
-        if(!email.equals(activeUser.getEmail())) {
+        if(!email.equals(user.getEmail())) {
             errorFound = true;
-            req.setAttribute("emailError", "The value you entered is not the same as <b>'" + activeUser.getEmail() + "'</b>.");
+            session.setAttribute("flashMessageWarning", "You entered the wrong email.");
         }
+
         if(!errorFound) {
-            UserDAO.delete(activeUser);
-            session.invalidate();
-            session = req.getSession();
-            session.setAttribute("flashMessageWarning", "Your account has been deleted.");
-            resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/")); // Redirects to the home page
-            return;
+            boolean deleted = UserDAO.delete(user);
+            if(deleted) {
+                session.invalidate();
+                session = req.getSession();
+                session.setAttribute("flashMessageWarning", "Your account has been deleted.");
+                resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/"));
+                return;
+            }
         }
+
         req.setAttribute("pageTitle", "Delete Account");
         req.getRequestDispatcher("WEB-INF/delete-account.jsp").forward(req, resp);
     }

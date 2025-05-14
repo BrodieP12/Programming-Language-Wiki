@@ -24,6 +24,7 @@ public class Signup extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String email = req.getParameter("email");
+        String username = req.getParameter("username");
         String password1 = req.getParameter("password1");
         String password2 = req.getParameter("password2");
 
@@ -32,6 +33,7 @@ public class Signup extends HttpServlet {
         req.setAttribute("password1", password1);
         req.setAttribute("password2", password2);
         req.setAttribute("terms", terms != null && terms[0].equals("agree") ? "agree" : "");
+        req.setAttribute("username", username);
 
         User user = new User();
         boolean errorFound = false;

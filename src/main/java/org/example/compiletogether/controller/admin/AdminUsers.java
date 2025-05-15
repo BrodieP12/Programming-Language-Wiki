@@ -18,11 +18,9 @@ public class AdminUsers extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         HttpSession session = req.getSession();
         User userFromSession = (User)session.getAttribute("activeUser");
-
         if(userFromSession == null || !userFromSession.getStatus().equals("active") || !userFromSession.getPrivileges().contains("admin")) {
-            //session.setAttribute("flashMessageWarning", "You do not have permission to access this page");
-            //resp.sendRedirect("login");
-            resp.sendError(HttpServletResponse.SC_NOT_FOUND);
+            session.setAttribute("flashMessageWarning", "You do not have permission to access this page");
+            resp.sendRedirect("login");
             return;
         }
 

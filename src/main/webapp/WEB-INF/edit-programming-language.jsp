@@ -10,7 +10,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     </c:if>
-
+    <button type="button" id="delete" class="btn btn-danger" onclick()>Delete</button>
     <form method="POST" action="edit-programming-language?id=${language_id}" novalidate>
         <%-- A Bootstrap row contains a grid of 12 columns --%>
 
@@ -168,9 +168,18 @@
             </div>
         </div>
             <input type="hidden" name="language_id" value="${language_id}">
-        <div class="col-12 text-center mt-4">
-            <button class="btn btn-success btn-lg" type="submit"><i class="fas fa-check-circle me-2"></i>Submit Language</button>
-        </div>
+            <div class="row">
+                <div class="col-6 text-start">
+                    <button class="btn btn-danger btn-lg" type="button" data-bs-toggle="modal" data-bs-target="#deleteConfirmModal">
+                        <i class="fas fa-trash-alt me-2"></i>Delete Language
+                    </button>
+                </div>
+                <div class="col-6 text-end">
+                    <button class="btn btn-success btn-lg" type="submit" name="action" value="update">
+                        <i class="fas fa-save me-2"></i>Save Changes
+                    </button>
+                </div>
+            </div>
     </form>
 
     <%-- Delete Confirmation Modal --%>

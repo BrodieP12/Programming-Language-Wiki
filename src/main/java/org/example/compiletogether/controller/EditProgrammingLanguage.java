@@ -115,7 +115,7 @@ public class EditProgrammingLanguage extends HttpServlet {
             validationError = true;
         }
 
-
+        req.setAttribute("language", newProgrammingLanguage);
        if(!validationError) {
             boolean programmingLanguageAdded = ProgrammingLanguageDAO.editProgrammingLanguage(Integer.parseInt(id), newProgrammingLanguage);
             req.setAttribute("programmingLanguageUpdated", programmingLanguageAdded);

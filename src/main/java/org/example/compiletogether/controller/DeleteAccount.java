@@ -15,23 +15,6 @@ import java.io.IOException;
 @WebServlet("/delete-account")
 public class DeleteAccount extends HttpServlet {
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        HttpSession session = req.getSession();
-        User user = (User)session.getAttribute("activeUser");
-        if(user == null) {
-            session.setAttribute("flashMessageWarning", "You must be logged in to edit your profile.");
-            resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/login?redirect=delete-account"));
-            return;
-        } else if(user != null && !user.getStatus().equals("active")) {
-            session.setAttribute("flashMessageDanger", "Your account is locked or inactive.");
-            resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/"));
-            return;
-        }
-        req.setAttribute("pageTitle", "Delete Account");
-        req.getRequestDispatcher("WEB-INF/delete-account.jsp").forward(req, resp);
-    }
-
-    @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String email = req.getParameter("email");
         req.setAttribute("email", email);

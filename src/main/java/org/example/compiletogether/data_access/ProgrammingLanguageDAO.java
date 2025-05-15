@@ -227,16 +227,14 @@ public class ProgrammingLanguageDAO {
         return count;
     }
 
-    public static int deleteProgrammingLanguage(int languageId, String confirmName) {
+    public static boolean deleteProgrammingLanguage(int languageId) {
         try (Connection connection = getConnection();
-             CallableStatement statement = connection.prepareCall("{CALL sp_delete_programming_language(?, ?, ?)}")) {
+             CallableStatement statement = connection.prepareCall("{CALL sp_delete_programming_language(?)}")) {
 
             statement.setInt(1, languageId);
-            statement.setString(2, confirmName);
-            statement.registerOutParameter(3, Types.INTEGER); // p_delete_status
 
-            statement.executeUpdate();
-            return statement.getInt(3); // 0 = Not found or name mismatch, 1 = Success
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected == 1;
 
         } catch (SQLException e) {
             throw new RuntimeException("Database query failed during delete: " + e.getMessage(), e);
@@ -256,10 +254,8 @@ public class ProgrammingLanguageDAO {
             String callSql = callSqlBuilder.toString();
             CallableStatement statement = connection.prepareCall(callSql);
 
-            // Identifier (Parameter 1)
             statement.setInt(1, p_language_id);
 
-            // "New" values (Parameters 18 to 33)
             statement.setString(2, newPl.getLanguageName());
             statement.setString(3, newPl.getVersion());
             statement.setBoolean(4, newPl.isPremium()); // Assuming you want to use the value from newPl
@@ -284,6 +280,23 @@ public class ProgrammingLanguageDAO {
         } catch (SQLException e) {
             throw new RuntimeException("Database query failed during edit: " + e.getMessage(), e);
         }
+    }
+
+    public static boolean countLanguagesWithNameAndID(int languageId, String name) {
+        int count = 0;
+        try(Connection connection = getConnection()){
+            CallableStatement statement = connection.prepareCall("{CALL sp_does_language_exist_with_name_and_id(?,?)}");
+            statement.setInt(1, languageId);
+            statement.setString(2, name);
+            ResultSet rs = statement.executeQuery();
+
+            if(rs.next()) {
+                count = rs.getInt("total");
+            }
+        } catch(SQLException ex){
+            throw new RuntimeException("Database query failed: " + ex.getMessage(), ex);
+        }
+        return count >= 1;
     }
 
     public static boolean addProgrammingLanguage(ProgrammingLanguage pl){

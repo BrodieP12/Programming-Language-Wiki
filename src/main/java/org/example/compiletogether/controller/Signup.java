@@ -17,7 +17,6 @@ public class Signup extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setAttribute("pageTitle", "Sign up for an account");
-        req.setAttribute("google_recaptcha_token", Config.getEnv("GOOGLE_RECAPTCHA_SITE_KEY"));
         req.getRequestDispatcher("/WEB-INF/signup.jsp").forward(req, resp);
     }
 
@@ -89,7 +88,6 @@ public class Signup extends HttpServlet {
             }
         }
 
-        req.setAttribute("google_recaptcha_token", Config.getEnv("GOOGLE_RECAPTCHA_SITE_KEY"));
         req.setAttribute("pageTitle", "Sign up for an account");
         req.getRequestDispatcher("/WEB-INF/signup.jsp").forward(req, resp);
     }

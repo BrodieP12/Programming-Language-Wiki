@@ -39,8 +39,9 @@
         <%-- 12 means full-width, 6 means half-width, 4 means one-third width, 3 means one-forth width   --%>
         <div class="row">
             <div class="col-lg-9">
+                <a href="add-programming-language" class="btn btn-primary" role="button">Add New Programming Language</a>
                 <div class="col d-flex justify-content-between align-items-center">
-                    <p class="lead">Showings Programming Languages ${firstLanguageShown}-${lastLanguageShown}
+                    <p class="lead">Showing Programming Languages ${firstLanguageShown}-${lastLanguageShown}
                         of ${totalLanguages}</p>
                     <%@include file="/WEB-INF/pagination.jspf" %>
                 </div>
@@ -52,7 +53,6 @@
                                     <div class="card-header py-2 position-relative">
                                         <h4 class="my-0 text-center">${language.displayName}</h4>
 
-                                        <!-- Move the form inside the card but keep it absolutely positioned -->
                                         <c:if test="${not empty sessionScope.activeUser}">
                                             <form class="favorite-form" method="POST"
                                                   action="${appURL}/api/add-favorite-programming-language">
@@ -75,8 +75,15 @@
                                                     ${language.createdYear}
                                                 </c:if>
                                             </small>
-                                            <a href="${appURL}/language-details?language_id=${language.languageId}"
-                                               class="btn btn-secondary">Details</a>
+                                            <div>
+                                                    <%-- Pencil Icon for Editing --%>
+                                                    <a href="${appURL}/edit-programming-language?language_id=${language.languageId}"
+                                                       class="btn btn-sm btn-outline-primary me-2" title="Edit">
+                                                        <i class="fas fa-pencil-alt"></i>
+                                                    </a>
+                                                <a href="${appURL}/language-details?language_id=${language.languageId}"
+                                                   class="btn btn-sm btn-secondary">Details</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

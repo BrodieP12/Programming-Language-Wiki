@@ -1,5 +1,6 @@
 package org.example.compiletogether.data_access;
 
+import okhttp3.Call;
 import okhttp3.OkHttpClient;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguageAlias;
@@ -13,6 +14,7 @@ import java.sql.*;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
 
 import static org.example.shared.MySQL_Connect.getConnection;
 
@@ -25,6 +27,50 @@ public class ProgrammingLanguageDAO {
     }
 
     public static ProgrammingLanguage retrieveProgrammingLanguageFromDBbyID(int languageID) {
+        ProgrammingLanguage programmingLanguage = null;
+        Connection connection = null;
+
+        try {
+            connection = getConnection();
+            // Retrieve basic language information
+            CallableStatement statement = connection.prepareCall("{CALL sp_get_programming_language_by_id(?)}");
+            statement.setInt(1, languageID);
+            ResultSet rs = statement.executeQuery();
+
+            if (rs.next()) {
+                int id = rs.getInt("language_id");
+                String languageName = rs.getString("language_name");
+                String version = rs.getString("version");
+                boolean premium = rs.getBoolean("premium");
+                Instant lastUpdated = rs.getTimestamp("last_updated").toInstant();
+                String icon = rs.getString("icon");
+                String description = rs.getString("description");
+                String wikipediaUrl = rs.getString("wikipedia_url");
+                String homepageUrl = rs.getString("homepage");
+                String githubRepoUrl = rs.getString("github_repo_url");
+                boolean availableForCompiler = rs.getBoolean("available_for_compiler");
+                int createdYear = rs.getInt("created_year");
+                boolean displayedOnHomepage = rs.getBoolean("displayed_on_homepage");
+                String wikidataUrl = rs.getString("wikidata_url");
+                String stackoverflowUrl = rs.getString("stackoverflow_url");
+                String quoraUrl = rs.getString("quora_url");
+                String redditUrl = rs.getString("reddit_url");
+                String displayName = rs.getString("display_name");
+
+                programmingLanguage = new ProgrammingLanguage(
+                        id, languageName, version, premium, lastUpdated, icon,
+                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        availableForCompiler, createdYear, displayedOnHomepage,
+                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                );
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
+        return programmingLanguage;
+    }
+
+    public static ProgrammingLanguage retrieveProgrammingLanguageFromDBbyIDWithAllDetails(int languageID) {
         ProgrammingLanguage programmingLanguage = null;
         Connection connection = null;
         
@@ -179,6 +225,91 @@ public class ProgrammingLanguageDAO {
             throw new RuntimeException("Database query failed: " + e.getMessage(), e);
         }
         return count;
+    }
+
+    public static int deleteProgrammingLanguage(int languageId, String confirmName) {
+        try (Connection connection = getConnection();
+             CallableStatement statement = connection.prepareCall("{CALL sp_delete_programming_language(?, ?, ?)}")) {
+
+            statement.setInt(1, languageId);
+            statement.setString(2, confirmName);
+            statement.registerOutParameter(3, Types.INTEGER); // p_delete_status
+
+            statement.executeUpdate();
+            return statement.getInt(3); // 0 = Not found or name mismatch, 1 = Success
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Database query failed during delete: " + e.getMessage(), e);
+        }
+    }
+
+    public static boolean editProgrammingLanguage(int p_language_id, ProgrammingLanguage newPl) {
+        try (Connection connection = getConnection()) {
+            StringBuilder callSqlBuilder = new StringBuilder("{CALL sp_edit_programming_language(");
+            for (int i = 0; i < 17; i++) {
+                callSqlBuilder.append("?");
+                if (i < 16) {
+                    callSqlBuilder.append(",");
+                }
+            }
+            callSqlBuilder.append(")}");
+            String callSql = callSqlBuilder.toString();
+            CallableStatement statement = connection.prepareCall(callSql);
+
+            // Identifier (Parameter 1)
+            statement.setInt(1, p_language_id);
+
+            // "New" values (Parameters 18 to 33)
+            statement.setString(2, newPl.getLanguageName());
+            statement.setString(3, newPl.getVersion());
+            statement.setBoolean(4, newPl.isPremium()); // Assuming you want to use the value from newPl
+            statement.setString(5, newPl.getIcon());
+            statement.setString(6, newPl.getDescription());
+            statement.setString(7, newPl.getWikipediaUrl());
+            statement.setString(8, newPl.getHomepageUrl());
+            statement.setString(9, newPl.getGithubRepoUrl());
+            statement.setBoolean(10, newPl.isAvailableForCompiler());
+            statement.setInt(11, newPl.getCreatedYear());
+            statement.setBoolean(12, newPl.isDisplayedOnHomepage()); // Assuming you want to use the value from newPl
+            statement.setString(13, newPl.getWikidataUrl());
+            statement.setString(14, newPl.getStackoverflowUrl());
+            statement.setString(15, newPl.getQuoraUrl());
+            statement.setString(16, newPl.getRedditUrl());
+            statement.setString(17, newPl.getDisplayName());
+
+            // Output parameter for status
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected == 1;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Database query failed during edit: " + e.getMessage(), e);
+        }
+    }
+
+    public static boolean addProgrammingLanguage(ProgrammingLanguage pl){
+        try(Connection connection = getConnection()){
+            CallableStatement statement = connection.prepareCall("{CALL sp_create_programming_language(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)}");
+            statement.setString(1, pl.getLanguageName());
+            statement.setString(2, pl.getVersion());
+            statement.setBoolean(3,  false);
+            statement.setString(4, pl.getIcon());
+            statement.setString(5, pl.getDescription());
+            statement.setString(6, pl.getWikipediaUrl());
+            statement.setString(7, pl.getHomepageUrl());
+            statement.setString(8, pl.getGithubRepoUrl());
+            statement.setBoolean(9, pl.isAvailableForCompiler());
+            statement.setInt(10, pl.getCreatedYear());
+            statement.setBoolean(11, false);
+            statement.setString(12, pl.getWikidataUrl());
+            statement.setString(13, pl.getStackoverflowUrl());
+            statement.setString(14, pl.getQuoraUrl());
+            statement.setString(15, pl.getRedditUrl());
+            statement.setString(16, pl.getDisplayName());
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected == 1;
+        } catch (SQLException e){
+            throw new RuntimeException("Database query failed: " + e.getMessage(), e);
+        }
     }
 
     public static List<ProgrammingLanguage> getLanguagesForParadigm(int limit, int offset, String paradigm) {

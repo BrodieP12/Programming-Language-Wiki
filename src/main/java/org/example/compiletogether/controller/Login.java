@@ -95,18 +95,18 @@ public class Login extends HttpServlet {
 
 
                 HttpSession session = req.getSession(); // Get existing HttpSession object
-                FavoriteProgrammingLanguageWeb favoriteProgrammingLanguageList = (FavoriteProgrammingLanguageWeb) session.getAttribute("favoriteProgrammingLanguage");
-                if (favoriteProgrammingLanguageList == null) {
-                    favoriteProgrammingLanguageList = new FavoriteProgrammingLanguageWeb();
-                }
-                for(ProgrammingLanguage favLang : favoriteProgrammingLanguageList.getFavoriteProgrammingLanguages()) {
-                    if(user.getFavoriteLanguages().stream().noneMatch(lang -> lang.getLanguageId() == favLang.getLanguageId())){
-                        UserDAO.addFavoriteProgrammingLanguage(user.getUserId(), favLang.getLanguageId());
-                        System.out.println("User added " + favLang.getLanguageName() + " to favorite programming language list");
-                    } else {
-                        System.out.println("User already had " + favLang.getLanguageName() + " in their favorite programming language list");
-                    }
-                }
+                //FavoriteProgrammingLanguageWeb favoriteProgrammingLanguageList = (FavoriteProgrammingLanguageWeb) session.getAttribute("favoriteProgrammingLanguage");
+//                if (favoriteProgrammingLanguageList == null) {
+//                    favoriteProgrammingLanguageList = new FavoriteProgrammingLanguageWeb();
+//                }
+//                for(ProgrammingLanguage favLang : favoriteProgrammingLanguageList.getFavoriteProgrammingLanguages()) {
+//                    if(user.getFavoriteLanguages().stream().noneMatch(lang -> lang.getLanguageId() == favLang.getLanguageId())){
+//                        UserDAO.addFavoriteProgrammingLanguage(user.getUserId(), favLang.getLanguageId());
+//                        System.out.println("User added " + favLang.getLanguageName() + " to favorite programming language list");
+//                    } else {
+//                        System.out.println("User already had " + favLang.getLanguageName() + " in their favorite programming language list");
+//                    }
+//                }
                 session.invalidate(); // Remove any existing session attributes
                 session = req.getSession(); // Create new HttpSession
 

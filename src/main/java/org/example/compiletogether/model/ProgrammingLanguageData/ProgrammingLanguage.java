@@ -1,12 +1,17 @@
 package org.example.compiletogether.model.ProgrammingLanguageData;
 
 import java.io.InputStream;
+import java.net.MalformedURLException;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.time.Instant;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class ProgrammingLanguage {
+    private String[] schemes = {"http", "https"};
     private int languageId;
     private String language;
     private String displayName;
@@ -33,6 +38,8 @@ public class ProgrammingLanguage {
     private List<LanguageTypes> languageTypes = new ArrayList<>();
     private List<Paradigms> paradigms = new ArrayList<>();
     private List<ProCon> proCons = new ArrayList<>();
+
+    public ProgrammingLanguage() {}
 
     public ProgrammingLanguage(int languageId,
                                String language,
@@ -90,11 +97,18 @@ public class ProgrammingLanguage {
     }
 
     public void setLanguageName(String language) {
+        if(language == null || language.strip().length() == 0) {
+            throw new IllegalArgumentException("Language Name is required");
+        }
         this.language = language;
     }
 
     public String getDisplayName() {
-        return displayName;
+        if(displayName == null || displayName == "" || displayName.trim().length() == 0) {
+            return language;
+        } else {
+            return displayName;
+        }
     }
     public void setDisplayName(String displayName) {
         this.displayName = displayName;
@@ -129,7 +143,15 @@ public class ProgrammingLanguage {
     }
 
     public void setIcon(String iconData) {
-        this.icon = iconData;
+        if(iconData.isEmpty() == true){
+            this.icon = iconData;
+            return;
+        }
+        if(isValidURL(iconData)){
+            this.icon = iconData;
+        } else {
+            throw new IllegalArgumentException("Icon URL is invalid");
+        }
     }
 
     public String getDescription() {
@@ -137,6 +159,9 @@ public class ProgrammingLanguage {
     }
 
     public void setDescription(String description) {
+        if(description == null || description.strip().length() == 0) {
+            throw new IllegalArgumentException("Description is required");
+        }
         this.description = description;
     }
 
@@ -145,7 +170,15 @@ public class ProgrammingLanguage {
     }
 
     public void setWikipediaUrl(String wikipediaUrl) {
-        this.wikipediaUrl = wikipediaUrl;
+        if(wikipediaUrl.isEmpty() == true){
+            this.wikidataUrl = wikipediaUrl;
+            return;
+        }
+        if(isValidURL(wikipediaUrl)) {
+            this.wikipediaUrl = wikipediaUrl;
+        } else {
+            throw new IllegalArgumentException("Wikipedia URL is invalid");
+        }
     }
 
     public String getHomepageUrl() {
@@ -153,7 +186,15 @@ public class ProgrammingLanguage {
     }
 
     public void setHomepageUrl(String homepageUrl) {
-        this.homepageUrl = homepageUrl;
+        if(homepageUrl.isEmpty() == true){
+            this.homepageUrl = homepageUrl;
+            return;
+        }
+        if(isValidURL(homepageUrl)) {
+            this.homepageUrl = homepageUrl;
+        } else {
+            throw new IllegalArgumentException("Homepage URL is invalid");
+        }
     }
 
     public String getGithubRepoUrl() {
@@ -161,7 +202,15 @@ public class ProgrammingLanguage {
     }
 
     public void setGithubRepoUrl(String githubUrl) {
-        this.githubUrl = githubUrl;
+        if(githubUrl.isEmpty() == true){
+            this.githubUrl = githubUrl;
+            return;
+        }
+        if(isValidURL(githubUrl)) {
+            this.githubUrl = githubUrl;
+        } else {
+            throw new IllegalArgumentException("Github URL is invalid");
+        }
     }
 
     public boolean isAvailableForCompiler() {
@@ -177,7 +226,12 @@ public class ProgrammingLanguage {
     }
 
     public void setCreatedYear(int createdYear) {
-        this.createdYear = createdYear;
+        int currentYear = Year.now().getValue();
+        if(createdYear > currentYear) {
+            throw new IllegalArgumentException("Created year must be in the past");
+        } else {
+            this.createdYear = createdYear;
+        }
     }
 
     public boolean isDisplayedOnHomepage() {
@@ -193,7 +247,15 @@ public class ProgrammingLanguage {
     }
 
     public void setWikidataUrl(String wikidataUrl) {
-        this.wikidataUrl = wikidataUrl;
+        if(wikidataUrl.isEmpty() == true){
+            this.wikidataUrl = wikidataUrl;
+            return;
+        }
+        if(isValidURL(wikidataUrl)) {
+            this.wikidataUrl = wikidataUrl;
+        } else {
+            throw new IllegalArgumentException("Wikidata URL is invalid");
+        }
     }
 
     public String getStackoverflowUrl() {
@@ -201,7 +263,15 @@ public class ProgrammingLanguage {
     }
 
     public void setStackoverflowUrl(String stackoverflowUrl) {
-        this.stackoverflowUrl = stackoverflowUrl;
+        if(stackoverflowUrl.isEmpty() == true){
+            this.stackoverflowUrl = stackoverflowUrl;
+            return;
+        }
+        if(isValidURL(stackoverflowUrl)) {
+            this.stackoverflowUrl = stackoverflowUrl;
+        } else {
+            throw new IllegalArgumentException("Stack Overflow URL is invalid");
+        }
     }
 
     public String getQuoraUrl() {
@@ -209,7 +279,15 @@ public class ProgrammingLanguage {
     }
 
     public void setQuoraUrl(String quoraUrl) {
-        this.quoraUrl = quoraUrl;
+        if(quoraUrl.isEmpty() == true){
+            this.quoraUrl = quoraUrl;
+            return;
+        }
+        if(isValidURL(quoraUrl)) {
+            this.quoraUrl = quoraUrl;
+        } else {
+            throw new IllegalArgumentException("Quora URL is invalid");
+        }
     }
 
     public String getRedditUrl() {
@@ -217,7 +295,25 @@ public class ProgrammingLanguage {
     }
 
     public void setRedditUrl(String redditUrl) {
-        this.redditUrl = redditUrl;
+        if(redditUrl.isEmpty() == true){
+            this.redditUrl = redditUrl;
+            return;
+        }
+        if(isValidURL(redditUrl)) {
+            this.redditUrl = redditUrl;
+        } else {
+            throw new IllegalArgumentException("Reddit URL is invalid");
+        }
+    }
+
+    public boolean isValidURL(String url) {
+        try {
+            new URL(url).toURI();
+        } catch (MalformedURLException | URISyntaxException e) {
+            return false;
+        }
+
+        return true;
     }
 
     public String[] getAliases() {
@@ -235,6 +331,8 @@ public class ProgrammingLanguage {
     public void setLanguageAliases(ProgrammingLanguageAlias[] languageAliases) {
         this.languageAliases = languageAliases;
     }
+
+
 
     public List<BestUsedFor> getBestUsedFor() {
         return bestUsedFor;

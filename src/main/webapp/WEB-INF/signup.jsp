@@ -33,7 +33,6 @@
           <label for="terms">Agree to the <a href="${appURL}/terms">Terms of Service</a></label>
           <c:if test="${not empty termsError}"><div class="invalid-feedback">${termsError}</div></c:if>
         </div>
-        <div class="g-recaptcha" data-sitekey="${google_recaptcha_token}"></div>
         <button class="w-100 btn btn-lg btn-primary" type="submit">Sign up</button>
         <hr class="my-4">
         <small class="text-body-secondary">Already have an account? <a href="${appURL}/login">Log in</a></small>

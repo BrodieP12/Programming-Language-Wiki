@@ -3,6 +3,7 @@ package org.example.compiletogether.data_access;
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.compiletogether.model.User;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
+import org.example.shared.Config;
 import org.example.shared.NotSus;
 import org.example.shared.email.EmailThread;
 import org.mindrot.jbcrypt.BCrypt;
@@ -182,8 +183,8 @@ public class UserDAO {
         try (Connection connection = getConnection();
              CallableStatement statement = connection.prepareCall("{CALL sp_add_user(?,?,?,?,?,?,?)}");
         ) {
-            statement.setString(1, user.getEmail());  //Config.getEnv("aes_key"));
-            NotSus aesEncryptor = new NotSus("0d8XLsOIQ0q5ydwYXhbN2YG7ipu+78mppX+XmJs5CvE=");
+            statement.setString(1, user.getEmail());
+            NotSus aesEncryptor = new NotSus(Config.getEnv("aes_key"));
             NotSus.EncryptedPayload encryptedData = aesEncryptor.encrypt(user.getPassword().toString());
             statement.setString(2, BCrypt.hashpw(String.valueOf(user.getPassword()), BCrypt.gensalt(12)));
             statement.setString(3, user.getStatus());

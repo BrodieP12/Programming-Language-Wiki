@@ -3,8 +3,6 @@ X
 (src/main/webapp/WEB-INF/fileNotFound.jsp,2\d\2dd54ed58f12f50b089e79ffafe0c81f7b716573
 Q
 !src/main/webapp/WEB-INF/error.jsp,9\c\9cff433cd6572c1c2e3dada266b0f79a25f33fa0
-Ñ
-Tsrc/main/java/org/example/compiletogether/controller/ProgrammingLanguageDetails.java,a\a\aad6d60d1d76e4c4d0767107ad1f2f77a744cf8d
 Ü
 Vsrc/main/java/org/example/compiletogether/model/ProgrammingLanguageData/Paradigms.java,a\c\ac2840d1f3bab5baf14f90d1b8dbdebca04b7712
 ]
@@ -13,14 +11,10 @@ Vsrc/main/java/org/example/compiletogether/model/ProgrammingLanguageData/Paradig
 Zsrc/main/java/org/example/compiletogether/model/ProgrammingLanguageData/LanguageTypes.java,a\4\a41a98d0cef6d59348a17b1ed470e53f96e3c5e1
 õ
 ksrc/main/java/org/example/compiletogether/model/ProgrammingLanguageData/FavoriteProgrammingLanguageWeb.java,4\d\4d3779e2a2da2bff3a441ab98538784b4a056ba9
-ê
-`src/main/java/org/example/compiletogether/model/ProgrammingLanguageData/ProgrammingLanguage.java,b\b\bbc5fbda2d9bd0ff213888ac2ff236717eb38ac0
 7
 pom.xml,4\4\442292b8a7efeabbe4cc176709b833b1792140ec
 ï
 esrc/main/java/org/example/compiletogether/model/ProgrammingLanguageData/ProgrammingLanguageAlias.java,8\2\828ba087b3c644bd7fb22fe96d3304d71e67a16e
-å
-\src/main/java/org/example/compiletogether/controller/api/AddFavoriteProgrammingLanguage.java,2\7\279e56835f5845db0e7f6e83c127b7737ee9f84d
 V
 &src/main/webapp/WEB-INF/group-chat.jsp,3\1\31a49a5f9670015fa8fa8106bbfa8fdc4fcdff35
 f

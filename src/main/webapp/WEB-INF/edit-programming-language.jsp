@@ -10,7 +10,6 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     </c:if>
-    <button type="button" id="delete" class="btn btn-danger" onclick()>Delete</button>
     <form method="POST" action="edit-programming-language?id=${language_id}" novalidate>
         <%-- A Bootstrap row contains a grid of 12 columns --%>
 

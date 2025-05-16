@@ -6,42 +6,42 @@
             <h1>All Users</h1>
             <p class="lead">
                 <c:choose>
-                    <c:when test="${programming_languages.size() == 1}">There is 1 available programming language</c:when>
-                    <c:otherwise>There are ${programming_languages.size()} programming languages available</c:otherwise>
+                    <c:when test="${languages.size() == 1}">There is 1 Programming Language</c:when>
+                    <c:otherwise>There are ${languages.size()} Programming Languages</c:otherwise>
                 </c:choose>
             </p>
-            <c:if test="${programming_languages.size() > 0}">
-                <div class="table-responsive">
-                    <table class="table table-bordered">
+            <c:if test="${languages.size() > 0}">
+                <div class="table-responsive-xxl">
+                    <table class="table table-striped">
                         <thead>
                         <tr>
-                            <th scope="col">Icon</th>
-                            <th scope="col">Programming Language</th>
+                            <th scope="col"></th>
+                            <th scope="col">Name</th>
                             <th scope="col">Version</th>
-                            <th scope="col">Aliases</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Created Year</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <c:forEach items="${programming_languages}" var="prog_lang">
+                        <c:forEach items="${languages}" var="language">
                         <tr>
                             <td>
-                                <a href="edit-user?programming_language_id=${prog_lang.languageId}" class="btn btn-sm btn-outline-primary">Edit</a>
-                                <a href="delete-user?programming_language_id=${prog_lang.language_id}" class="btn btn-sm btn-outline-danger">Delete</a>
+                                <a href="${appURL}/edit-programming-language?language_id=${language.languageId}"
+                                   class="btn btn-sm btn-outline-primary me-2" title="Edit">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </a>
+                                <a href="${appURL}/language-details?language_id=${language.languageId}"
+                                   class="btn btn-sm btn-secondary">Details</a>
                             </td>
-                            <td>${user.firstName}</td>
-                            <td>${user.lastName}</td>
-                            <td>${user.email}</td>
-                            <td>${user.phone}</td>
-                            <td>${user.language}</td>
-                            <td>${user.status}</td>
-                            <td>${user.privileges}</td>
-                            <td>${user.createdAt}</td>
-                            <td>${user.timezone}</td>
+                            <td>${language.languageName}</td>
+                            <td>${language.version}</td>
+                            <td>${language.description}</td>
+                            <td>${language.createdYear}</td>
                             </c:forEach>
                         </tbody>
                     </table>
                 </div>
             </c:if>
         </div> <%-- Col END --%>
-    </div>
-</div>
+    </div> <%-- Row END --%>
+</div> <%-- Container END --%>

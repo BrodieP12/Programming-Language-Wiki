@@ -126,8 +126,8 @@ public class NotSus {
         try {
             // --- STEP 1: Key Management (Crucial!) ---
             // Option A: Generate a new key (do this once and store it securely!)
-            String myNewKeyBase64 = NotSus.generateNewKeyBase64();
-            System.out.println("Generated AES Key (Store this securely!): " + myNewKeyBase64);
+            //String myNewKeyBase64 = NotSus.generateNewKeyBase64();
+            //System.out.println("Generated AES Key (Store this securely!): " + myNewKeyBase64);
 
             // Option B: Use an existing key (e.g., loaded from a secure configuration/secrets manager)
             // For this demo, we'll use a placeholder key.
@@ -139,35 +139,35 @@ public class NotSus {
             // keyToUseBase64 = AesGcmEncryptionSetup.generateNewKeyBase64(); // Uncomment to generate a fresh key
             // System.out.println("Using generated key for this run: " + keyToUseBase64);
             // For a consistent demo run if you don't want to generate each time:
-            keyToUseBase64 = "v8j5uSQucKtwlvoEu8zDmBxa0TT6Kq0eQnUrJL6Nphg="; // Example 256-bit key
+            keyToUseBase64 = "CBiSiaTRCicj51J1fb7Jbsolhjp1z2b5G7jvhs+4wj0="; // Example 256-bit key
 
             // --- STEP 2: Initialize the Encryption Service with the Key ---
             NotSus aesEncryptor = new NotSus(keyToUseBase64);
 
             // --- STEP 3: Encrypt Data ---
-            String originalPlaintext = "This is a secret message! Timestamp: " + System.currentTimeMillis();
-            System.out.println("Original Plaintext: " + originalPlaintext);
+            //String originalPlaintext = "This is a secret message! Timestamp: " + System.currentTimeMillis();
+            //System.out.println("Original Plaintext: " + originalPlaintext);
 
-            EncryptedPayload encryptedData = aesEncryptor.encrypt(originalPlaintext);
-            System.out.println("Encrypted Ciphertext (Base64): " + encryptedData.cipherTextBase64);
-            System.out.println("IV (Base64): " + encryptedData.ivBase64);
+            //EncryptedPayload encryptedData = aesEncryptor.encrypt(originalPlaintext);
+            //System.out.println("Encrypted Ciphertext (Base64): " + encryptedData.cipherTextBase64);
+            //System.out.println("IV (Base64): " + encryptedData.ivBase64);
 
             // (At this point, you would typically store encryptedData.cipherTextBase64 and encryptedData.ivBase64)
 
             // --- STEP 4: Decrypt Data (e.g., when you need to retrieve it) ---
             // Assume you've retrieved the ciphertext and IV from storage
-            String retrievedCipherText = encryptedData.cipherTextBase64;
-            String retrievedIv = encryptedData.ivBase64;
+            //String retrievedCipherText = encryptedData.cipherTextBase64;
+            //String retrievedIv = encryptedData.ivBase64;
 
-            String decryptedPlaintext = aesEncryptor.decrypt(retrievedCipherText, retrievedIv);
+            String decryptedPlaintext = aesEncryptor.decrypt("HfLureOQMStshmp7A/tKugJDO1/0NQVsavoJ", "1qTOzhgMA67o2E3");
             System.out.println("Decrypted Plaintext: " + decryptedPlaintext);
 
             // --- STEP 5: Verify ---
-            if (originalPlaintext.equals(decryptedPlaintext)) {
-                System.out.println("SUCCESS: Original and decrypted texts match!");
-            } else {
-                System.err.println("ERROR: Decryption failed or texts do not match!");
-            }
+//            if (originalPlaintext.equals(decryptedPlaintext)) {
+//                System.out.println("SUCCESS: Original and decrypted texts match!");
+//            } else {
+//                System.err.println("ERROR: Decryption failed or texts do not match!");
+//            }
 
         } catch (Exception e) {
             System.err.println("An error occurred: " + e.getMessage());

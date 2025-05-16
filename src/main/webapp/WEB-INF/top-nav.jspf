@@ -27,7 +27,7 @@
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="${appURL}/users">All Users</a></li>
                                 <li><a class="dropdown-item" href="${appURL}/doctor-list">All Doctors</a></li>
-                                <li><a class="dropdown-item" href="${appURL}/products">All Products</a></li>
+                                <li><a class="dropdown-item" href="${appURL}/admin-programming-language-list">All Programming Languages</a></li>
                                 <li><a class="dropdown-item" href="${appURL}/orders">All Orders</a></li>
                             </ul>
                             </ul>

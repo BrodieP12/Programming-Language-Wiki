@@ -23,14 +23,14 @@
                                 <!-- First name -->
                                 <div class="col-md-6">
                                     <label class="form-label" for="firstName">First Name</label>
-                                    <input class="form-control" type="text" id="firstName" name="firstName" value="${sessionScope.activeUser.firstName}">
+                                    <input class="form-control" type="text" id="firstName" name="firstName" value="${fn:escapeXml(activeUser.firstName)}">
                                     <c:if test="${not empty firstNameError}"><div class="invalid-feedback">${firstNameError}</div></c:if>
                                 </div>
 
                                 <!-- Last name -->
                                 <div class="col-md-6">
                                     <label class="form-label" for="lastName">Last Name</label>
-                                    <input type="text" class="form-control" id="lastName" name="lastName" value="${sessionScope.activeUser.lastName}">
+                                    <input type="text" class="form-control" id="lastName" name="lastName" value="${fn:escapeXml(sessionScope.activeUser.lastName)}">
                                     <c:if test="${not empty lastNameError}"><div class="invalid-feedback">${lastNameError}</div></c:if>
                                 </div>
 
@@ -45,7 +45,7 @@
                                 <div class="col-md-6">
                                     <label class="form-label" for="phone">Phone number</label>
                                     <input type="text" class="form-control" id="phone" name="phone" value="${not empty phone ? phone : sessionScope.activeUser.phone}">
-                                    <c:if test="${not empty phoneError }"><div class="invalid-feedback">${phoneError}</div></c:if>
+                                    <c:if test="${not empty phoneError}"><div class="invalid-feedback">${phoneError}</div></c:if>
                                 </div>
 
 

@@ -27,8 +27,8 @@ public class DeleteProgrammingLanguage extends HttpServlet{
         if(user == null || !user.getPrivileges().contains("admin")) {
             session.setAttribute("flashMessageWarning", "You must have admin privileges to delete programming languages.");
             ProgrammingLanguage programmingLanguage = ProgrammingLanguageDAO.retrieveProgrammingLanguageFromDBbyID(Integer.parseInt(id));
-            req.setAttribute("language", programmingLanguage);
-            req.getRequestDispatcher("WEB-INF/edit-programming-language.jsp").forward(req, resp);
+            resp.sendRedirect("login");
+            return;
         }
 
         boolean errorFound = false;

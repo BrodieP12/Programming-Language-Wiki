@@ -77,10 +77,12 @@
                                             </small>
                                             <div>
                                                     <%-- Pencil Icon for Editing --%>
+                                                        <c:if test="${not empty sessionScope.activeUser && sessionScope.activeUser.privileges eq 'admin'}">
                                                     <a href="${appURL}/edit-programming-language?language_id=${language.languageId}"
                                                        class="btn btn-sm btn-outline-primary me-2" title="Edit">
                                                         <i class="fas fa-pencil-alt"></i>
                                                     </a>
+                                                        </c:if>
                                                 <a href="${appURL}/language-details?language_id=${language.languageId}"
                                                    class="btn btn-sm btn-secondary">Details</a>
                                             </div>

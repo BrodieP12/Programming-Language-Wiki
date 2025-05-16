@@ -34,11 +34,10 @@ public class EditProfile extends HttpServlet {
             user.setLastName(lastName);
         }
         String originalEmail = user.getEmail();
-        if(email != null && !email.equals("") && !email.equals(user.getEmail()) && UserDAO.get(email) != null) {
+        if (email != null && !email.equals("") && !email.equals(user.getEmail()) && UserDAO.get(email) != null) {
             errorFound = true;
             req.setAttribute("emailError", "A user with that email already exists.");
         } else {
-            // The user entered an email address that doesn't exist.
             try {
                 user.setEmail(email);
             } catch (IllegalArgumentException e) {
@@ -46,10 +45,6 @@ public class EditProfile extends HttpServlet {
                 req.setAttribute("emailError", e.getMessage());
             }
         }
-
-
-
-
         try {
             if(phone != null && !phone.equals(user.getPhone())) {
                 user.setPhone(phone);
@@ -99,10 +94,11 @@ public class EditProfile extends HttpServlet {
         HttpSession session = req.getSession();
         User user = (User)session.getAttribute("activeUser");
         if(user == null) {
-            session.setAttribute("flashMessageWarning", "You must be logged in to edit your profile.");
-            resp.sendRedirect(resp.encodeRedirectURL("/login"));
+            session.setAttribute("flashMessageWarning", "You must be logged in to edit your profile");
+            resp.sendRedirect(resp.encodeRedirectURL(req.getContextPath() + "/login?redirect=edit-profile"));
+            return;
         } else if(user != null && !user.getStatus().equals("active")) {
-            session.setAttribute("flashMessageDanger", "You must be logged in to view your profile");
+            session.setAttribute("flashMessageDanger", "Your account has been locked or is inactive");
             resp.sendRedirect(resp.encodeRedirectURL("/"));
             return;
         }

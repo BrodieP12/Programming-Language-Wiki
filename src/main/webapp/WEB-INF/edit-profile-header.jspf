@@ -7,7 +7,7 @@
                     <!-- Profile info -->
                     <div class="col d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 id="greeting"><c:if test="${not empty activeUser.firstName}">, ${fn:escapeXml(activeUser.firstName)}</c:if>!</h4>
+                            <h4 id="greeting"><c:if test="${not empty activeUser.firstName}">, ${activeUser.firstNam)}</c:if>!</h4>
                             <ul class="list-inline mb-0">
                                 <jsp:useBean id="now" class="java.util.Date" scope="page" />
                                 <li class="list-item"><i class="bi bi-calendar-event-fill fs-6"></i> Today is <fmt:formatDate value="${now}" dateStyle="medium" timeZone="${activeUser.timezone}" pattern="MMMM d, YYYY h:mm a z"/></li>

@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.example.compiletogether.model.User;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
 import org.example.shared.Config;
+import org.example.shared.HTMLFormatting;
 import org.example.shared.NotSus;
 import org.example.shared.email.EmailThread;
 import org.mindrot.jbcrypt.BCrypt;
@@ -42,7 +43,7 @@ public class UserDAO {
                 String privileges = rs.getString("privileges");
                 Instant createdAt = rs.getTimestamp("created_at").toInstant();
                 String timezone = rs.getString("timezone");
-                User user = new User(userId, firstName, lastName, email, phone, password, language, status, privileges, createdAt, timezone);
+                User user = new User(userId, HTMLFormatting.escapeXML(firstName), HTMLFormatting.escapeXML(lastName), HTMLFormatting.escapeXML(email), phone, password, language, status, privileges, createdAt, timezone);
                 list.add(user);
             }
         } catch (SQLException e) {
@@ -72,8 +73,8 @@ public class UserDAO {
             ResultSet rs = cstmt.executeQuery();
             if (rs.next()) {
                 int userId = rs.getInt("user_id");
-                String firstName = rs.getString("first_name");
-                String lastName = rs.getString("last_name");
+                String firstName = HTMLFormatting.escapeXML(rs.getString("first_name"));
+                String lastName = HTMLFormatting.escapeXML(rs.getString("last_name"));
                 String phone = rs.getString("phone");
                 char[] password = rs.getString("password").toCharArray();
                 String language = rs.getString("language");

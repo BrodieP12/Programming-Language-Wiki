@@ -9,6 +9,7 @@ import org.example.compiletogether.model.ProgrammingLanguageData.FileExtensions;
 import org.example.compiletogether.model.ProgrammingLanguageData.LanguageTypes;
 import org.example.compiletogether.model.ProgrammingLanguageData.Paradigms;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProCon;
+import org.example.shared.HTMLFormatting;
 
 import java.sql.*;
 import java.time.Instant;
@@ -58,10 +59,10 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 programmingLanguage = new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, icon,
-                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        id, HTMLFormatting.escapeXML(languageName), HTMLFormatting.escapeXML(version), premium, lastUpdated, HTMLFormatting.escapeXML(icon),
+                        HTMLFormatting.escapeXML(description), HTMLFormatting.escapeXML(wikipediaUrl), HTMLFormatting.escapeXML(homepageUrl), HTMLFormatting.escapeXML(githubRepoUrl),
                         availableForCompiler, createdYear, displayedOnHomepage,
-                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                        HTMLFormatting.escapeXML(wikidataUrl), HTMLFormatting.escapeXML(stackoverflowUrl), HTMLFormatting.escapeXML(quoraUrl), HTMLFormatting.escapeXML(redditUrl), HTMLFormatting.escapeXML(displayName)
                 );
             }
         } catch (SQLException e) {
@@ -102,10 +103,10 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 programmingLanguage = new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, icon,
-                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        id, HTMLFormatting.escapeXML(languageName), HTMLFormatting.escapeXML(version), premium, lastUpdated, HTMLFormatting.escapeXML(icon),
+                        HTMLFormatting.escapeXML(description), HTMLFormatting.escapeXML(wikipediaUrl), HTMLFormatting.escapeXML(homepageUrl), HTMLFormatting.escapeXML(githubRepoUrl),
                         availableForCompiler, createdYear, displayedOnHomepage,
-                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                        HTMLFormatting.escapeXML(wikidataUrl), HTMLFormatting.escapeXML(stackoverflowUrl), HTMLFormatting.escapeXML(quoraUrl), HTMLFormatting.escapeXML(redditUrl), HTMLFormatting.escapeXML(displayName)
                 );
                 
                 // Now fetch all related data
@@ -115,7 +116,7 @@ public class ProgrammingLanguageDAO {
                     try (ResultSet aliasRs = aliasStmt.executeQuery()) {
                         while (aliasRs.next()) {
                             String alias = aliasRs.getString("alias");
-                            programmingLanguage.addAlias(new ProgrammingLanguageAlias(alias));
+                            programmingLanguage.addAlias(new ProgrammingLanguageAlias(HTMLFormatting.escapeXML(alias)));
                         }
                     }
                 }
@@ -127,7 +128,7 @@ public class ProgrammingLanguageDAO {
                         while (bufRs.next()) {
                             String project = bufRs.getString("project");
                             String reason  = bufRs.getString("reason");
-                            programmingLanguage.addBestUsedFor(new BestUsedFor(project, reason));
+                            programmingLanguage.addBestUsedFor(new BestUsedFor(HTMLFormatting.escapeXML(project), HTMLFormatting.escapeXML(reason)));
                         }
                     }
                 }
@@ -138,7 +139,7 @@ public class ProgrammingLanguageDAO {
                     try (ResultSet feRs = feStmt.executeQuery()) {
                         while (feRs.next()) {
                             String fileExt = feRs.getString("file_extension");
-                            programmingLanguage.addFileExtensions(new FileExtensions(fileExt));
+                            programmingLanguage.addFileExtensions(new FileExtensions(HTMLFormatting.escapeXML(fileExt)));
                         }
                     }
                 }
@@ -150,7 +151,7 @@ public class ProgrammingLanguageDAO {
                         while (ltRs.next()) {
                             String type     = ltRs.getString("type");
                             String typeDesc = ltRs.getString("description");
-                            programmingLanguage.addLanguageTypes(new LanguageTypes(type, typeDesc));
+                            programmingLanguage.addLanguageTypes(new LanguageTypes(HTMLFormatting.escapeXML(type), HTMLFormatting.escapeXML(typeDesc)));
                         }
                     }
                 }
@@ -162,7 +163,7 @@ public class ProgrammingLanguageDAO {
                         while (pjRs.next()) {
                             String paradigm     = pjRs.getString("paradigm");
                             String paradigmDesc = pjRs.getString("description");
-                            programmingLanguage.addParadigms(new Paradigms(paradigm, paradigmDesc));
+                            programmingLanguage.addParadigms(new Paradigms(HTMLFormatting.escapeXML(paradigm), HTMLFormatting.escapeXML(paradigmDesc)));
                         }
                     }
                 }
@@ -174,7 +175,7 @@ public class ProgrammingLanguageDAO {
                         while (pcRs.next()) {
                             boolean isPro   = pcRs.getBoolean("procon");
                             String  reason  = pcRs.getString("reason");
-                            programmingLanguage.addProCon(new ProCon(isPro, reason));
+                            programmingLanguage.addProCon(new ProCon(isPro, HTMLFormatting.escapeXML(reason)));
                         }
                     }
                 }
@@ -201,7 +202,7 @@ public class ProgrammingLanguageDAO {
             CallableStatement statement = connection.prepareCall("{CALL sp_get_all_programming_paradigms()}");
             ResultSet rs = statement.executeQuery();
             while (rs.next()) {
-                p.add(rs.getString("paradigm"));
+                p.add(HTMLFormatting.escapeXML(rs.getString("paradigm")));
             }
         } catch (SQLException e){
             throw new RuntimeException("Database query failed: " + e.getMessage(), e);
@@ -356,10 +357,10 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 langs.add(new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, icon,
-                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        id, HTMLFormatting.escapeXML(languageName), HTMLFormatting.escapeXML(version), premium, lastUpdated, icon,
+                        HTMLFormatting.escapeXML(description), HTMLFormatting.escapeXML(wikipediaUrl), HTMLFormatting.escapeXML(homepageUrl), HTMLFormatting.escapeXML(githubRepoUrl),
                         availableForCompiler, createdYear, displayedOnHomepage,
-                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                        HTMLFormatting.escapeXML(wikidataUrl), HTMLFormatting.escapeXML(stackoverflowUrl), HTMLFormatting.escapeXML(quoraUrl), HTMLFormatting.escapeXML(redditUrl), HTMLFormatting.escapeXML(displayName)
                 ));
             }
         } catch (SQLException e) {
@@ -397,10 +398,10 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 langs.add(new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, icon,
-                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        id, HTMLFormatting.escapeXML(languageName), HTMLFormatting.escapeXML(version), premium, lastUpdated, icon,
+                        HTMLFormatting.escapeXML(description), HTMLFormatting.escapeXML(wikipediaUrl), HTMLFormatting.escapeXML(homepageUrl), HTMLFormatting.escapeXML(githubRepoUrl),
                         availableForCompiler, createdYear, displayedOnHomepage,
-                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                        HTMLFormatting.escapeXML(wikidataUrl), HTMLFormatting.escapeXML(stackoverflowUrl), HTMLFormatting.escapeXML(quoraUrl), HTMLFormatting.escapeXML(redditUrl), HTMLFormatting.escapeXML(displayName)
                 ));
             }
         } catch (SQLException e) {
@@ -416,7 +417,7 @@ public class ProgrammingLanguageDAO {
             CallableStatement statement = connection.prepareCall("{CALL sp_get_all_language_types()}");
             ResultSet rs = statement.executeQuery();
             while (rs.next()) {
-                lt.add(rs.getString("type"));
+                lt.add(HTMLFormatting.escapeXML(rs.getString("type")));
             }
         } catch (SQLException e){
             throw new RuntimeException("Database query failed: " + e.getMessage(), e);
@@ -473,10 +474,10 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 langs.add(new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, icon,
-                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        id, HTMLFormatting.escapeXML(languageName), HTMLFormatting.escapeXML(version), premium, lastUpdated, icon,
+                        HTMLFormatting.escapeXML(description), HTMLFormatting.escapeXML(wikipediaUrl), HTMLFormatting.escapeXML(homepageUrl), HTMLFormatting.escapeXML(githubRepoUrl),
                         availableForCompiler, createdYear, displayedOnHomepage,
-                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                        HTMLFormatting.escapeXML(wikidataUrl), HTMLFormatting.escapeXML(stackoverflowUrl), HTMLFormatting.escapeXML(quoraUrl), HTMLFormatting.escapeXML(redditUrl), HTMLFormatting.escapeXML(displayName)
                 ));
             }
         } catch (SQLException e) {
@@ -496,7 +497,7 @@ public class ProgrammingLanguageDAO {
             CallableStatement statement = connection.prepareCall("{CALL sp_get_all_best_used_for()}");
             ResultSet rs = statement.executeQuery();
             while (rs.next()) {
-                buf.add(rs.getString("project"));
+                buf.add(HTMLFormatting.escapeXML(rs.getString("project")));
             }
         } catch (SQLException e){
             throw new RuntimeException("Database query failed: " + e.getMessage(), e);
@@ -553,10 +554,10 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 langs.add(new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, icon,
-                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        id, HTMLFormatting.escapeXML(languageName), HTMLFormatting.escapeXML(version), premium, lastUpdated, icon,
+                        HTMLFormatting.escapeXML(description), HTMLFormatting.escapeXML(wikipediaUrl), HTMLFormatting.escapeXML(homepageUrl), HTMLFormatting.escapeXML(githubRepoUrl),
                         availableForCompiler, createdYear, displayedOnHomepage,
-                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                        HTMLFormatting.escapeXML(wikidataUrl), HTMLFormatting.escapeXML(stackoverflowUrl), HTMLFormatting.escapeXML(quoraUrl), HTMLFormatting.escapeXML(redditUrl), HTMLFormatting.escapeXML(displayName)
                 ));
             }
         } catch (SQLException e) {
@@ -610,10 +611,10 @@ public class ProgrammingLanguageDAO {
                 String displayName = rs.getString("display_name");
 
                 langs.add(new ProgrammingLanguage(
-                        id, languageName, version, premium, lastUpdated, icon,
-                        description, wikipediaUrl, homepageUrl, githubRepoUrl,
+                        id, HTMLFormatting.escapeXML(languageName), HTMLFormatting.escapeXML(version), premium, lastUpdated, HTMLFormatting.escapeXML(icon),
+                        HTMLFormatting.escapeXML(description), HTMLFormatting.escapeXML(wikipediaUrl), HTMLFormatting.escapeXML(homepageUrl), HTMLFormatting.escapeXML(githubRepoUrl),
                         availableForCompiler, createdYear, displayedOnHomepage,
-                        wikidataUrl, stackoverflowUrl, quoraUrl, redditUrl, displayName
+                        HTMLFormatting.escapeXML(wikidataUrl), HTMLFormatting.escapeXML(stackoverflowUrl), HTMLFormatting.escapeXML(quoraUrl), HTMLFormatting.escapeXML(redditUrl), HTMLFormatting.escapeXML(displayName)
                 ));
             }
         } catch (SQLException e) {

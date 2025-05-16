@@ -11,9 +11,40 @@ public class HTMLFormatting {
     // Math tags
    public String multiplicationTag = "&times;";
    public String divisionTag = "&divide;";
-   public String sqauredTag = "&sup2;";
+   public String squaredTag = "&sup2;";
    public String piTag = "&pi;";
    public String approxTag = "&cong;";
+
+    public static String escapeXML(String input) {
+        if (input == null) {
+            return null;
+        }
+
+        StringBuilder escapedXml = new StringBuilder();
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+            switch (c) {
+                case '&':
+                    escapedXml.append("&amp;");
+                    break;
+                case '<':
+                    escapedXml.append("&lt;");
+                    break;
+                case '>':
+                    escapedXml.append("&gt;");
+                    break;
+                case '"':
+                    escapedXml.append("&quot;");
+                    break;
+                case '\'':
+                    escapedXml.append("&apos;");
+                    break;
+                default:
+                    escapedXml.append(c);
+            }
+        }
+        return escapedXml.toString();
+    }
 
 
    public String setParagraph(String text){

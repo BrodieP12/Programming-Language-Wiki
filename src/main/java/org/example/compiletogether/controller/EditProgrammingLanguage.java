@@ -5,8 +5,10 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import org.example.compiletogether.data_access.ProgrammingLanguageDAO;
 import org.example.compiletogether.model.ProgrammingLanguageData.ProgrammingLanguage;
+import org.example.shared.TestForAdmin;
 
 import java.io.IOException;
 import java.util.List;
@@ -14,6 +16,12 @@ import java.util.List;
 @WebServlet("/edit-programming-language")
 public class EditProgrammingLanguage extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession();
+        if(!TestForAdmin.hasAdminRights(req, resp)) {
+            session.setAttribute("flashMessageWarning", "You do not have permission to access this page");
+            resp.sendRedirect("login");
+            return;
+        }
         String id = req.getParameter("language_id");
         req.setAttribute("language_id", id);
         ProgrammingLanguage programmingLanguage = ProgrammingLanguageDAO.retrieveProgrammingLanguageFromDBbyID(Integer.parseInt(id));
@@ -23,6 +31,12 @@ public class EditProgrammingLanguage extends HttpServlet {
     }
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession();
+        if(!TestForAdmin.hasAdminRights(req, resp)) {
+            session.setAttribute("flashMessageWarning", "You do not have permission to access this page");
+            resp.sendRedirect("login");
+            return;
+        }
         String languageName = req.getParameter("languageName");
         String version = req.getParameter("version");
         String iconURL = req.getParameter("iconURL");

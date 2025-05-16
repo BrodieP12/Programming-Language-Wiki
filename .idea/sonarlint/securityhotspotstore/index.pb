@@ -63,8 +63,6 @@ f
 6src/main/webapp/WEB-INF/ecommerce/admin-add-vendor.jsp,3\5\35b5e919d100f2cc90ad61a8124ce10d694334d3
 t
 Dsrc/main/java/org/example/compiletogether/data_access/LookupDAO.java,1\8\1846e2b16a5a6fac5aede041bcdd46840e882087
-b
-2src/main/java/org/example/shared/TestForAdmin.java,2\0\2078c5ad80e3208a276fff24d6a0f313c1fd37ae
 t
 Dsrc/main/java/org/example/compiletogether/data_access/VendorDAO.java,f\b\fbdd78591b1b37ff83b91bd39c16d50cff0516d7
 _
@@ -115,8 +113,6 @@ t
 Dsrc/main/java/org/example/compiletogether/data_access/DoctorDAO.java,8\3\83ed738fd7f9c5468e7f4dc2dfadb05fb3a187f8
 ê
 `src/main/java/org/example/compiletogether/model/ProgrammingLanguageData/ProgrammingLanguage.java,b\b\bbc5fbda2d9bd0ff213888ac2ff236717eb38ac0
-{
-Ksrc/main/java/org/example/compiletogether/controller/AdminUpdateDoctor.java,a\6\a65b4458a6a7167f7c1e68168aaa9159d18b6f16
 Ä
 Psrc/main/java/org/example/compiletogether/controller/AddProgrammingLanguage.java,9\d\9d131b9abf1392cea703dfc2d3b4b533b37e9a26
 x

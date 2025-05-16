@@ -63,8 +63,6 @@ t
 Dsrc/main/java/org/example/compiletogether/data_access/VendorDAO.java,f\b\fbdd78591b1b37ff83b91bd39c16d50cff0516d7
 f
 6src/main/webapp/WEB-INF/ecommerce/admin-add-vendor.jsp,3\5\35b5e919d100f2cc90ad61a8124ce10d694334d3
-b
-2src/main/java/org/example/shared/TestForAdmin.java,2\0\2078c5ad80e3208a276fff24d6a0f313c1fd37ae
 O
 src/main/webapp/WEB-INF/web.xml,2\e\2e22b6edd746fa3dc40ad7276c87c8d87d72a392
 `
@@ -113,8 +111,6 @@ b
 2src/main/webapp/WEB-INF/ecommerce/admin-orders.jsp,a\8\a8faad6bf624755833214e36ad95f0778dcd66c7
 t
 Dsrc/main/java/org/example/compiletogether/data_access/DoctorDAO.java,8\3\83ed738fd7f9c5468e7f4dc2dfadb05fb3a187f8
-{
-Ksrc/main/java/org/example/compiletogether/controller/AdminUpdateDoctor.java,a\6\a65b4458a6a7167f7c1e68168aaa9159d18b6f16
 Ä
 Psrc/main/java/org/example/compiletogether/controller/AddProgrammingLanguage.java,9\d\9d131b9abf1392cea703dfc2d3b4b533b37e9a26
 ê

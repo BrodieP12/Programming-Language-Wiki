@@ -1,6 +1,6 @@
 <style>
     #description {
-        width: 300px;
+        width: 100%; /* Changed from 300px */
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 3;

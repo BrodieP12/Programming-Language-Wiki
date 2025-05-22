@@ -31,7 +31,8 @@
 
 /* Declare heights because of positioning of img element */
 .carousel-item {
-    height: 32rem;
+    height: auto; /* Was 32rem, changed to auto for responsiveness */
+    max-height: 32rem; /* Retain max-height for larger screens */
 }
 
 
@@ -78,7 +79,7 @@
     }
 
     .featurette-heading {
-        font-size: 50px;
+        font-size: 40px; /* Was 50px */
     }
 }
 

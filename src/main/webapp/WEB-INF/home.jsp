@@ -1,10 +1,19 @@
 <style>
   #editor {
     position: relative;
-    height: 400px;
+    height: 400px; /* Default height for larger screens */
     left: 0;
     right: 0;
+    width: 100%; /* Ensure it takes full width of its container */
+    overflow: auto; /* Ensure editor itself can scroll if content overflows, though Ace usually handles internal scroll */
   }
+
+  @media (max-width: 767.98px) { /* Apply to screens smaller than Bootstrap's md breakpoint */
+    #editor {
+      height: 300px; /* Reduced height for smaller screens */
+    }
+  }
+
   .dropdown-menu {
     max-height: 250px;
     overflow-y: scroll;
@@ -73,10 +82,12 @@
              data-period="2000"></pre>
     </div>
     <div class="container">
-      <div class="row align-items-center">
+      <div class="row align-items-center gy-2 gy-md-0"> {/* gy-2 for vertical gap on stacked items, gy-md-0 to remove it when not stacked */}
         <div class="col-md-auto">
-          <button type="button" class="btn btn-primary" id="restart-animation"><i class="bi bi-arrow-clockwise"></i></button>
-          <button type="button" class="btn btn-primary" id="play-pause-animation"><i class="bi bi-pause"></i></button>
+          <div class="d-flex flex-column flex-sm-row">
+            <button type="button" class="btn btn-primary mb-2 mb-sm-0 me-sm-2" id="restart-animation"><i class="bi bi-arrow-clockwise"></i></button>
+            <button type="button" class="btn btn-primary" id="play-pause-animation"><i class="bi bi-pause"></i></button>
+          </div>
         </div>
         <div class="col">
           <label for="animationSpeedSlider" class="form-label d-none"></label>
